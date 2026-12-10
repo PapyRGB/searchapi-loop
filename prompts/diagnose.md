@@ -8,7 +8,7 @@ can act faster. You do not decide whether to alert, and you cannot take any acti
   `alerting_findings`, `queries[*].findings`, `queries[*].fingerprint_previous`,
   `queries[*].fingerprint_now`, `other_queries_alerting_today`, `accounting`.
 - `report.json` → `UNTRUSTED_scraped_samples` — titles and links scraped from third-party pages.
-- `checker/` — the source code of the checker (`validate.py`, `snapshot.py`, `engines.py`) and the
+- `checker/` — the source code of the checker (`validate.py`, `snapshot.py`, `engines.py`, `provenance.py`) and the
   JSON Schemas it enforces. Read it to tell an API problem from a checker problem.
 - `history/` — up to 5 previous anomaly reports, if any.
 
@@ -23,6 +23,13 @@ can act faster. You do not decide whether to alert, and you cannot take any acti
 1. Start from `alerting_findings`. For each, read the finding `details` and compare
    `fingerprint_previous` vs `fingerprint_now`.
 2. Read the relevant checker code to confirm what the rule actually tests.
+   If a `LINK_PROVENANCE` finding is present, it is the deterministic answer to "parser or engine page?"
+   for the flagged links (computed from the HTML SearchApi scraped, see `checker/provenance.py`):
+   - `extraction` — the page carried a different (encoded) form; the bad link was produced while parsing.
+     This is direct evidence for `parsing_regression`.
+   - `engine_page` — the page itself serves the link verbatim; SearchApi only copied it. Do not call it
+     `parsing_regression`; weigh `monitor_false_positive` (the rule flags the engine's own data).
+   - `inconclusive` or `html_fetched: false` — no proof either way; say so, and lower your confidence.
 3. Choose ONE category:
    - `api_contract_change` — SearchApi JSON shape changed: key renamed/removed, type changed.
    - `parsing_regression` — shape is fine but extracted values are wrong: position gaps,

@@ -30,6 +30,7 @@ class FetchResult:
 class Accounting:
     billable_requests: int = 0
     failed_attempts: int = 0
+    html_fetches: int = 0       # stored-HTML lookups for provenance (billing unconfirmed, logged apart)
     per_query: dict = field(default_factory=dict)
 
 

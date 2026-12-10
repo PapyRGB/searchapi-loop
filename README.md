@@ -41,6 +41,7 @@ Detection is **deterministic**. The LLM never decides whether there is an alert.
 | `FIELD_COVERAGE_DROP` | error/warn | Field present on ≥ 90% of results yesterday and on < 50% today (error if required) |
 | `RESULT_COUNT_DROP`, `LOW_RESULT_COUNT` | warn | Less than half of yesterday's results, or below the expected minimum |
 | `CONTENT_CHURN`, `SERP_FEATURE_CHANGED`, `FIELD_ADDED`, `SUSPICIOUS_SCRAPED_TEXT` | info | Recorded in the report, never raise an alert |
+| `LINK_PROVENANCE` | info | Only when a link finding fired: where the flagged links come from, read from the HTML SearchApi scraped (see below). Evidence for the diagnosis, never an alert of its own |
 
 **Design choice.** The snapshot compares the *shape* of the response (keys, field coverage, result count), not its
 *content* (titles, ranks). SERPs change every day: a content diff would fire a useless alert daily.
@@ -61,6 +62,24 @@ a badly encoded link is not a broken link.
 8, 9, 14, 20 and a short at 13. The checker flagged a gap; the diagnosis classified it as `monitor_false_positive`
 (medium confidence). The data confirmed it: positions are page-wide, and the union of the three blocks is exactly
 1..21. The rule was fixed (`position_scope="page"` in `engines.py`), not the prompt.
+
+**Link provenance: parser or engine page?** A bad link in the JSON proves nothing about who broke it. When
+`INVALID_LINKS` or `LINK_NOT_PERCENT_ENCODED` fires, the `check` job downloads the HTML SearchApi stored for that
+search (`search_metadata.html_url`), looks for the anchor each flagged link came from, and records which
+transformation reproduces the link (`loop/provenance.py`):
+
+- `engine_page`: the page serves that exact link (in an `href`, or verbatim in a script blob). The parser only
+  copied it, so it is not a parsing defect.
+- `extraction`: the page carries a different, encoded form, and the link is what you get after decoding it, for
+  example `unwrapped:url/percent_decoded+plus_decoded` (the `url` parameter of a redirect, decoded twice). The bad
+  form was produced by SearchApi.
+- `inconclusive`: no anchor reproduces the link. This is not evidence either way.
+
+This is deterministic and tested. It goes to the model as a trusted finding, and the issue shows it in its own section
+above the LLM's hypothesis. The model never gets network access, and the HTML never enters its workspace: an Amazon
+page weighs megabytes and is entirely third-party text. The download sends the SearchApi key, so it only ever
+goes to `https://www.searchapi.io` (no other host, no redirects, 8 MB cap). The HTML is kept as a 14-day CI
+artifact (`work/raw/<query>.html`) for a human to check, never committed. `PROVENANCE_ENABLED=false` turns it off.
 
 **Links.** The check is syntactic and domain-based, with no live HTTP request. Amazon and YouTube rate-limit CI IPs,
 which would produce false alerts.
@@ -145,7 +164,7 @@ gh workflow run searchapi-loop    # first live run = baseline creation
 A fixtures demo opens issues prefixed with `[fixtures demo]`, uses no SearchApi credits and never touches the
 live baseline.
 
-Offline tests: `pip install -r requirements.txt pytest && pytest -q` (29 tests, with a fake `claude` binary that
+Offline tests: `pip install -r requirements.txt pytest && pytest -q` (37 tests, with a fake `claude` binary that
 checks the security flags).
 
 ## Interview notes
@@ -178,11 +197,17 @@ for a customer to report it.
 
 **One accepted limitation.** The loop sees 4 queries and the parsed JSON, not the source HTML. It therefore
 detects *global* breaks (contract, parsing, transport), not a degradation specific to one query, nor the loss of
-a SERP block SearchApi never extracted. The diagnosis remains a hypothesis: without the HTML, it cannot *prove*
-whether SearchApi's parser or the engine's page is at fault. Natural next step: attach
-`search_metadata.html_url` to the agent's workspace.
+a SERP block SearchApi never extracted. For link defects, `LINK_PROVENANCE` now tells from the stored
+HTML whether SearchApi's extraction or the engine's page produced the bad link, deterministically rather than
+by asking the model. For every other defect the diagnosis is still a hypothesis.
 
 ## Still to confirm
+
+- `html_url` (link provenance): SearchApi's docs describe it as a public link to the stored result, but do not say
+  whether fetching it costs a credit, or how long it stays available. The loop logs each fetch apart
+  (`searchapi_html_fetches` in `costs.jsonl`) and sends the key anyway. Check the account's usage after the
+  first run that fires a link finding. If the page is a re-rendering rather than the raw HTML, provenance will
+  come out `inconclusive` and should be dropped.
 
 - Test fixtures are **synthetic**, built from SearchApi's public docs. Replace them with real captures
   (`work/raw/` in the run artifacts) and recalibrate `min_results` in `engines.py`.
