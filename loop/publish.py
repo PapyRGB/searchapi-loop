@@ -37,6 +37,7 @@ def cost_row(report: dict, diagnosis: dict | None, price_per_search: float) -> d
         "searchapi_billable_requests": report["accounting"]["billable_requests"],
         "searchapi_failed_attempts": report["accounting"]["failed_attempts"],
         "searchapi_usd": round(sa, 4),
+        "searchapi_html_fetches": report["accounting"].get("html_fetches", 0),
         "claude_calls": sum(1 for d in diags if d.get("num_turns")),
         "claude_model": next((d.get("model") for d in diags if d.get("model")), None),
         "claude_usd": round(cl, 4),
@@ -103,6 +104,7 @@ def render_issue(report: dict, diagnosis: dict | None, report_path: str, run_url
         for f in q["findings"]:
             if f["severity"] in ("error", "warn"):
                 out.append(f"| `{q['query_id']}` | `{f['code']}` | {f['severity']} | {for_markdown(f['message'], 160)} |")
+    out += _provenance_lines(report)
     out += ["", "<details><summary>Finding details (JSON)</summary>", "", "```json"]
     lines = [json.dumps(f, ensure_ascii=False) for q in report["queries"] for f in q["findings"]]
     out += ["\n".join(lines)[:6000].replace("```", "'''"), "```", "</details>", ""]
@@ -135,6 +137,24 @@ def render_issue(report: dict, diagnosis: dict | None, report_path: str, run_url
             f"<!-- loop-predicted: {predicted} -->",
             f"<!-- loop-dedupe: {report['dedupe_key']} -->"]
     return title, "\n".join(out)
+
+
+def _provenance_lines(report: dict) -> list[str]:
+    """Deterministic answer to "parser or engine page?", shown before the LLM's hypothesis."""
+    out = []
+    for q in report["queries"]:
+        for f in q["findings"]:
+            if f["code"] != "LINK_PROVENANCE":
+                continue
+            d = f.get("details") or {}
+            out += ["", "### Link provenance (source HTML, deterministic)",
+                    f"- {for_markdown(f['message'], 200)}"]
+            if d.get("html_url"):
+                out.append(f"- Source HTML: {for_markdown(d['html_url'], 200)}")
+            for s in (d.get("sample") or [])[:5]:
+                out.append(f"  - position {s.get('position')}: `{s.get('origin')}`"
+                           + (f" via `{for_markdown(s['matched_by'], 80)}`" if s.get("matched_by") else ""))
+    return out
 
 
 def _gh(method: str, path: str, token: str, **kw):

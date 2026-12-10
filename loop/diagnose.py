@@ -45,7 +45,7 @@ def build_workspace(report: dict, ws: Path, history_dir: Path | None = None, max
     (ws / "checker").mkdir(parents=True)
     (ws / "history").mkdir()
     (ws / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False))
-    for name in ("validate.py", "snapshot.py", "engines.py"):
+    for name in ("validate.py", "snapshot.py", "engines.py", "provenance.py"):
         shutil.copy(ROOT / "loop" / name, ws / "checker" / name)
     for schema in SCHEMAS_DIR.glob("*.schema.json"):
         if schema.name != "diagnosis.schema.json":

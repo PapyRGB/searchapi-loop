@@ -39,6 +39,7 @@ jobs:
         env:
           SEARCHAPI_API_KEY: ${{ secrets.SEARCHAPI_API_KEY }}
           LOOP_ENABLED: ${{ vars.LOOP_ENABLED }}
+          PROVENANCE_ENABLED: ${{ vars.PROVENANCE_ENABLED }}   # unset = on; 'false' skips the stored-HTML fetch
           FIXTURES: ${{ inputs.fixtures }}   # passed via env, never interpolated into the script
         run: |
           if [ -n "$FIXTURES" ]; then python tests/make_fixtures.py; fi
