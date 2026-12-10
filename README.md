@@ -4,6 +4,19 @@ A daily loop that checks that the SearchApi API still returns well-formed JSON (
 When it detects an anomaly, it asks Claude Code, running headless and read-only, for a diagnosis, then opens
 a GitHub issue. A human's verdict on that issue becomes an eval case.
 
+**At a glance**
+
+- **It found a real defect on its first day live.** SearchApi decodes Amazon *sponsored* links twice. For any
+  query containing a `+`, the search keyword those links carry is corrupted: `c++ programming book` reads back as
+  `c   programming book` on 12/12 sponsored links, while 48/48 organic links (the control) stay correct. The origin
+  is proven from the HTML SearchApi stored, not guessed (see *Link provenance* below).
+- **Deterministic detection, LLM diagnosis only.** Rules decide whether there is an alert. Claude Code
+  (`claude -p`) then proposes a cause, read-only, with no shell, no network and no GitHub rights.
+- **One secret per job.** `check` sees the SearchApi key, `diagnose` the Anthropic credential, `publish` the
+  GitHub token. Scraped text is treated as untrusted input ([security](#security-scraped-data-is-untrusted)).
+- **Human corrections become evals.** A `verdict:*` label on an issue turns into an eval case, which measures both
+  diagnosis accuracy and the false-positive rate of the rules. 63 offline tests.
+
 ```mermaid
 flowchart LR
   cron[cron 06:17 UTC] --> check
@@ -192,7 +205,7 @@ With neither, the loop still runs: detection and issues as usual, diagnosis "una
 ## Setup
 
 ```bash
-gh repo create searchapi-loop --private --source . --push
+gh repo create searchapi-loop --public --source . --push   # public: Actions minutes are free
 ./scripts/bootstrap.sh            # secrets, variables, labels
 gh workflow run searchapi-loop -f fixtures=tests/fixtures/broken   # demo without SearchApi credits
 gh workflow run searchapi-loop    # first live run = baseline creation
@@ -205,7 +218,7 @@ live baseline.
 Offline tests: `pip install -r requirements.txt pytest && pytest -q` (63 tests, with a fake `claude` binary that
 checks the security flags).
 
-## Interview notes
+## Design notes
 
 **Trigger.** A daily cron (06:17 UTC). There is also a `workflow_dispatch` to rerun on demand or run the fixtures
 demo.
@@ -250,3 +263,7 @@ by asking the model. For every other defect the diagnosis is still a hypothesis.
   results included). If other blocks ever share the numbering, switch Amazon to `position_scope="page"` too.
 - For public repos, GitHub disables a cron after 60 days without activity. The daily commit of
   `state/costs.jsonl` should count as activity, but this is unconfirmed.
+
+## License
+
+[MIT](LICENSE)
