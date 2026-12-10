@@ -184,13 +184,36 @@ def decide(issues: list[dict], dedupe_key: str, has_error: bool) -> tuple[str, i
     return "create", None
 
 
+QUIET = ("skip_known", "skip_acknowledged")  # publish would post nothing: a diagnosis would be wasted
+
+
+def has_error(sub: dict) -> bool:
+    return any(f["severity"] == "error" for q in sub["queries"] for f in q["findings"])
+
+
+def list_loop_issues(repo: str, token: str) -> list[dict]:
+    # List endpoint rather than /search: no indexing lag, and we only trust issues we labelled.
+    return _gh("GET", f"/repos/{repo}/issues", token,
+               params={"labels": LABEL, "state": "all", "per_page": 100}) or []
+
+
+def quiet_queries(report: dict, issues: list[dict]) -> dict[str, dict]:
+    """Alerting queries whose issue publish will leave alone: same signature acknowledged by a
+    verdict, or still open with only warnings. Same rule as `decide`, applied before the LLM runs."""
+    from .check import alerting_queries, focus
+    out = {}
+    for qid in alerting_queries(report):
+        sub = focus(report, qid)
+        action, num = decide(issues, sub["dedupe_key"], has_error(sub))
+        if action in QUIET:
+            out[qid] = {"action": action, "issue": num, "dedupe_key": sub["dedupe_key"]}
+    return out
+
+
 def open_or_update_issue(repo: str, token: str, title: str, body: str, dedupe_key: str,
                          has_error: bool = True) -> dict:
     """One issue per distinct failure signature; repeats never pile up as new issues."""
-    # List endpoint rather than /search: no indexing lag, and we only trust issues we labelled.
-    issues = _gh("GET", f"/repos/{repo}/issues", token,
-                 params={"labels": LABEL, "state": "all", "per_page": 100}) or []
-    action, num = decide(issues, dedupe_key, has_error)
+    action, num = decide(list_loop_issues(repo, token), dedupe_key, has_error)
     if action == "comment":
         _gh("POST", f"/repos/{repo}/issues/{num}/comments", token,
             json={"body": f"Still present in the {datetime.now(timezone.utc):%Y-%m-%d} run.\n\n" + body})

@@ -53,6 +53,13 @@ baseline forward, so a drift is reported once.
 one comment per day; a `warn` that is already reported stays quiet. An issue closed with a `verdict:*` label counts
 as an acknowledgement: the same signature does not open a new issue.
 
+**No diagnosis when nothing will be posted.** The `check` job reads the loop's issues (`issues: read`) and applies
+the same rule before the LLM runs. A query whose signature is acknowledged, or still open with warnings only, goes
+into `quiet_queries` in the report and is not diagnosed. The `diagnose` job only starts if at least one query is left
+(`needs_diagnosis`). The anomaly itself is still recorded in `state/anomalies/` and in the costs. If GitHub cannot
+be reached, every query is diagnosed, so a failed lookup never silences anything. Without this, the acknowledged Amazon
+warn would cost a Claude call every day for an issue that never gets posted.
+
 **First live run (2026-12-10).** The loop found that Amazon's 5 **sponsored** results came back with links that
 were not %-encoded (`keywords=usb c cable`, a fullwidth comma in the path), while organic results were encoded
 (`usb+c+cable`). First classified as an `error`, this case led to the `LINK_NOT_PERCENT_ENCODED` (warn) level:
@@ -172,7 +179,7 @@ gh workflow run searchapi-loop    # first live run = baseline creation
 A fixtures demo opens issues prefixed with `[fixtures demo]`, uses no SearchApi credits and never touches the
 live baseline.
 
-Offline tests: `pip install -r requirements.txt pytest && pytest -q` (38 tests, with a fake `claude` binary that
+Offline tests: `pip install -r requirements.txt pytest && pytest -q` (41 tests, with a fake `claude` binary that
 checks the security flags).
 
 ## Interview notes
