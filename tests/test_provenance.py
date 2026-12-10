@@ -39,7 +39,7 @@ def test_no_matching_anchor_is_inconclusive():
     assert classify_link(SPACED, extract_hrefs('<a href="/other/dp/B0ZZZ">y</a>'))["origin"] == "inconclusive"
 
 
-def test_api_key_only_ever_goes_to_searchapi():
+def test_html_is_only_fetched_from_searchapi():
     ok = "https://www.searchapi.io/api/v1/searches/search_abc.html"
     assert safe_html_url({"search_metadata": {"html_url": ok}}) == ok
     for bad in ["http://www.searchapi.io/x.html", "https://evil.example/x.html",
@@ -65,7 +65,7 @@ def test_live_path_refuses_foreign_html_url(tmp_path, monkeypatch):
     findings = validate_response(q, profile, 200, body, None)
     (tmp_path / "raw").mkdir()
     acct = check_mod.Accounting()
-    [f] = check_mod._provenance(q, profile, body, findings, tmp_path, None, "key", acct)
+    [f] = check_mod._provenance(q, profile, body, findings, tmp_path, None, acct)
     assert f.code == "LINK_PROVENANCE" and f.details["html_fetched"] is False and acct.html_fetches == 0
 
 
@@ -98,3 +98,23 @@ def test_switch_off_skips_provenance(tmp_path, monkeypatch):
     main(["check", "--fixtures", str(fx), "--out", str(tmp_path / "w"), "--state", str(tmp_path / "state")])
     report = json.loads((tmp_path / "w" / "report.json").read_text())
     assert not any(f["code"] == "LINK_PROVENANCE" for q in report["queries"] for f in q["findings"])
+
+
+def test_fetch_sends_no_credential_and_follows_no_redirect():
+    seen = {}
+
+    class Resp:
+        status_code, encoding = 200, "utf-8"
+
+        def iter_content(self, n):
+            yield b"<a href='/x'>x</a>"
+
+    class Sess:
+        def get(self, url, **kw):
+            seen.update(kw)
+            return Resp()
+
+    from loop.provenance import fetch_html
+    page, err = fetch_html("https://www.searchapi.io/api/v1/searches/s.html", session=Sess())
+    assert page and err is None
+    assert "headers" not in seen and seen["allow_redirects"] is False

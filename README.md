@@ -75,10 +75,18 @@ transformation reproduces the link (`loop/provenance.py`):
   form was produced by SearchApi.
 - `inconclusive`: no anchor reproduces the link. This is not evidence either way.
 
-This is deterministic and tested. It goes to the model as a trusted finding, and the issue shows it in its own section
+This is deterministic and tested.
+
+**Checked on the real Amazon capture (2026-12-10, search `search_16dWXw4JOrIZg0OXDvqoKNGl`).** All 6 flagged
+sponsored links come out as `extraction`, via `unwrapped:url/percent_decoded+plus_decoded`. On the page they are
+`/sspa/click?...&url=...%26keywords%3Dusb%2Bc%2Bcable...` redirects. Decoding the `url` parameter once gives
+`keywords=usb+c+cable`, which is correct. A second decoding turns `+` into a space: `keywords=usb c cable`. That
+is SearchApi's double decoding, not Amazon. The 16 organic links come out as `engine_page / as_is`, which is the
+expected control. The stored HTML is Amazon's page, with a `<base href>` and a `connect-src 'none'` CSP that
+SearchApi apparently adds for display. It goes to the model as a trusted finding, and the issue shows it in its own section
 above the LLM's hypothesis. The model never gets network access, and the HTML never enters its workspace: an Amazon
-page weighs megabytes and is entirely third-party text. The download sends the SearchApi key, so it only ever
-goes to `https://www.searchapi.io` (no other host, no redirects, 8 MB cap). The HTML is kept as a 14-day CI
+page weighs megabytes and is entirely third-party text. `html_url` is public: the download sends no key at all,
+and still only goes to `https://www.searchapi.io` (no other host, no redirects, 8 MB cap). The HTML is kept as a 14-day CI
 artifact (`work/raw/<query>.html`) for a human to check, never committed. `PROVENANCE_ENABLED=false` turns it off.
 
 **Links.** The check is syntactic and domain-based, with no live HTTP request. Amazon and YouTube rate-limit CI IPs,
@@ -164,7 +172,7 @@ gh workflow run searchapi-loop    # first live run = baseline creation
 A fixtures demo opens issues prefixed with `[fixtures demo]`, uses no SearchApi credits and never touches the
 live baseline.
 
-Offline tests: `pip install -r requirements.txt pytest && pytest -q` (37 tests, with a fake `claude` binary that
+Offline tests: `pip install -r requirements.txt pytest && pytest -q` (38 tests, with a fake `claude` binary that
 checks the security flags).
 
 ## Interview notes
@@ -203,12 +211,9 @@ by asking the model. For every other defect the diagnosis is still a hypothesis.
 
 ## Still to confirm
 
-- `html_url` (link provenance): SearchApi's docs describe it as a public link to the stored result, but do not say
-  whether fetching it costs a credit, or how long it stays available. The loop logs each fetch apart
-  (`searchapi_html_fetches` in `costs.jsonl`) and sends the key anyway. Check the account's usage after the
-  first run that fires a link finding. If the page is a re-rendering rather than the raw HTML, provenance will
-  come out `inconclusive` and should be dropped.
-
+- `html_url` (link provenance): the link is public (HTTP 200 without a key, checked 2026-12-10), so the fetch
+  cannot be billed to the account. Retention is undocumented: the response carries a 90-day `Cache-Control`,
+  which does not prove the stored HTML lasts that long. Fetches are still counted (`searchapi_html_fetches`).
 - Test fixtures are **synthetic**, built from SearchApi's public docs. Replace them with real captures
   (`work/raw/` in the run artifacts) and recalibrate `min_results` in `engines.py`.
 - Amazon position numbering: on the first two live runs, `organic_results` positions were continuous (sponsored

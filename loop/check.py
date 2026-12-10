@@ -46,7 +46,7 @@ def _provenance_enabled() -> bool:
     return (os.environ.get("PROVENANCE_ENABLED") or "").strip().lower() != "false"
 
 
-def _provenance(q, profile, body, findings, out_dir: Path, fixtures: Path | None, api_key: str, acct) -> list:
+def _provenance(q, profile, body, findings, out_dir: Path, fixtures: Path | None, acct) -> list:
     """Only when a link finding fired: fetch SearchApi's stored HTML and say where the bad links come from."""
     if not isinstance(body, dict) or not any(f.code in LINK_CODES for f in findings) or not _provenance_enabled():
         return []
@@ -58,7 +58,7 @@ def _provenance(q, profile, body, findings, out_dir: Path, fixtures: Path | None
     elif url is None:
         page, err = None, "no html_url on SearchApi's own host"
     else:
-        page, err = fetch_html(url, api_key)
+        page, err = fetch_html(url)
         acct.html_fetches += 1
     if page is not None:  # CI artifact only, like the raw JSON: never committed
         (out_dir / "raw" / f"{q['id']}.html").write_text(page)
@@ -86,7 +86,7 @@ def run_check(out_dir: Path, *, fixtures: Path | None = None, state_dir: Path = 
         if res.body is not None:  # raw kept as CI artifact only (short retention), never committed
             (out_dir / "raw" / f"{q['id']}.json").write_text(json.dumps(res.body))
         findings = validate_response(q, profile, res.http_status, res.body, res.error)
-        findings += _provenance(q, profile, res.body, findings, out_dir, fixtures, api_key, acct)
+        findings += _provenance(q, profile, res.body, findings, out_dir, fixtures, acct)
         cur = fingerprint(q, profile, res.http_status, res.body)
         prev_path = snap_dir / f"{q['id']}.json"
         prev = json.loads(prev_path.read_text()) if prev_path.exists() else None

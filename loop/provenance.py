@@ -15,9 +15,9 @@ it came from in that HTML and ask which transformation reproduces the link:
 only copied it. Any other match means the page had a different (encoded) form and
 the extraction step produced the bad one. No match at all is inconclusive.
 
-Deterministic, no LLM, no network here: fetching lives in `fetch_html`, which runs in
-the check job (the only job holding the SearchApi key) and refuses any host but
-SearchApi's own, so the key can never be sent elsewhere.
+Deterministic, no LLM. `html_url` is a public link (checked 2026-12-10: HTTP 200 without
+any key), so `fetch_html` sends no credential at all, and still refuses any host but
+SearchApi's own and any redirect: the loop never fetches a URL a third party chose.
 """
 from __future__ import annotations
 
@@ -104,7 +104,7 @@ def classify_link(link: str, hrefs: list[str], page_text: str | None = None) -> 
 
 
 def safe_html_url(body: dict) -> str | None:
-    """Only SearchApi's own https URLs: the API key travels with this request."""
+    """Only SearchApi's own https URLs, so a tampered field can never point the fetch elsewhere."""
     url = (body.get("search_metadata") or {}).get("html_url") if isinstance(body, dict) else None
     if not isinstance(url, str) or not url:
         return None
@@ -115,13 +115,13 @@ def safe_html_url(body: dict) -> str | None:
     return url if u.scheme == "https" and u.hostname == HTML_HOST and not u.username else None
 
 
-def fetch_html(url: str, api_key: str, *, timeout: float = 30.0,
+def fetch_html(url: str, *, timeout: float = 30.0,
                session: requests.Session | None = None) -> tuple[str | None, str | None]:
-    """(html, error). Streams and stops at MAX_HTML_BYTES. Redirects are not followed."""
+    """(html, error). No credential: the link is public. Streams, stops at MAX_HTML_BYTES,
+    does not follow redirects."""
     sess = session or requests.Session()
     try:
-        resp = sess.get(url, headers={"Authorization": f"Bearer {api_key}"}, timeout=timeout,
-                        stream=True, allow_redirects=False)
+        resp = sess.get(url, timeout=timeout, stream=True, allow_redirects=False)
         if resp.status_code != 200:
             return None, f"HTTP {resp.status_code}"
         chunks, size = [], 0
