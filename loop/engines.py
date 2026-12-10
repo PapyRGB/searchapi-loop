@@ -15,6 +15,10 @@ class EngineProfile:
     required_fields: tuple      # must be present & non-empty on every item
     link_hosts: tuple = ()      # allowed host suffixes for `link` (empty = any public host)
     min_results: int = 5
+    # "results": positions run 1..n inside `results_key`.
+    # "page": positions are page-wide, shared with sibling blocks (e.g. YouTube numbers
+    # videos, playlists and shorts in one sequence), so continuity is checked on the union.
+    position_scope: str = "results"
     # Top-level keys whose disappearance is a contract break (not a SERP-feature change)
     contract_keys: tuple = ("search_metadata", "search_parameters")
     extra: dict = field(default_factory=dict)
@@ -46,6 +50,8 @@ PROFILES = {
         id_field="id",
         required_fields=("position", "id", "title", "link"),
         link_hosts=("youtube.com",),
+        # Seen live on 2026-12-10: videos 1,2,3,7,… with playlists 4,5,6,8,… and shorts 13.
+        position_scope="page",
     ),
 }
 

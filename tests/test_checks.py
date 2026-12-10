@@ -179,3 +179,29 @@ def test_issue_decision_open_known_acknowledged():
     assert decide([closed_plain], "abc", has_error=True) == ("create", None)   # closed without verdict: reopen
     assert decide([spoof], "abc", has_error=True) == ("create", None)          # only the bot's issues count
     assert decide([open_issue], "other", has_error=True) == ("create", None)
+
+
+def test_youtube_positions_are_page_wide():
+    """Real case (2026-12-10): YouTube numbers videos, playlists and shorts in one sequence."""
+    body = load("baseline", "youtube-python-tutorial")
+    vids = body["videos"][:13]
+    vid_pos = [1, 2, 3, 7, 10, 11, 12, 15, 16, 17, 18, 19, 21]
+    for v, p in zip(vids, vid_pos):
+        v["position"] = p
+    body["videos"] = vids
+    body["playlists"] = [{"position": p, "title": "pl", "link": "https://www.youtube.com/playlist?list=x"}
+                         for p in (4, 5, 6, 8, 9, 14, 20)]
+    body["shorts"] = [{"position": 13, "title": "s", "link": "https://www.youtube.com/shorts/x"}]
+    f = validate_response(Q["youtube"], get_profile("youtube"), 200, body, None)
+    assert "POSITION_DISCONTINUITY" not in codes(f)
+
+    body["shorts"] = []  # position 13 now missing from the page
+    gap = next(x for x in validate_response(Q["youtube"], get_profile("youtube"), 200, body, None)
+               if x.code == "POSITION_DISCONTINUITY")
+    assert gap.details["scope"] == "page" and gap.details["missing"] == [13]
+
+    body["shorts"] = [{"position": 13}]
+    body["videos"][0]["position"], body["videos"][1]["position"] = 2, 1  # reordered results
+    gap = next(x for x in validate_response(Q["youtube"], get_profile("youtube"), 200, body, None)
+               if x.code == "POSITION_DISCONTINUITY")
+    assert gap.details["results_increasing"] is False

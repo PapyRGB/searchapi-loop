@@ -33,7 +33,7 @@ Detection is **deterministic**. The LLM never decides whether there is an alert.
 | `SCHEMA_VIOLATION` | error | Violates `loop/schemas/<engine>.schema.json` (minimal contract; added fields are tolerated) |
 | `STATUS_NOT_SUCCESS` | error | `search_metadata.status` ≠ `Success` |
 | `EMPTY_RESULTS` | error | Empty results array |
-| `POSITION_DISCONTINUITY` | error | Positions are not exactly `1..n` in order (gap, duplicate or reordering) |
+| `POSITION_DISCONTINUITY` | error | Positions are not exactly `1..n` in order (gap, duplicate or reordering). YouTube numbers positions page-wide (videos, playlists and shorts share one sequence), so there the union of all blocks must be `1..N` and videos must be strictly increasing |
 | `INVALID_LINKS` | error | Broken link: missing, not http(s), invalid host, or outside the expected domain (amazon.*, youtube.com) |
 | `LINK_NOT_PERCENT_ENCODED` | warn | Valid link carrying raw spaces or non-ASCII characters instead of %-encoding: browsers repair it, strict URL parsers reject it |
 | `EMPTY_REQUIRED_FIELDS` | error | Required field present but empty |
@@ -56,6 +56,11 @@ as an acknowledgement: the same signature does not open a new issue.
 were not %-encoded (`keywords=usb c cable`, a fullwidth comma in the path), while organic results were encoded
 (`usb+c+cable`). First classified as an `error`, this case led to the `LINK_NOT_PERCENT_ENCODED` (warn) level:
 a badly encoded link is not a broken link.
+
+**Second live run (same day).** YouTube returned videos at positions 1, 2, 3, 7, 10… with playlists at 4, 5, 6,
+8, 9, 14, 20 and a short at 13. The checker flagged a gap; the diagnosis classified it as `monitor_false_positive`
+(medium confidence). The data confirmed it: positions are page-wide, and the union of the three blocks is exactly
+1..21. The rule was fixed (`position_scope="page"` in `engines.py`), not the prompt.
 
 **Links.** The check is syntactic and domain-based, with no live HTTP request. Amazon and YouTube rate-limit CI IPs,
 which would produce false alerts.
@@ -140,7 +145,7 @@ gh workflow run searchapi-loop    # first live run = baseline creation
 A fixtures demo opens issues prefixed with `[fixtures demo]`, uses no SearchApi credits and never touches the
 live baseline.
 
-Offline tests: `pip install -r requirements.txt pytest && pytest -q` (28 tests, with a fake `claude` binary that
+Offline tests: `pip install -r requirements.txt pytest && pytest -q` (29 tests, with a fake `claude` binary that
 checks the security flags).
 
 ## Interview notes
@@ -181,7 +186,7 @@ whether SearchApi's parser or the engine's page is at fault. Natural next step: 
 
 - Test fixtures are **synthetic**, built from SearchApi's public docs. Replace them with real captures
   (`work/raw/` in the run artifacts) and recalibrate `min_results` in `engines.py`.
-- Amazon position numbering (whether sponsored results are counted) is not confirmed. If positions legitimately
-  skip, the rule must become "strictly increasing". On the first live run, positions 1–21 were continuous.
+- Amazon position numbering: on the first two live runs, `organic_results` positions were continuous (sponsored
+  results included). If other blocks ever share the numbering, switch Amazon to `position_scope="page"` too.
 - For public repos, GitHub disables a cron after 60 days without activity. The daily commit of
   `state/costs.jsonl` should count as activity, but this is unconfirmed.

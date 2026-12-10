@@ -63,7 +63,9 @@ def check_results(query_id: str, profile: EngineProfile, body: dict) -> list[Fin
     # Positions must be exactly 1..n, in order (no gap, no duplicate, no reordering).
     positions = [it.get("position") for it in items if isinstance(it, dict)]
     expected = list(range(1, n + 1))
-    if positions != expected:
+    if profile.position_scope == "page":
+        out += _check_page_positions(query_id, profile, body, positions)
+    elif positions != expected:
         ints = [p for p in positions if isinstance(p, int)]
         missing = sorted(set(expected) - set(ints))
         dupes = sorted({p for p in ints if ints.count(p) > 1})
@@ -114,6 +116,26 @@ def check_results(query_id: str, profile: EngineProfile, body: dict) -> list[Fin
         out.append(Finding(query_id, "SUSPICIOUS_SCRAPED_TEXT", "info",
                            "Scraped text that looks like a prompt injection", {"positions": flagged[:10]}))
     return out
+
+
+def _check_page_positions(query_id: str, profile: EngineProfile, body: dict, positions: list) -> list[Finding]:
+    """Page-wide numbering: the union of every positioned block must be 1..N, and the
+    results block itself must be strictly increasing."""
+    blocks = {k: [it.get("position") for it in v if isinstance(it, dict)]
+              for k, v in body.items()
+              if isinstance(v, list) and v and isinstance(v[0], dict) and "position" in v[0]}
+    union = [p for ps in blocks.values() for p in ps]
+    ints = [p for p in union if isinstance(p, int)]
+    expected = set(range(1, len(union) + 1))
+    increasing = all(isinstance(a, int) and isinstance(b, int) and a < b for a, b in zip(positions, positions[1:]))
+    if len(ints) == len(union) and set(ints) == expected and len(set(ints)) == len(ints) and increasing:
+        return []
+    return [Finding(query_id, "POSITION_DISCONTINUITY", "error",
+                    "Page-wide positions are not continuous (expected 1..N across all blocks)",
+                    {"scope": "page", "blocks": {k: v[:30] for k, v in blocks.items()},
+                     "missing": sorted(expected - set(ints))[:10],
+                     "duplicates": sorted({p for p in ints if ints.count(p) > 1})[:10],
+                     "results_increasing": increasing})]
 
 
 _URL_SAFE = ":/?#[]@!$&'()*+,;=%~-._"
