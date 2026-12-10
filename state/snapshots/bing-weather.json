@@ -1,0 +1,59 @@
+{
+  "query_id": "bing-weather",
+  "engine": "bing",
+  "captured_at": "2026-12-10T15:07:59+00:00",
+  "http_status": 200,
+  "status": "Success",
+  "top_level_keys": [
+    "ai_overview",
+    "organic_results",
+    "pagination",
+    "related_searches",
+    "search_information",
+    "search_metadata",
+    "search_parameters"
+  ],
+  "result_count": 9,
+  "positions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "item_key_coverage": {
+    "date": 0.556,
+    "displayed_link": 1.0,
+    "domain": 1.0,
+    "favicon": 1.0,
+    "link": 1.0,
+    "position": 1.0,
+    "snippet": 1.0,
+    "source": 1.0,
+    "title": 1.0
+  },
+  "ids": [
+    "https://www.accuweather.com/en/us/new-york/10021/hourly-weather-forecast/349727",
+    "https://weather.com/us/new-york/city/new-york-city/tenday",
+    "https://weather.com/us/new-york/city/new-york-city/today",
+    "https://www.weather.gov/10018",
+    "https://www.weather-forecast.com/locations/New-York/forecasts/latest",
+    "https://temperatures.com/weather/new-york/forecast",
+    "https://cleanforecast.com/new-york-city/forecast/",
+    "https://www.nbcnewyork.com/weather/",
+    "https://cleanforecast.com/new-york-city/forecast/15-day/"
+  ],
+  "hosts": [
+    "cleanforecast.com",
+    "temperatures.com",
+    "weather.com",
+    "www.accuweather.com",
+    "www.nbcnewyork.com",
+    "www.weather-forecast.com",
+    "www.weather.gov"
+  ]
+}

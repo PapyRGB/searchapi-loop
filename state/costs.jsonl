@@ -1,0 +1,1 @@
+{"date": "2026-12-10", "mode": "live", "run_id": "48576325858", "anomaly": true, "searchapi_billable_requests": 4, "searchapi_failed_attempts": 0, "searchapi_usd": 0.016, "claude_calls": 1, "claude_model": "claude-sonnet-5-5", "claude_usd": 0, "claude_subscription_equiv_usd": 0.0543, "claude_billing": "subscription", "total_usd": 0.016}

@@ -1,0 +1,64 @@
+{
+  "query_id": "google-coffee",
+  "engine": "google",
+  "captured_at": "2026-12-10T15:07:58+00:00",
+  "http_status": 200,
+  "status": "Success",
+  "top_level_keys": [
+    "ai_overview",
+    "inline_shopping",
+    "knowledge_graph",
+    "organic_results",
+    "pagination",
+    "perspectives",
+    "related_questions",
+    "related_searches",
+    "search_information",
+    "search_metadata",
+    "search_parameters"
+  ],
+  "result_count": 9,
+  "positions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "item_key_coverage": {
+    "date": 0.111,
+    "displayed_link": 1.0,
+    "domain": 0.889,
+    "favicon": 1.0,
+    "link": 1.0,
+    "link_token": 0.778,
+    "position": 1.0,
+    "rich_snippet": 0.556,
+    "snippet": 0.889,
+    "snippet_highlighted_words": 0.778,
+    "source": 1.0,
+    "thumbnail": 0.889,
+    "title": 1.0,
+    "video": 0.111
+  },
+  "ids": [
+    "https://www.yelp.com/search?find_desc=Coffee+%26+Cafes&find_loc=St.+Petersburg%2C+FL+33702",
+    "https://www.google.com/goto?url=CAESZwHEIkXXQ8u-qvhu3L-kb5XRqBEQvVjJxzwXzTgqL5hGJgyt5lSAVwz9qP3uk9z3K7moh0tQD_x3KiSKqQYmg1HZ2i74g-1Bf0moliCamrKaIlD6Uck8nnhOxQtoupiXE--89PjnA_M&gsessionid=qfZhFdfi9n-wy3d4JwXRyg8r9L70AaGLa3LHdal9meqe2gLM5u-M7g",
+    "https://m.yelp.com/search?find_desc=Coffee&find_loc=Ithaca%2C+MI",
+    "https://www.google.com/goto?url=CAESfQHEIkXXeFu2sW0i-6erMn3vnjZFjTyuYWsPcs5M3JgWIZNIFx2KiFTHlnCtth-HZKTbQvb7ecou_0_VcsQLjvRPBge2ZnnIyEU7eGgJmx1Lv9sX7t08QGm_A9h5-EYFft-bd-AfnpkudwgLFJDJAjgoIfxQsaWWVdDJJ0e6&gsessionid=qfZhFdfi9n-wy3d4JwXRyg8r9L70AaGLa3LHdal9meqe2gLM5u-M7g",
+    "https://www.google.com/goto?url=CAESdAHEIkXXhhXjxdI3pSvTfJCtzEifTm6eAG7hj3pVWLIZryKBxKLte_Wzdy08IhM0C0E34mKAdQ88l5c342vx7E8VsGbSMLkPlYuPXlDPf9zoBQEOngEsaOsm8yQGW9FaVDzqNugi3B64631PAeAf_5saz7ev&gsessionid=qfZhFdfi9n-wy3d4JwXRyg8r9L70AaGLa3LHdal9meqe2gLM5u-M7g",
+    "https://www.google.com/goto?url=CAESgAEBxCJF13Cw2AejPxEigon4H7xFUHxoN-22QPY4pLFgNy_grDXpg6-j8Sh0Rc8tFFt0SYmEnyQG3AlNoTZUxmuXn6Q-XJKfD6z4pSztqIuf4HQg4sCdtnMGm9ce1C7W0uVtPMwO4xLfOXW5fzgyVzHUVTxlSUB6rXP_8gL9z8oCiA&gsessionid=qfZhFdfi9n-wy3d4JwXRyg8r9L70AaGLa3LHdal9meqe2gLM5u-M7g",
+    "https://www.google.com/goto?url=CAESuQEBxCJF18qY5y6HtmTmqOA_uJhzWieuUxyFdtHcUmzxNROP9siotKjEKSpiEnx1k90nU0eHGmZqewopEJye4GyTYYhDfPe_d_4aj2unAPZfp9OvPraatTlOy-I7AaYX5toRZP1JSm7Yzum3wl_gFk0fiYlak5qg5c_bZFvE91i_rl_xyNSffQk6JOoPGjgxAWyQNIkIqC-DREe6X9eSK1_fw4TvGmxqjMSx0mt_INLm7WeZemYRbzLRMg&gsessionid=qfZhFdfi9n-wy3d4JwXRyg8r9L70AaGLa3LHdal9meqe2gLM5u-M7g",
+    "https://www.google.com/goto?url=CAESiAEBxCJF1009Ho4KQVfGDeSoi6H7enYLA_sg2HiLi61Adp9tkMWr7D2B3wT6a8GNvwmn6iiXXX5r8soOYvXBFZ8wpwuI3hqMfMvZ9Xv_CxBIJfLMekkOyVvSB8dNzruRlA1tIrwWg9w2Kqv9m3YO-HJ1YDP4qjnOvqrUGg-WtVUXmON7CFoZ2nep&gsessionid=qfZhFdfi9n-wy3d4JwXRyg8r9L70AaGLa3LHdal9meqe2gLM5u-M7g",
+    "https://www.google.com/goto?url=CAESgwEBxCJF1y-fyIx9AEmff0epaaWVjvEyfJFIYgyZbumNWmCLAnE5o0g-Qsw5XY91s-q7gGlNaBgk6ti8l7m7ia62pwq8v86E6ybyCu0T1JcjW8kkoKDlueQkRQs6etU5kf7z_b0i-tf7tcIxurGG4hgchludi997oqmEQdUsEsoOkedGJQ&gsessionid=qfZhFdfi9n-wy3d4JwXRyg8r9L70AaGLa3LHdal9meqe2gLM5u-M7g"
+  ],
+  "hosts": [
+    "m.yelp.com",
+    "www.google.com",
+    "www.yelp.com"
+  ]
+}

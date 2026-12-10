@@ -1,0 +1,73 @@
+{
+  "query_id": "youtube-python-tutorial",
+  "engine": "youtube",
+  "captured_at": "2026-12-10T15:08:23+00:00",
+  "http_status": 200,
+  "status": "Success",
+  "top_level_keys": [
+    "pagination",
+    "playlists",
+    "search_information",
+    "search_metadata",
+    "search_parameters",
+    "videos"
+  ],
+  "result_count": 18,
+  "positions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "item_key_coverage": {
+    "badges": 0.722,
+    "channel": 1.0,
+    "description": 1.0,
+    "id": 1.0,
+    "key_moments": 0.833,
+    "length": 1.0,
+    "link": 1.0,
+    "position": 1.0,
+    "published_time": 1.0,
+    "thumbnail": 1.0,
+    "title": 1.0,
+    "views": 1.0
+  },
+  "ids": [
+    "_uQrJ0TkZlc",
+    "ix9cRaBkVe0",
+    "rfscVS0vtbw",
+    "4ooLKBeIp_E",
+    "kqtD5dpn9C8",
+    "t8pPdKYpowI",
+    "H2EJuAcrZYU",
+    "fWjsdhR3z3c",
+    "Rq5gJVxz55Q",
+    "wUSDVGivd-8",
+    "K5KVEU3aaeQ",
+    "Ro_MScTDfU4",
+    "VKMMqojw9OY",
+    "PNSIWjWAA7o",
+    "VchuKL44s6E",
+    "XKHEtdqhLK8",
+    "Js05B8Z1ivE",
+    "nLRL_NcnK-4"
+  ],
+  "hosts": [
+    "www.youtube.com"
+  ]
+}
