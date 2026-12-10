@@ -1,0 +1,43 @@
+name: probe
+
+# Manual, one search per run: does SearchApi's double decoding of Amazon sponsored links change the
+# keyword? See tools/probe.py for the decision rule. Refuses to search below 20 remaining searches.
+on:
+  workflow_dispatch:
+    inputs:
+      q:
+        description: "Amazon query to probe (one billed search)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+concurrency:
+  group: searchapi-probe       # never two billed probes at once
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Probe (1 search)
+        env:
+          SEARCHAPI_API_KEY: ${{ secrets.SEARCHAPI_API_KEY }}
+          PROBE_Q: ${{ inputs.q }}   # passed via env, never interpolated into the script
+        run: python -m tools.probe --out probe-out   # writes the job summary itself
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: probe
+          path: probe-out/
+          retention-days: 14
+          if-no-files-found: warn

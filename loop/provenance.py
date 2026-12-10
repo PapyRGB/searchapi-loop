@@ -105,7 +105,12 @@ def classify_link(link: str, hrefs: list[str], page_text: str | None = None) -> 
 
 def safe_html_url(body: dict) -> str | None:
     """Only SearchApi's own https URLs, so a tampered field can never point the fetch elsewhere."""
-    url = (body.get("search_metadata") or {}).get("html_url") if isinstance(body, dict) else None
+    return safe_metadata_url(body, "html_url")
+
+
+def safe_metadata_url(body: dict, field: str) -> str | None:
+    """`search_metadata[field]` if it is an https URL on SearchApi's own host, else None."""
+    url = (body.get("search_metadata") or {}).get(field) if isinstance(body, dict) else None
     if not isinstance(url, str) or not url:
         return None
     try:
