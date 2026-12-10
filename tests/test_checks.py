@@ -179,6 +179,9 @@ def test_issue_decision_open_known_acknowledged():
     assert decide([closed_plain], "abc", has_error=True) == ("create", None)   # closed without verdict: reopen
     assert decide([spoof], "abc", has_error=True) == ("create", None)          # only the bot's issues count
     assert decide([open_issue], "other", has_error=True) == ("create", None)
+    # the check job skips the LLM exactly when publish would post nothing
+    from loop.publish import QUIET
+    assert set(QUIET) == {"skip_known", "skip_acknowledged"}
 
 
 def test_youtube_positions_are_page_wide():

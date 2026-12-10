@@ -30,15 +30,34 @@ def _kill_switch(var: str) -> bool:
 def cmd_check(a) -> int:
     if _kill_switch("LOOP_ENABLED"):
         print("Kill switch: LOOP_ENABLED is not 'true', nothing runs.")
-        _gh_output(anomaly="false")
+        _gh_output(anomaly="false", needs_diagnosis="false")
         return 0
-    from .check import run_check
+    from .check import alerting_queries, run_check
     report = run_check(Path(a.out), fixtures=Path(a.fixtures) if a.fixtures else None,
                        state_dir=Path(a.state))
+    if report["anomaly"]:
+        report["quiet_queries"] = _quiet_queries(report)
+        (Path(a.out) / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False))
+    to_diagnose = [q for q in alerting_queries(report) if q not in report.get("quiet_queries", {})]
     print(json.dumps({"anomaly": report["anomaly"], "alerting": report["alerting_findings"],
+                      "quiet": report.get("quiet_queries", {}), "to_diagnose": to_diagnose,
                       "billable_requests": report["accounting"]["billable_requests"]}, indent=1))
-    _gh_output(anomaly=str(report["anomaly"]).lower())
+    _gh_output(anomaly=str(report["anomaly"]).lower(), needs_diagnosis=str(bool(to_diagnose)).lower())
     return 0
+
+
+def _quiet_queries(report: dict) -> dict:
+    """Read-only look at the loop's issues. Any failure falls back to diagnosing everything:
+    skipping a diagnosis must never depend on a call that can silently fail."""
+    repo, token = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
+    if not repo or not token:
+        return {}
+    from .publish import list_loop_issues, quiet_queries
+    try:
+        return quiet_queries(report, list_loop_issues(repo, token))
+    except Exception as exc:  # noqa: BLE001 — fail open, the alert path is unaffected
+        print(f"Issue lookup failed, diagnosing every alerting query: {type(exc).__name__}")
+        return {}
 
 
 def cmd_diagnose(a) -> int:
@@ -47,7 +66,11 @@ def cmd_diagnose(a) -> int:
     report = json.loads(Path(a.report).read_text())
     out: dict[str, dict] = {}
     spent = 0.0
+    quiet = report.get("quiet_queries", {})
     for qid in alerting_queries(report):
+        if qid in quiet:
+            print(f"{qid}: skipped, issue #{quiet[qid]['issue']} {quiet[qid]['action']}")
+            continue
         if _kill_switch("DIAGNOSIS_ENABLED"):
             diag = unavailable("DIAGNOSIS_ENABLED is not 'true' (LLM kill switch)")
         elif spent >= a.run_budget:
@@ -64,7 +87,7 @@ def cmd_diagnose(a) -> int:
 
 
 def cmd_publish(a) -> int:
-    from .publish import (append_cost, cost_row, open_or_update_issue, persist_state,
+    from .publish import (append_cost, cost_row, has_error, open_or_update_issue, persist_state,
                           render_issue, run_url, step_summary)
     work = Path(a.work)
     report = json.loads((work / "report.json").read_text())
@@ -91,9 +114,8 @@ def cmd_publish(a) -> int:
             (work / f"issue-{qid}.md").write_text(f"# {title}\n\n{body}")
             print(f"[dry-run] issue written to {work / f'issue-{qid}.md'}")
             continue
-        has_error = any(f["severity"] == "error" for q in sub["queries"] for f in q["findings"])
         res = open_or_update_issue(os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_TOKEN"],
-                                   title, body, sub["dedupe_key"], has_error=has_error)
+                                   title, body, sub["dedupe_key"], has_error=has_error(sub))
         print(f"{qid}: issue #{res['number']} {res['action']}")
     return 0
 

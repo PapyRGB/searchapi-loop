@@ -17,15 +17,18 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # 1) Deterministic detection. Only job that sees the SearchApi key. Read-only on the repo.
+  # 1) Deterministic detection. Only job that sees the SearchApi key. Read-only on the repo and issues
+  #    (issues: to skip the LLM when publish would post nothing: acknowledged or known warn-only).
   check:
     if: vars.LOOP_ENABLED == 'true'          # KILL SWITCH: Settings > Variables > LOOP_ENABLED
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: read
+      issues: read
     outputs:
       anomaly: ${{ steps.check.outputs.anomaly }}
+      needs_diagnosis: ${{ steps.check.outputs.needs_diagnosis }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -38,6 +41,7 @@ jobs:
       - id: check
         env:
           SEARCHAPI_API_KEY: ${{ secrets.SEARCHAPI_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}   # read-only here (contents, issues)
           LOOP_ENABLED: ${{ vars.LOOP_ENABLED }}
           PROVENANCE_ENABLED: ${{ vars.PROVENANCE_ENABLED }}   # unset = on; 'false' skips the stored-HTML fetch
           FIXTURES: ${{ inputs.fixtures }}   # passed via env, never interpolated into the script
@@ -54,7 +58,7 @@ jobs:
   #    No GitHub write access, no persisted git credentials, Read/Grep/Glob tools only.
   diagnose:
     needs: check
-    if: needs.check.outputs.anomaly == 'true' && vars.DIAGNOSIS_ENABLED == 'true'
+    if: needs.check.outputs.needs_diagnosis == 'true' && vars.DIAGNOSIS_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
