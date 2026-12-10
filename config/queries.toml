@@ -1,7 +1,7 @@
-# Jeu FIXE de requêtes surveillées chaque jour.
-# Choisies pour être stables (requêtes "génériques" à fort volume) : on surveille
-# la STRUCTURE de la réponse, pas le classement. Chaque entrée = 1 requête facturée.
-# 4 requêtes/jour = ~120/mois.
+# FIXED set of queries monitored every day.
+# Chosen to be stable (generic, high-volume queries): we monitor the STRUCTURE
+# of the response, not the ranking. Each entry = 1 billed request.
+# 4 requests/day = ~120/month.
 
 [[query]]
 id = "google-coffee"

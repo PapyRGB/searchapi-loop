@@ -32,22 +32,22 @@ def _ts(s: str) -> datetime:
 def capture(event: dict, root: Path = ROOT) -> Path:
     issue, label = event["issue"], event["label"]["name"]
     if not label.startswith("verdict:"):
-        raise SystemExit(f"label ignoré: {label}")
+        raise SystemExit(f"label ignored: {label}")
     expected = label.split(":", 1)[1]
     if expected not in CATEGORIES:
-        raise SystemExit(f"catégorie inconnue: {expected!r} (attendu: {sorted(CATEGORIES)})")
+        raise SystemExit(f"unknown category: {expected!r} (expected one of {sorted(CATEGORIES)})")
     if (issue.get("user") or {}).get("login") != "github-actions[bot]":
-        raise SystemExit("issue non créée par la loop : refus")
+        raise SystemExit("issue was not opened by the loop: refusing")
     body = issue.get("body") or ""
     m = REPORT_RE.search(body)
     if not m:
-        raise SystemExit("marqueur loop-report absent")
+        raise SystemExit("loop-report marker missing")
     report_path = (root / m.group(1)).resolve()
     if (root / "state" / "anomalies").resolve() not in report_path.parents or not report_path.exists():
-        raise SystemExit(f"rapport introuvable ou hors périmètre: {m.group(1)}")
+        raise SystemExit(f"report not found or outside state/anomalies: {m.group(1)}")
     pm, qm = PRED_RE.search(body), QUERY_RE.search(body)
     if not qm:
-        raise SystemExit("marqueur loop-query absent")
+        raise SystemExit("loop-query marker missing")
     full = json.loads(report_path.read_text())
     case = {
         "id": f"issue-{issue['number']}",

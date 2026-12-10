@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "searchapi-loop/bing.schema.json",
-  "title": "SearchApi bing response (contract surveillé)",
-  "description": "Contrat minimal : on n'exige que ce qu'un client utilise. additionalProperties reste ouvert pour ne pas alerter sur des ajouts.",
+  "title": "SearchApi bing response (monitored contract)",
+  "description": "Minimal contract: only what a client relies on is required. additionalProperties stays open so added fields never raise an alert.",
   "type": "object",
   "required": [
     "search_metadata",

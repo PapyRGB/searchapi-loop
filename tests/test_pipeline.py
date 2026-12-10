@@ -105,7 +105,7 @@ def test_llm_failure_never_hides_alert(env, mode):
     work, r = day(tmp, state, "broken", "d2", extra=("--claude-bin", str(wrapper)))
     assert r["anomaly"]
     assert all(d["status"] == "unavailable" for d in json.loads((work / "diagnosis.json").read_text()).values())
-    assert "Indisponible" in (work / "issue-bing-weather.md").read_text()
+    assert "Unavailable" in (work / "issue-bing-weather.md").read_text()
 
 
 def test_kill_switches(env, monkeypatch):
@@ -159,7 +159,7 @@ def test_subscription_token_mode(env, monkeypatch):
     assert all(d["status"] == "ok" and d["billing"] == "subscription" for d in diag.values())
     row = costs(state)[-1]
     assert row["claude_usd"] == 0 and row["claude_subscription_equiv_usd"] == pytest.approx(4 * 0.0421, abs=1e-4)
-    assert "équivalent API (abonnement)" in (work / "issue-google-coffee.md").read_text()
+    assert "API-equivalent (subscription)" in (work / "issue-google-coffee.md").read_text()
 
 
 def test_no_anthropic_credential_degrades_gracefully(env, monkeypatch):
@@ -168,5 +168,5 @@ def test_no_anthropic_credential_degrades_gracefully(env, monkeypatch):
     day(tmp, state, "baseline", "d1", diagnose=False)
     work, r = day(tmp, state, "broken", "d2")
     assert r["anomaly"]
-    assert all("aucune authentification" in d["reason"]
+    assert all("no Anthropic credential" in d["reason"]
                for d in json.loads((work / "diagnosis.json").read_text()).values())

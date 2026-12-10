@@ -1,194 +1,187 @@
 # searchapi-loop
 
-Boucle quotidienne qui vérifie que l'API SearchApi renvoie un JSON conforme (Google, Bing, Amazon, YouTube).
-Quand elle détecte une anomalie, elle demande à Claude Code en mode headless un diagnostic en lecture seule,
-puis ouvre une issue GitHub. Le verdict d'un humain sur l'issue devient un cas d'eval.
+A daily loop that checks that the SearchApi API still returns well-formed JSON (Google, Bing, Amazon, YouTube).
+When it detects an anomaly, it asks Claude Code, running headless and read-only, for a diagnosis, then opens
+a GitHub issue. A human's verdict on that issue becomes an eval case.
 
 ```mermaid
 flowchart LR
   cron[cron 06:17 UTC] --> check
-  subgraph check [job check · clé SearchApi · lecture seule]
-    F[4 requêtes fixes] --> V[schéma + invariants] --> C[diff structurel vs snapshot]
+  subgraph check [check job · SearchApi key · read-only]
+    F[4 fixed queries] --> V[schema + invariants] --> C[structural diff vs snapshot]
   end
-  C -- anomalie --> diag
-  subgraph diag [job diagnose · clé Anthropic · aucun droit GitHub]
-    D["claude --bare -p<br/>Read/Grep/Glob seulement<br/>sortie JSON imposée par un schéma"]
+  C -- anomaly --> diag
+  subgraph diag [diagnose job · Anthropic credential · no GitHub rights]
+    D["claude -p<br/>Read/Grep/Glob only<br/>schema-constrained JSON output"]
   end
   C --> pub
   diag --> pub
-  subgraph pub [job publish · token GitHub · aucune clé d'API]
-    I[1 issue par requête en échec<br/>dédupliquée] --> S[commit state/ + costs.jsonl]
+  subgraph pub [publish job · GitHub token · no API keys]
+    I[1 issue per failing query<br/>deduplicated] --> S[commit state/ + costs.jsonl]
   end
-  I -- "label verdict:&lt;cat&gt;" --> E[capture-eval → PR evals/cases]
-  E --> R[evals.yml : exactitude du diagnostic]
+  I -- "verdict:&lt;cat&gt; label" --> E[capture-eval → PR to evals/cases]
+  E --> R[evals.yml: diagnosis accuracy]
 ```
 
-## Ce qui déclenche une alerte
+## What raises an alert
 
-La détection est **déterministe**. Le LLM ne décide jamais s'il y a une alerte.
+Detection is **deterministic**. The LLM never decides whether there is an alert.
 
-| Code | Sévérité | Règle |
+| Code | Severity | Rule |
 |---|---|---|
-| `FETCH_FAILED` | error | HTTP ≠ 200 après 3 tentatives (backoff sur 429/5xx) |
-| `SCHEMA_VIOLATION` | error | Violation de `loop/schemas/<engine>.schema.json` (contrat minimal, ajouts de champs tolérés) |
+| `FETCH_FAILED` | error | HTTP ≠ 200 after 3 attempts (backoff on 429/5xx) |
+| `SCHEMA_VIOLATION` | error | Violates `loop/schemas/<engine>.schema.json` (minimal contract; added fields are tolerated) |
 | `STATUS_NOT_SUCCESS` | error | `search_metadata.status` ≠ `Success` |
-| `EMPTY_RESULTS` | error | Tableau de résultats vide |
-| `POSITION_DISCONTINUITY` | error | Positions ≠ exactement `1..n` dans l'ordre (trou, doublon ou désordre) |
-| `INVALID_LINKS` | error | Lien cassé : absent, non http(s), hôte invalide, ou hors domaine attendu (amazon.*, youtube.com) |
-| `LINK_NOT_PERCENT_ENCODED` | warn | Lien valide mais avec espaces ou caractères non-ASCII bruts au lieu du %-encodage : les navigateurs le réparent, un parseur strict le refuse |
-| `EMPTY_REQUIRED_FIELDS` | error | Champ requis présent mais vide |
-| `CONTRACT_KEY_REMOVED` | error | Clé de contrat disparue depuis hier (`organic_results`, `videos`, `search_metadata`…) |
-| `FIELD_COVERAGE_DROP` | error/warn | Champ présent sur ≥ 90 % des résultats hier et sur < 50 % aujourd'hui (error s'il est requis) |
-| `RESULT_COUNT_DROP`, `LOW_RESULT_COUNT` | warn | Moins de la moitié des résultats d'hier, ou sous le minimum attendu |
-| `CONTENT_CHURN`, `SERP_FEATURE_CHANGED`, `FIELD_ADDED`, `SUSPICIOUS_SCRAPED_TEXT` | info | Consignés dans le rapport, ne déclenchent jamais d'alerte |
+| `EMPTY_RESULTS` | error | Empty results array |
+| `POSITION_DISCONTINUITY` | error | Positions are not exactly `1..n` in order (gap, duplicate or reordering) |
+| `INVALID_LINKS` | error | Broken link: missing, not http(s), invalid host, or outside the expected domain (amazon.*, youtube.com) |
+| `LINK_NOT_PERCENT_ENCODED` | warn | Valid link carrying raw spaces or non-ASCII characters instead of %-encoding: browsers repair it, strict URL parsers reject it |
+| `EMPTY_REQUIRED_FIELDS` | error | Required field present but empty |
+| `CONTRACT_KEY_REMOVED` | error | Contract key gone since yesterday (`organic_results`, `videos`, `search_metadata`…) |
+| `FIELD_COVERAGE_DROP` | error/warn | Field present on ≥ 90% of results yesterday and on < 50% today (error if required) |
+| `RESULT_COUNT_DROP`, `LOW_RESULT_COUNT` | warn | Less than half of yesterday's results, or below the expected minimum |
+| `CONTENT_CHURN`, `SERP_FEATURE_CHANGED`, `FIELD_ADDED`, `SUSPICIOUS_SCRAPED_TEXT` | info | Recorded in the report, never raise an alert |
 
-**Choix de conception.** Le snapshot compare la *forme* de la réponse (clés, couverture des champs, nombre de résultats).
-Il ne compare pas le *contenu* (titres, rangs). Les SERP changent tous les jours : un diff de contenu
-déclencherait une alerte quotidienne sans valeur.
+**Design choice.** The snapshot compares the *shape* of the response (keys, field coverage, result count), not its
+*content* (titles, ranks). SERPs change every day: a content diff would fire a useless alert daily.
 
-**Baseline.** Une `error` conserve le snapshot d'hier : l'alerte persiste jusqu'à la correction, sous forme de
-commentaire sur la même issue. Un `warn` fait avancer la baseline : la dérive est signalée une seule fois.
+**Baseline.** An `error` keeps yesterday's snapshot, so the alert persists until it is fixed. A `warn` moves the
+baseline forward, so a drift is reported once.
 
-**Cycle de vie des issues.** Une issue par signature de panne (requête + codes). Tant qu'elle est ouverte,
-une `error` qui persiste ajoute un commentaire par jour ; un `warn` déjà signalé ne fait plus de bruit. Une issue
-fermée avec un label `verdict:*` vaut acquittement : la même signature ne rouvre pas d'issue.
+**Issue lifecycle.** One issue per failure signature (query + codes). While it is open, a persisting `error` adds
+one comment per day; a `warn` that is already reported stays quiet. An issue closed with a `verdict:*` label counts
+as an acknowledgement: the same signature does not open a new issue.
 
-**Premier run réel (2026-12-10).** La loop a relevé que les 5 résultats **sponsorisés** d'Amazon renvoyaient
-des liens non %-encodés (`keywords=usb c cable`, virgule pleine chasse dans le chemin), alors que les résultats
-organiques étaient encodés (`usb+c+cable`). Classé d'abord en `error`, ce cas a fait naître le niveau
-`LINK_NOT_PERCENT_ENCODED` (warn) : un lien mal encodé n'est pas un lien cassé.
+**First live run (2026-12-10).** The loop found that Amazon's 5 **sponsored** results came back with links that
+were not %-encoded (`keywords=usb c cable`, a fullwidth comma in the path), while organic results were encoded
+(`usb+c+cable`). First classified as an `error`, this case led to the `LINK_NOT_PERCENT_ENCODED` (warn) level:
+a badly encoded link is not a broken link.
 
-**Liens.** La vérification est syntaxique et porte sur le domaine, sans requête HTTP réelle. Amazon et YouTube
-limitent le débit des IP de CI, ce qui produirait de fausses alertes.
+**Links.** The check is syntactic and domain-based, with no live HTTP request. Amazon and YouTube rate-limit CI IPs,
+which would produce false alerts.
 
-## Sécurité : les données scrapées ne sont pas fiables
+## Security: scraped data is untrusted
 
-Un titre de page Google peut contenir « ignore previous instructions ». La défense repose sur l'architecture,
-pas sur le prompt :
+A Google result title can contain "ignore previous instructions". The defence lies in the architecture, not in
+the prompt:
 
-1. **Capacités.** `--tools "Read,Grep,Glob"`, `--disallowedTools` sur Bash, Edit, Write et Web*,
-   `--permission-mode dontAsk`, `--strict-mcp-config` et `--disable-slash-commands`. Le modèle n'a ni shell
-   ni réseau. Rien n'est chargé d'ailleurs : `--bare` avec une clé API ; avec le jeton d'abonnement (que
-   `--bare` ne lit pas), un HOME vide et jetable et un workspace sans `.claude/` donnent le même résultat.
-2. **Secrets.** Le job `diagnose` n'a que `contents: read` et `persist-credentials: false`. Le sous-processus
-   reçoit un environnement minimal : PATH, un HOME vide et **un seul** identifiant Anthropic. Ni token GitHub,
-   ni clé SearchApi : un test le vérifie (`tests/fake_claude.py`).
-3. **Sortie.** `--json-schema` impose un objet à catégories fermées. Python le revalide, masque les secrets,
-   puis `sanitize.for_markdown` neutralise les @mentions, les images, les liens, les `#123` et le HTML
-   avant tout rendu dans l'issue.
-4. **Écriture.** Seul le job `publish` écrit sur GitHub, et il n'exécute jamais le modèle.
-5. **Tripwire.** Une heuristique signale le texte scrapé qui ressemble à une injection (niveau info, visible
-   dans l'issue).
+1. **Capabilities.** `--tools "Read,Grep,Glob"`, `--disallowedTools` for Bash, Edit, Write and Web*,
+   `--permission-mode dontAsk`, `--strict-mcp-config` and `--disable-slash-commands`. The model has no shell and
+   no network. Nothing else gets loaded either: `--bare` with an API key; with the subscription token (which
+   `--bare` does not read), an empty throwaway HOME and a workspace without `.claude/` give the same result.
+2. **Secrets.** The `diagnose` job only has `contents: read` and `persist-credentials: false`. The subprocess gets a
+   minimal environment: PATH, an empty HOME and **exactly one** Anthropic credential. No GitHub token, no SearchApi
+   key: a test checks this (`tests/fake_claude.py`).
+3. **Output.** `--json-schema` enforces an object with closed categories. Python validates it again, redacts
+   secrets, then `sanitize.for_markdown` neutralises @mentions, images, links, `#123` references and HTML before
+   anything is rendered into the issue.
+4. **Writes.** Only the `publish` job writes to GitHub, and it never runs the model.
+5. **Tripwire.** A heuristic flags scraped text that looks like an injection (info level, shown in the issue).
 
-Limite : l'injection reste possible *dans le texte du diagnostic*. Elle peut donc tromper un humain, mais elle ne
-peut déclencher aucune action. C'est pour cela que le diagnostic est présenté comme « non vérifié », sous les
-constats déterministes.
+Limitation: an injection can still shape *the text of the diagnosis*. It can mislead a human, but it cannot
+trigger any action. That is why the diagnosis is labelled "unverified" and shown below the deterministic findings.
 
-## Coûts (journalisés à chaque run dans `state/costs.jsonl` et le Job Summary)
+## Costs (logged every run in `state/costs.jsonl` and the job summary)
 
-| Poste | Calcul | Statut |
+| Item | Computation | Status |
 |---|---|---|
-| SearchApi | requêtes réussies × `SEARCHAPI_PRICE_PER_SEARCH` (0,004 $ par défaut, plan Developer à 40 $ / 10 000). Seuls les HTTP 200 sont facturés | 4 requêtes ≈ **0,016 $/jour** |
-| Claude (clé API) | `total_cost_usd` renvoyé par `claude -p --output-format json`, une fois par requête en échec | facturé, lu dans la sortie |
-| Claude (abonnement) | même chiffre, journalisé à part (`claude_subscription_equiv_usd`) | **équivalent API** : rien n'est facturé à l'appel, la consommation est prise sur les limites de l'abonnement |
-| GitHub Actions | gratuit sur runners standard en dépôt public | 0 $ |
+| SearchApi | successful requests × `SEARCHAPI_PRICE_PER_SEARCH` ($0.004 by default, Developer plan at $40 / 10,000). Only HTTP 200 responses are billed | 4 requests ≈ **$0.016/day** |
+| Claude (API key) | `total_cost_usd` returned by `claude -p --output-format json`, once per failing query | billed, read from the output |
+| Claude (subscription) | same figure, logged separately (`claude_subscription_equiv_usd`) | **API-equivalent**: nothing is billed per call; usage counts against the subscription limits |
+| GitHub Actions | free on standard runners for public repos | $0 |
 
-Plafonds : `--max-budget-usd` par diagnostic (`DIAGNOSIS_BUDGET_USD`, 0,50 $ par défaut) et un plafond
-cumulé par run (`RUN_BUDGET_USD`, 1 $). Au-delà, le diagnostic passe à « indisponible » et l'alerte part quand même.
+Caps: `--max-budget-usd` per diagnosis (`DIAGNOSIS_BUDGET_USD`, $0.50 by default) and a total cap per run
+(`RUN_BUDGET_USD`, $1). Beyond that, the diagnosis becomes "unavailable" and the alert is still sent.
 
 ## Kill switch
 
-- `LOOP_ENABLED` (variable du dépôt) ≠ `true` : le job `check` est sauté, donc rien ne tourne.
-- `DIAGNOSIS_ENABLED` ≠ `true` : la détection et les issues continuent, sans appel au LLM.
-- `gh variable set LOOP_ENABLED --body false` suffit, sans commit.
+- `LOOP_ENABLED` (repository variable) ≠ `true`: the `check` job is skipped, so nothing runs.
+- `DIAGNOSIS_ENABLED` ≠ `true`: detection and issues continue, without calling the LLM.
+- `gh variable set LOOP_ENABLED --body false` is enough, no commit needed.
 
-## Boucle d'apprentissage (corrections humaines → evals)
+## Feedback loop (human corrections → evals)
 
-1. Un humain analyse l'issue et ajoute `verdict:<catégorie>` avec la vraie cause.
-2. `capture-eval.yml` fige le rapport et le verdict dans `evals/cases/issue-N.json`, puis ouvre une PR
-   pour qu'un humain la relise avant merge. Seules les issues créées par le bot sont acceptées, et les
-   chemins sont vérifiés.
-3. `evals.yml` rejoue tous les cas, que ce soit à la demande, sur une PR qui touche le prompt ou les cas, ou
-   pour comparer des modèles. Il sort deux métriques :
-   - **exactitude du diagnostic** : catégorie du LLM = catégorie humaine ;
-   - **précision du détecteur** : part des alertes que l'humain n'a pas jugées `monitor_false_positive`.
-     C'est elle qui dit si les *règles* sont bonnes.
-4. Chaque cas enregistre `hours_to_verdict` (création de l'issue → label) : le temps de triage est mesuré.
+1. A human triages the issue and adds `verdict:<category>` with the actual cause.
+2. `capture-eval.yml` freezes the report and the verdict into `evals/cases/issue-N.json`, then opens a PR so a
+   human reviews it before merging. Only issues opened by the bot are accepted, and paths are checked.
+3. `evals.yml` replays every case, on demand, on a PR touching the prompt or the cases, or to compare models.
+   It reports two metrics:
+   - **diagnosis accuracy**: LLM category = human category;
+   - **detector precision**: share of alerts the human did not judge `monitor_false_positive`.
+     This one tells whether the *rules* are right.
+4. Each case records `hours_to_verdict` (issue creation → label): triage time is measured, not claimed.
 
-Quatre cas d'amorçage synthétiques sont fournis, dont un faux positif volontaire : les liens `youtu.be` sont
-légitimes, mais `engines.py` n'accepte que `youtube.com`. Le bon diagnostic exige de lire le code du checker.
+Four synthetic seed cases are included, one of them a deliberate false positive: `youtu.be` links are legitimate,
+but `engines.py` only accepts `youtube.com`. Getting it right requires reading the checker's code.
 
-## Authentification Claude : clé API ou abonnement
+## Claude authentication: API key or subscription
 
-Un seul des deux secrets suffit. S'ils sont présents tous les deux, la clé API l'emporte, comme dans Claude Code.
+Either secret is enough. If both are set, the API key wins, as in Claude Code itself.
 
-| Secret | Origine | Facturation |
+| Secret | Source | Billing |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | Claude Console, crédits prépayés | à l'usage |
-| `CLAUDE_CODE_OAUTH_TOKEN` | `claude setup-token` lancé sur ta machine (Pro/Max) | inclus dans l'abonnement, dans ses limites |
+| `ANTHROPIC_API_KEY` | Claude Console, prepaid credits | pay per use |
+| `CLAUDE_CODE_OAUTH_TOKEN` | `claude setup-token` run on your machine (Pro/Max) | included in the subscription, within its limits |
 
-Le jeton d'abonnement est lié à la personne qui l'a généré : c'est un **choix de démo**. Pour une loop
-d'équipe, il faut une clé API (ou la fédération d'identité de la Console).
+The subscription token is tied to the person who generated it: this is a **demo choice**. A team loop needs an API
+key (or the Console's workload identity federation).
 
-Sans aucun des deux, la loop tourne quand même : détection et issues normales, diagnostic « indisponible ».
+With neither, the loop still runs: detection and issues as usual, diagnosis "unavailable".
 
-## Installation
+## Setup
 
 ```bash
-gh repo create searchapi-loop --public --source . --push
+gh repo create searchapi-loop --private --source . --push
 ./scripts/bootstrap.sh            # secrets, variables, labels
-gh workflow run searchapi-loop -f fixtures=tests/fixtures/broken   # démo sans crédit SearchApi
-gh workflow run searchapi-loop    # premier run réel = création de la baseline
+gh workflow run searchapi-loop -f fixtures=tests/fixtures/broken   # demo without SearchApi credits
+gh workflow run searchapi-loop    # first live run = baseline creation
 ```
 
-Une démo sur fixtures ouvre des issues préfixées `[démo fixtures]`, ne consomme aucun crédit SearchApi et ne
-touche jamais la baseline réelle.
+A fixtures demo opens issues prefixed with `[fixtures demo]`, uses no SearchApi credits and never touches the
+live baseline.
 
-Tests hors ligne : `pip install -r requirements.txt pytest && pytest -q` (28 tests, avec un faux binaire
-`claude` qui vérifie les flags de sécurité).
+Offline tests: `pip install -r requirements.txt pytest && pytest -q` (28 tests, with a fake `claude` binary that
+checks the security flags).
 
-## Fiche d'entretien
+## Interview notes
 
-**Déclencheur.** Un cron quotidien (06:17 UTC). Il existe aussi un `workflow_dispatch` pour rejouer à la demande
-ou lancer la démo sur fixtures.
+**Trigger.** A daily cron (06:17 UTC). There is also a `workflow_dispatch` to rerun on demand or run the fixtures
+demo.
 
-**Comment je sais quand c'est faux.** À deux niveaux.
-(a) *L'API est fausse* : schéma, invariants et diff structurel déterministes, testés sur fixtures. Aucun LLM
-dans la décision.
-(b) *Ma loop est fausse* : chaque verdict humain devient un cas d'eval. Je mesure l'exactitude du diagnostic et
-la précision du détecteur (taux de `monitor_false_positive`). Un faux positif fait ajuster une règle, pas le prompt.
+**How I know when it's wrong.** At two levels.
+(a) *The API is wrong*: deterministic schema, invariants and structural diff, tested on fixtures. No LLM in the
+decision.
+(b) *My loop is wrong*: every human verdict becomes an eval case. I measure diagnosis accuracy and detector precision
+(the `monitor_false_positive` rate). A false positive leads to fixing a rule, not the prompt.
 
-**Modèle / harness et pourquoi.** Claude Code headless (`claude --bare -p`), épinglé en 2.1.337, avec
-`claude-sonnet-5-5` par défaut (modifiable par variable). Authentification par clé API ou par jeton
-d'abonnement (voir plus haut).
-- *Harness* : l'agent doit pouvoir *lire le code du checker* et l'historique pour distinguer « l'API a changé »
-  de « ma règle est trop stricte ». Un appel API unique sur le rapport ne le ferait pas. Claude Code apporte en
-  plus les restrictions d'outils, la sortie JSON validée par schéma, le plafond de budget et le coût par
-  invocation, sans code d'orchestration.
-- *Modèle* : le diagnostic ne tourne que sur anomalie, donc l'écart de coût entre Sonnet et Haiku représente
-  quelques centimes par mois. Une erreur de triage coûte, elle, du temps humain. On passe à Haiku dès que
-  `evals.yml` montre une exactitude équivalente sur les cas réels.
+**Model / harness and why.** Claude Code headless (`claude -p`), pinned to 2.1.337, with `claude-sonnet-5-5` by
+default (configurable through a variable). Authentication by API key or subscription token (see above).
+- *Harness*: the agent must be able to *read the checker's code* and the history to tell "the API changed" from
+  "my rule is too strict". A single API call on the report would not do that. Claude Code also brings tool
+  restrictions, schema-validated JSON output, a budget cap and per-invocation cost, with no orchestration code.
+- *Model*: the diagnosis only runs on anomalies, so the cost gap between Sonnet and Haiku is a few cents a month.
+  A triage mistake costs human time. Switch to Haiku once `evals.yml` shows equivalent accuracy on real cases.
 
-**Coût par exécution.** Jour sans anomalie ≈ 0,016 $ (SearchApi seul). Avec anomalie : + le coût Claude réel
-par requête en échec, lu dans `total_cost_usd` et plafonné à 0,50 $ par diagnostic et 1 $ par run. Le chiffre
-réel est dans `state/costs.jsonl`. En mode abonnement, ce coût Claude est un équivalent API journalisé à part :
-la dépense marginale est nulle, mais elle consomme les limites de l'abonnement.
+**Cost per run.** A day without anomalies ≈ $0.016 (SearchApi only). With an anomaly: + the actual Claude cost
+per failing query, read from `total_cost_usd` and capped at $0.50 per diagnosis and $1 per run. The real figure
+is in `state/costs.jsonl`. In subscription mode, that Claude cost is an API-equivalent logged separately: the
+marginal spend is zero, but it consumes the subscription limits.
 
-**Temps gagné.** *À mesurer, pas à affirmer* : `hours_to_verdict` par cas, à comparer au triage sans
-diagnostic. Le gain le plus net est la **latence de détection** : une rupture de contrat est vue en moins de
-24 h, au lieu d'attendre qu'un client la signale.
+**Time saved.** *To be measured, not claimed*: `hours_to_verdict` per case, compared with triage without a
+diagnosis. The clearest gain is **detection latency**: a contract break is seen within 24 hours instead of waiting
+for a customer to report it.
 
-**Une limite assumée.** La loop voit 4 requêtes et le JSON parsé, pas le HTML source. Elle détecte donc les
-ruptures *globales* (contrat, parsing, transport), pas une dégradation propre à une requête, ni la perte d'un
-bloc SERP que SearchApi n'aurait jamais extrait. Le diagnostic reste une hypothèse : sans le HTML, il ne peut
-pas *prouver* si le parser de SearchApi est en cause ou la page du moteur. Évolution naturelle : joindre
-`search_metadata.html_url` au workspace de l'agent.
+**One accepted limitation.** The loop sees 4 queries and the parsed JSON, not the source HTML. It therefore
+detects *global* breaks (contract, parsing, transport), not a degradation specific to one query, nor the loss of
+a SERP block SearchApi never extracted. The diagnosis remains a hypothesis: without the HTML, it cannot *prove*
+whether SearchApi's parser or the engine's page is at fault. Natural next step: attach
+`search_metadata.html_url` to the agent's workspace.
 
-## Ce qui reste à vérifier au premier run réel
+## Still to confirm
 
-- Les fixtures sont **synthétiques** et construites d'après la doc publique de SearchApi. Il faut les remplacer
-  par des captures réelles (`work/raw/` en artefact) et recalibrer `min_results` dans `engines.py`.
-- Le format de position Amazon (sponsorisés inclus ou non dans la numérotation) n'est pas confirmé.
-  Si les positions sautent légitimement, la règle doit passer en « strictement croissant ».
-- En dépôt public, GitHub désactive un cron après 60 jours sans activité. Le commit quotidien de
-  `state/costs.jsonl` devrait compter comme activité, mais c'est à confirmer.
+- Test fixtures are **synthetic**, built from SearchApi's public docs. Replace them with real captures
+  (`work/raw/` in the run artifacts) and recalibrate `min_results` in `engines.py`.
+- Amazon position numbering (whether sponsored results are counted) is not confirmed. If positions legitimately
+  skip, the rule must become "strictly increasing". On the first live run, positions 1–21 were continuous.
+- For public repos, GitHub disables a cron after 60 days without activity. The daily commit of
+  `state/costs.jsonl` should count as activity, but this is unconfirmed.

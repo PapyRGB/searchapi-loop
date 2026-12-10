@@ -29,7 +29,7 @@ def _kill_switch(var: str) -> bool:
 
 def cmd_check(a) -> int:
     if _kill_switch("LOOP_ENABLED"):
-        print("Kill switch: LOOP_ENABLED != true -> rien n'est exécuté.")
+        print("Kill switch: LOOP_ENABLED is not 'true', nothing runs.")
         _gh_output(anomaly="false")
         return 0
     from .check import run_check
@@ -49,9 +49,9 @@ def cmd_diagnose(a) -> int:
     spent = 0.0
     for qid in alerting_queries(report):
         if _kill_switch("DIAGNOSIS_ENABLED"):
-            diag = unavailable("DIAGNOSIS_ENABLED != true (kill switch LLM)")
+            diag = unavailable("DIAGNOSIS_ENABLED is not 'true' (LLM kill switch)")
         elif spent >= a.run_budget:
-            diag = unavailable(f"budget du run atteint (${spent:.2f} >= ${a.run_budget:.2f})")
+            diag = unavailable(f"run budget reached (${spent:.2f} >= ${a.run_budget:.2f})")
         else:
             diag = run_diagnosis(focus(report, qid), Path(a.workspace) / qid, model=a.model,
                                  budget_usd=min(a.budget, a.run_budget - spent), max_turns=a.max_turns,
@@ -89,7 +89,7 @@ def cmd_publish(a) -> int:
         title, body = render_issue(sub, (diagnosis or {}).get(qid), rel, run_url())
         if a.dry_run or not os.environ.get("GITHUB_TOKEN"):
             (work / f"issue-{qid}.md").write_text(f"# {title}\n\n{body}")
-            print(f"[dry-run] issue écrite dans {work / f'issue-{qid}.md'}")
+            print(f"[dry-run] issue written to {work / f'issue-{qid}.md'}")
             continue
         has_error = any(f["severity"] == "error" for q in sub["queries"] for f in q["findings"])
         res = open_or_update_issue(os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_TOKEN"],
@@ -104,7 +104,7 @@ def main(argv=None) -> int:
 
     c = sub.add_parser("check")
     c.add_argument("--out", default="work")
-    c.add_argument("--fixtures", help="dossier de réponses JSON (mode hors-ligne)")
+    c.add_argument("--fixtures", help="folder of JSON responses (offline mode)")
     c.add_argument("--state", default=str(STATE_DIR))
     c.set_defaults(fn=cmd_check)
 
@@ -117,7 +117,7 @@ def main(argv=None) -> int:
     d.add_argument("--budget", type=float, default=float(os.environ.get("DIAGNOSIS_BUDGET_USD") or 0.5))
     d.add_argument("--max-turns", type=int, default=8)
     d.add_argument("--run-budget", type=float, default=float(os.environ.get("RUN_BUDGET_USD") or 1.0),
-                   help="plafond Claude cumulé pour tout le run")
+                   help="total Claude spend cap for the whole run")
     d.add_argument("--claude-bin", default="claude")
     d.set_defaults(fn=cmd_diagnose)
 
@@ -129,7 +129,7 @@ def main(argv=None) -> int:
                    default=float(os.environ.get("SEARCHAPI_PRICE_PER_SEARCH") or 0.004))
     u.add_argument("--dry-run", action="store_true")
     u.add_argument("--fixture-baseline", action="store_true",
-                   help="tests : laisser un run sur fixtures mettre à jour la baseline")
+                   help="tests only: let a fixtures run update the baseline")
     u.set_defaults(fn=cmd_publish)
 
     a = p.parse_args(argv)

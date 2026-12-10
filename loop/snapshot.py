@@ -47,7 +47,7 @@ def fingerprint(query: dict, profile: EngineProfile, http_status, body) -> dict:
 def compare(prev: dict | None, cur: dict, profile: EngineProfile) -> list[Finding]:
     qid = cur["query_id"]
     if not prev:
-        return [Finding(qid, "NO_BASELINE", "info", "Pas de snapshot précédent : baseline créée")]
+        return [Finding(qid, "NO_BASELINE", "info", "No previous snapshot: baseline created")]
     if cur["http_status"] != 200:
         return []  # transport failure already reported; nothing to diff
     out: list[Finding] = []
@@ -56,13 +56,13 @@ def compare(prev: dict | None, cur: dict, profile: EngineProfile) -> list[Findin
     contract_lost = [k for k in lost if k in profile.contract_keys or k == profile.results_key]
     if contract_lost:
         out.append(Finding(qid, "CONTRACT_KEY_REMOVED", "error",
-                           "Clé(s) de premier niveau du contrat disparue(s)", {"keys": contract_lost,
+                           "Top-level contract key(s) removed", {"keys": contract_lost,
                             "new_keys": sorted(set(cur["top_level_keys"]) - set(prev["top_level_keys"]))}))
         if profile.results_key in contract_lost:
             return out  # coverage/count drops would only be consequences of the same root cause
     feature_lost = [k for k in lost if k not in contract_lost]
     if feature_lost:  # SERP features (knowledge_graph, ads...) come and go
-        out.append(Finding(qid, "SERP_FEATURE_CHANGED", "info", "Blocs SERP absents aujourd'hui",
+        out.append(Finding(qid, "SERP_FEATURE_CHANGED", "info", "SERP blocks missing today",
                            {"removed": feature_lost[:10]}))
 
     pc, cc = prev.get("item_key_coverage", {}), cur.get("item_key_coverage", {})
@@ -71,19 +71,19 @@ def compare(prev: dict | None, cur: dict, profile: EngineProfile) -> list[Findin
     if dropped:
         sev = "error" if any(k in profile.required_fields for k in dropped) else "warn"
         out.append(Finding(qid, "FIELD_COVERAGE_DROP", sev,
-                           "Champ(s) qui disparaissent des résultats", {"fields": dropped}))
+                           "Field(s) disappearing from results", {"fields": dropped}))
     added = sorted(k for k, v in cc.items() if v >= COVERAGE_WAS and pc.get(k, 0.0) < COVERAGE_NOW)
     if added:
-        out.append(Finding(qid, "FIELD_ADDED", "info", "Nouveau(x) champ(s) systématique(s)", {"fields": added}))
+        out.append(Finding(qid, "FIELD_ADDED", "info", "New field(s) present on most results", {"fields": added}))
 
     if prev["result_count"] and cur["result_count"] < prev["result_count"] * COUNT_DROP_RATIO:
-        out.append(Finding(qid, "RESULT_COUNT_DROP", "warn", "Chute du nombre de résultats",
+        out.append(Finding(qid, "RESULT_COUNT_DROP", "warn", "Result count dropped",
                            {"before": prev["result_count"], "now": cur["result_count"]}))
 
     a, b = set(prev.get("ids", [])), set(cur.get("ids", []))
     if a and b:
         jacc = len(a & b) / len(a | b)
         if jacc < CHURN_INFO:
-            out.append(Finding(qid, "CONTENT_CHURN", "info", "Résultats presque entièrement renouvelés",
+            out.append(Finding(qid, "CONTENT_CHURN", "info", "Results almost entirely replaced",
                                {"jaccard": round(jacc, 3)}))
     return out

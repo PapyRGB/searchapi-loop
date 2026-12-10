@@ -53,13 +53,13 @@ def append_cost(row: dict, state_dir: Path = STATE_DIR) -> None:
 
 def step_summary(report: dict, diagnosis: dict | None, row: dict) -> str:
     lines = [f"## SearchApi loop — run {report['run_id']}",
-             f"- Anomalie : **{'oui' if report['anomaly'] else 'non'}**",
-             f"- Coût : SearchApi ${row['searchapi_usd']} ({row['searchapi_billable_requests']} req.) "
+             f"- Anomaly: **{'yes' if report['anomaly'] else 'no'}**",
+             f"- Cost: SearchApi ${row['searchapi_usd']} ({row['searchapi_billable_requests']} req.) "
              f"+ Claude ${row['claude_usd']} = **${row['total_usd']}**"
-             + (f" (+ ${row['claude_subscription_equiv_usd']} en équivalent API, pris sur l'abonnement)"
+             + (f" (+ ${row['claude_subscription_equiv_usd']} API-equivalent, drawn from the subscription)"
                 if row.get("claude_subscription_equiv_usd") else "")]
     for qid, d in (diagnosis or {}).items():
-        lines.append(f"- Diagnostic `{qid}` : {d.get('status')} / {d.get('category', '-')}")
+        lines.append(f"- Diagnosis `{qid}`: {d.get('status')} / {d.get('category', '-')}")
     for f in report["alerting_findings"]:
         lines.append(f"  - `{f}`")
     return "\n".join(lines) + "\n"
@@ -87,48 +87,49 @@ def persist_state(report: dict, work: Path, state_dir: Path = STATE_DIR,
 def render_issue(report: dict, diagnosis: dict | None, report_path: str, run_url: str) -> tuple[str, str]:
     qid = report["focus_query"]
     codes = ", ".join(sorted({f.split(":")[1] for f in report["alerting_findings"]}))
-    demo = "[démo fixtures] " if report.get("mode") == "fixtures" else ""
-    title = f"{demo}[loop] {qid} : {codes}"
+    demo = "[fixtures demo] " if report.get("mode") == "fixtures" else ""
+    title = f"{demo}[loop] {qid}: {codes}"
     out = [
-        f"**Run** : {run_url}  ",
-        f"**Rapport** : `{report_path}`  ",
-        f"**Dédup** : `{report['dedupe_key']}`  ",
-        f"**Autres requêtes en alerte aujourd'hui** : {', '.join(report['other_queries_alerting_today']) or 'aucune'}",
+        f"**Run:** {run_url}  ",
+        f"**Report:** `{report_path}`  ",
+        f"**Dedupe key:** `{report['dedupe_key']}`  ",
+        f"**Other queries alerting today:** {', '.join(report['other_queries_alerting_today']) or 'none'}",
         "",
-        "### Constats déterministes (source de vérité)",
-        "| requête | code | sévérité | message |",
+        "### Deterministic findings (source of truth)",
+        "| query | code | severity | message |",
         "|---|---|---|---|",
     ]
     for q in report["queries"]:
         for f in q["findings"]:
             if f["severity"] in ("error", "warn"):
                 out.append(f"| `{q['query_id']}` | `{f['code']}` | {f['severity']} | {for_markdown(f['message'], 160)} |")
-    out += ["", "<details><summary>Détails des constats (JSON)</summary>", "", "```json"]
+    out += ["", "<details><summary>Finding details (JSON)</summary>", "", "```json"]
     lines = [json.dumps(f, ensure_ascii=False) for q in report["queries"] for f in q["findings"]]
     out += ["\n".join(lines)[:6000].replace("```", "'''"), "```", "</details>", ""]
 
-    out.append("### Diagnostic proposé (LLM, non vérifié)")
+    out.append("### Proposed diagnosis (LLM, unverified)")
     predicted = "none"
     if diagnosis and diagnosis.get("status") == "ok":
         predicted = diagnosis["category"]
-        out += [f"- **Catégorie** : `{predicted}` (confiance {diagnosis['confidence']})",
-                f"- **Résumé** : {for_markdown(diagnosis['summary'])}",
-                f"- **Prochaine vérification** : {for_markdown(diagnosis['next_step'], 400)}",
-                "- **Indices** :"]
+        out += [f"- **Category:** `{predicted}` ({diagnosis['confidence']} confidence)",
+                f"- **Summary:** {for_markdown(diagnosis['summary'])}",
+                f"- **Next check:** {for_markdown(diagnosis['next_step'], 400)}",
+                "- **Evidence:**"]
         out += [f"  - {for_markdown(e, 300)}" for e in diagnosis.get("evidence", [])]
         if diagnosis.get("suspected_injection"):
-            out.append("- ⚠️ Le modèle signale une tentative d'injection dans les données scrapées.")
-        basis = "équivalent API (abonnement)" if diagnosis.get("billing") == "subscription" else "facturé"
-        out.append(f"\n_Modèle `{diagnosis.get('model')}` · coût ${diagnosis.get('cost_usd', 0):.4f} {basis} · "
-                   f"{diagnosis.get('num_turns')} tours_")
+            out.append("- ⚠️ The model reports a prompt-injection attempt in the scraped data.")
+        basis = "API-equivalent (subscription)" if diagnosis.get("billing") == "subscription" else "billed"
+        out.append(f"\n_Model `{diagnosis.get('model')}` · cost ${diagnosis.get('cost_usd', 0):.4f} {basis} · "
+                   f"{diagnosis.get('num_turns')} turns_")
     else:
-        reason = (diagnosis or {}).get("reason", "désactivé")
-        out.append(f"_Indisponible : {for_markdown(reason, 200)}. Les constats ci-dessus restent valables._")
+        reason = (diagnosis or {}).get("reason", "disabled")
+        out.append(f"_Unavailable: {for_markdown(reason, 200)}. The findings above still stand._")
 
-    out += ["", "### Boucle d'apprentissage",
-            "Après analyse, ajoutez **un** label `verdict:<catégorie>` avec la vraie cause "
+    out += ["", "### Feedback loop",
+            "Once triaged, add **one** `verdict:<category>` label with the actual cause "
             "(`api_contract_change`, `parsing_regression`, `empty_or_degraded_results`, `transport_error`, "
-            "`monitor_false_positive`, `unknown`). Cela crée automatiquement une PR avec un cas d'eval.",
+            "`monitor_false_positive`, `unknown`). This opens a PR that adds the case to the evals. "
+            "Closing the issue with a verdict acknowledges it: the same signature will not be reported again.",
             "", f"<!-- loop-report: {report_path} -->",
             f"<!-- loop-query: {qid} -->",
             f"<!-- loop-predicted: {predicted} -->",
@@ -172,7 +173,7 @@ def open_or_update_issue(repo: str, token: str, title: str, body: str, dedupe_ke
     action, num = decide(issues, dedupe_key, has_error)
     if action == "comment":
         _gh("POST", f"/repos/{repo}/issues/{num}/comments", token,
-            json={"body": f"Toujours présent au run du {datetime.now(timezone.utc):%Y-%m-%d}.\n\n" + body})
+            json={"body": f"Still present in the {datetime.now(timezone.utc):%Y-%m-%d} run.\n\n" + body})
         return {"action": "commented", "number": num}
     if action != "create":
         return {"action": action, "number": num}

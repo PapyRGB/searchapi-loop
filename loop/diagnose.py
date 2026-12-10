@@ -94,7 +94,7 @@ def run_diagnosis(report: dict, ws: Path, *, model: str = DEFAULT_MODEL, budget_
                   history_dir: Path | None = None) -> dict:
     mode = auth_mode()
     if mode is None:
-        return unavailable("aucune authentification Anthropic (ANTHROPIC_API_KEY ou CLAUDE_CODE_OAUTH_TOKEN)")
+        return unavailable("no Anthropic credential (ANTHROPIC_API_KEY or CLAUDE_CODE_OAUTH_TOKEN)")
     build_workspace(report, ws, history_dir)
     if "/" in claude_bin:  # relative path must survive the cwd change
         claude_bin = str(Path(claude_bin).resolve())
@@ -113,25 +113,25 @@ def run_diagnosis(report: dict, ws: Path, *, model: str = DEFAULT_MODEL, budget_
         proc = subprocess.run(claude_command(claude_bin, model, budget_usd, max_turns, mode), cwd=ws, env=env,
                               capture_output=True, text=True, timeout=timeout_s, stdin=subprocess.DEVNULL)
     except FileNotFoundError:
-        return unavailable(f"binaire introuvable: {claude_bin}")
+        return unavailable(f"binary not found: {claude_bin}")
     except subprocess.TimeoutExpired:
-        return unavailable(f"timeout après {timeout_s}s")
+        return unavailable(f"timed out after {timeout_s}s")
     elapsed = round(time.monotonic() - t0, 1)
     try:
         payload = json.loads(proc.stdout)
     except json.JSONDecodeError:
-        return unavailable(f"sortie non-JSON (exit {proc.returncode}): {proc.stderr[-200:]}", elapsed_s=elapsed)
+        return unavailable(f"non-JSON output (exit {proc.returncode}): {proc.stderr[-200:]}", elapsed_s=elapsed)
 
     meta = {"model": model, "billing": mode, "cost_usd": float(payload.get("total_cost_usd") or 0.0),
             "num_turns": payload.get("num_turns"), "elapsed_s": elapsed,
             "permission_denials": len(payload.get("permission_denials") or [])}
     if payload.get("is_error") or "structured_output" not in payload:
-        return unavailable(f"run en erreur: {str(payload.get('result', ''))[:200]}", **meta)
+        return unavailable(f"run failed: {str(payload.get('result', ''))[:200]}", **meta)
 
     diag = payload["structured_output"]
     errors = list(Draft202012Validator(DIAG_SCHEMA).iter_errors(diag))
     if errors:
-        return unavailable(f"sortie hors schéma: {errors[0].message[:150]}", **meta)
+        return unavailable(f"output does not match schema: {errors[0].message[:150]}", **meta)
     diag = _scrub(diag)
     return {"status": "ok", **diag, **meta}
 

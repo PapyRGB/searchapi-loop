@@ -27,7 +27,7 @@ def check_transport(query_id: str, http_status, error) -> list[Finding]:
     if http_status == 200 and not error:
         return []
     return [Finding(query_id, "FETCH_FAILED", "error",
-                    f"Requête en échec (HTTP {http_status})", {"error": truncate(error or "", 300)})]
+                    f"Request failed (HTTP {http_status})", {"error": truncate(error or "", 300)})]
 
 
 def check_schema(query_id: str, engine: str, body: dict) -> list[Finding]:
@@ -37,7 +37,7 @@ def check_schema(query_id: str, engine: str, body: dict) -> list[Finding]:
     sample = [{"path": "/".join(map(str, e.absolute_path)) or "<root>",
                "rule": e.validator, "msg": truncate(e.message, 160)} for e in errors[:8]]
     return [Finding(query_id, "SCHEMA_VIOLATION", "error",
-                    f"{len(errors)} violation(s) du schéma {engine}", {"count": len(errors), "sample": sample})]
+                    f"{len(errors)} {engine} schema violation(s)", {"count": len(errors), "sample": sample})]
 
 
 def check_status(query_id: str, body: dict) -> list[Finding]:
@@ -45,7 +45,7 @@ def check_status(query_id: str, body: dict) -> list[Finding]:
     if status in (None, "Success"):
         return []  # absence already reported by the schema
     return [Finding(query_id, "STATUS_NOT_SUCCESS", "error",
-                    f"search_metadata.status = {truncate(str(status), 40)!r}")]
+                    f"search_metadata.status is {truncate(str(status), 40)!r}")]
 
 
 def check_results(query_id: str, profile: EngineProfile, body: dict) -> list[Finding]:
@@ -55,10 +55,10 @@ def check_results(query_id: str, profile: EngineProfile, body: dict) -> list[Fin
     out: list[Finding] = []
     n = len(items)
     if n == 0:
-        return [Finding(query_id, "EMPTY_RESULTS", "error", f"`{profile.results_key}` est vide")]
+        return [Finding(query_id, "EMPTY_RESULTS", "error", f"`{profile.results_key}` is empty")]
     if n < profile.min_results:
         out.append(Finding(query_id, "LOW_RESULT_COUNT", "warn",
-                           f"{n} résultats < minimum attendu {profile.min_results}", {"count": n}))
+                           f"{n} results, below expected minimum {profile.min_results}", {"count": n}))
 
     # Positions must be exactly 1..n, in order (no gap, no duplicate, no reordering).
     positions = [it.get("position") for it in items if isinstance(it, dict)]
@@ -68,7 +68,7 @@ def check_results(query_id: str, profile: EngineProfile, body: dict) -> list[Fin
         missing = sorted(set(expected) - set(ints))
         dupes = sorted({p for p in ints if ints.count(p) > 1})
         out.append(Finding(query_id, "POSITION_DISCONTINUITY", "error",
-                           "Positions non continues (attendu 1..n dans l'ordre)",
+                           "Positions are not continuous (expected 1..n in order)",
                            {"positions": positions[:30], "missing": missing[:10], "duplicates": dupes[:10],
                             "first": positions[0] if positions else None}))
 
@@ -91,10 +91,10 @@ def check_results(query_id: str, profile: EngineProfile, body: dict) -> list[Fin
         (broken if level == "broken" else unencoded).append(entry)
     if broken:
         out.append(Finding(query_id, "INVALID_LINKS", "error",
-                           f"{len(broken)}/{n} liens invalides", {"count": len(broken), "sample": broken[:5]}))
+                           f"{len(broken)}/{n} broken links", {"count": len(broken), "sample": broken[:5]}))
     if unencoded:
         out.append(Finding(query_id, "LINK_NOT_PERCENT_ENCODED", "warn",
-                           f"{len(unencoded)}/{n} liens avec caractères non encodés (espaces, non-ASCII)",
+                           f"{len(unencoded)}/{n} links with unencoded characters (spaces, non-ASCII)",
                            {"count": len(unencoded), "sample": unencoded[:5]}))
 
     # Required fields non-empty (the schema checks presence; this catches "" / null).
@@ -105,14 +105,14 @@ def check_results(query_id: str, profile: EngineProfile, body: dict) -> list[Fin
             empty[f] = k
     if empty:
         out.append(Finding(query_id, "EMPTY_REQUIRED_FIELDS", "error",
-                           "Champs requis vides", {"empty_counts": empty}))
+                           "Required fields are empty", {"empty_counts": empty}))
 
     # Tripwire on attacker-controlled text. Info only: a weird title is not an API bug.
     flagged = [it.get("position") for it in items if isinstance(it, dict)
                and any(looks_like_injection(str(it.get(k, ""))) for k in ("title", "snippet", "description"))]
     if flagged:
         out.append(Finding(query_id, "SUSPICIOUS_SCRAPED_TEXT", "info",
-                           "Texte scrapé ressemblant à une injection de prompt", {"positions": flagged[:10]}))
+                           "Scraped text that looks like a prompt injection", {"positions": flagged[:10]}))
     return out
 
 

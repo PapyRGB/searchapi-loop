@@ -33,7 +33,7 @@ def main(argv=None) -> int:
 
     cases = sorted(Path(a.cases).glob("*.json"))
     if not cases:
-        print("Aucun cas d'eval.")
+        print("No eval cases.")
         return 0
     rows, cost = [], 0.0
     with tempfile.TemporaryDirectory() as tmp:
@@ -49,11 +49,11 @@ def main(argv=None) -> int:
     n = len(rows)
     acc = sum(r[3] for r in rows) / n
     fp = sum(1 for r in rows if r[1] == "monitor_false_positive")
-    lines = [f"## Evals — `{a.model}` — {n} cas",
-             f"- Exactitude du diagnostic (LLM vs humain) : **{acc:.0%}**",
-             f"- Précision du détecteur (alertes non jugées faux positifs) : **{(n - fp) / n:.0%}**",
-             f"- Coût total : ${cost:.4f} (moyenne ${cost / n:.4f}/cas)", "",
-             "| cas | attendu | obtenu | ok | $ |", "|---|---|---|---|---|"]
+    lines = [f"## Evals — `{a.model}` — {n} cases",
+             f"- Diagnosis accuracy (LLM vs human): **{acc:.0%}**",
+             f"- Detector precision (alerts not judged false positives): **{(n - fp) / n:.0%}**",
+             f"- Total cost: ${cost:.4f} (mean ${cost / n:.4f}/case)", "",
+             "| case | expected | got | ok | $ |", "|---|---|---|---|---|"]
     lines += [f"| {i} | {e} | {g} | {'✅' if ok else '❌'} | {c:.4f} |" for i, e, g, ok, c in rows]
     out = "\n".join(lines) + "\n"
     print(out)

@@ -1,12 +1,12 @@
 name: evals
 
-# Rejoue tous les cas étiquetés par des humains contre le prompt + modèle actuels.
-# À lancer avant de changer de modèle (ex. Sonnet -> Haiku) ou de modifier le prompt.
+# Replays every human-labelled case against the current prompt + model.
+# Run it before switching models (e.g. Sonnet -> Haiku) or changing the prompt.
 on:
   workflow_dispatch:
     inputs:
       model:
-        description: "Modèle à évaluer"
+        description: "Model to evaluate"
         required: false
         default: "claude-sonnet-5-5"
   pull_request:
