@@ -9,7 +9,8 @@ a GitHub issue. A human's verdict on that issue becomes an eval case.
 - **It found a real defect on its first day live.** SearchApi decodes Amazon *sponsored* links twice. For any
   query containing a `+`, the search keyword those links carry is corrupted: `c++ programming book` reads back as
   `c   programming book` on 12/12 sponsored links, while 48/48 organic links (the control) stay correct. The origin
-  is proven from the HTML SearchApi stored, not guessed (see *Link provenance* below).
+  is proven from the HTML SearchApi stored, not guessed (see *Link provenance* below). Reported to SearchApi
+  support on 2026-12-10.
 - **Deterministic detection, LLM diagnosis only.** Rules decide whether there is an alert. Claude Code
   (`claude -p`) then proposes a cause, read-only, with no shell, no network and no GitHub rights.
 - **One secret per job.** `check` sees the SearchApi key, `diagnose` the Anthropic credential, `publish` the
@@ -47,13 +48,13 @@ Detection is **deterministic**. The LLM never decides whether there is an alert.
 | `STATUS_NOT_SUCCESS` | error | `search_metadata.status` ≠ `Success` |
 | `EMPTY_RESULTS` | error | Empty results array |
 | `POSITION_DISCONTINUITY` | error | Positions are not exactly `1..n` in order (gap, duplicate or reordering). YouTube numbers positions page-wide (videos, playlists and shorts share one sequence), so there the union of all blocks must be `1..N` and videos must be strictly increasing |
-| `INVALID_LINKS` | error | Broken link: missing, not http(s), invalid host, or outside the expected domain (amazon.*, youtube.com) |
+| `INVALID_LINKS` | error | Broken link: missing, not http(s), invalid host, or outside the expected domain (a fixed list of Amazon domains, youtube.com) |
 | `LINK_NOT_PERCENT_ENCODED` | warn | Valid link carrying raw spaces or non-ASCII characters instead of %-encoding: browsers repair it, strict URL parsers reject it |
 | `EMPTY_REQUIRED_FIELDS` | error | Required field present but empty |
 | `CONTRACT_KEY_REMOVED` | error | Contract key gone since yesterday (`organic_results`, `videos`, `search_metadata`…) |
 | `FIELD_COVERAGE_DROP` | error/warn | Field present on ≥ 90% of results yesterday and on < 50% today (error if required) |
 | `RESULT_COUNT_DROP`, `LOW_RESULT_COUNT` | warn | Less than half of yesterday's results, or below the expected minimum |
-| `CONTENT_CHURN`, `SERP_FEATURE_CHANGED`, `FIELD_ADDED`, `SUSPICIOUS_SCRAPED_TEXT` | info | Recorded in the report, never raise an alert |
+| `NO_BASELINE`, `CONTENT_CHURN`, `SERP_FEATURE_CHANGED`, `FIELD_ADDED`, `SUSPICIOUS_SCRAPED_TEXT` | info | Recorded in the report, never raise an alert |
 | `LINK_PROVENANCE` | info | Only when a link finding fired: where the flagged links come from, read from the HTML SearchApi scraped (see below). Evidence for the diagnosis, never an alert of its own |
 
 **Design choice.** The snapshot compares the *shape* of the response (keys, field coverage, result count), not its
@@ -130,6 +131,8 @@ Scope, stated plainly: the product path (`/dp/<ASIN>`) is intact, so each link s
 is lost is the search context the link carries, for every query that contains a `+` (`c++`, `a+b`, `1+1`). A `%`
 followed by a non-hex character (`100% cotton`) reads back unchanged with `parse_qs` (derived, not run live): that
 case would be cosmetic only.
+
+Reported to SearchApi support on 2026-12-10, with both search ids above.
 
 **Links.** The check is syntactic and domain-based, with no live HTTP request. Amazon and YouTube rate-limit CI IPs,
 which would produce false alerts.
@@ -246,8 +249,8 @@ marginal spend is zero, but it consumes the subscription limits.
 diagnosis. The clearest gain is **detection latency**: a contract break is seen within 24 hours instead of waiting
 for a customer to report it.
 
-**One accepted limitation.** The loop sees 4 queries and the parsed JSON, not the source HTML. It therefore
-detects *global* breaks (contract, parsing, transport), not a degradation specific to one query, nor the loss of
+**One accepted limitation.** The loop sees 4 queries and judges the parsed JSON; it reads the stored HTML only
+to trace a flagged link. It therefore detects *global* breaks (contract, parsing, transport), not a degradation specific to one query, nor the loss of
 a SERP block SearchApi never extracted. For link defects, `LINK_PROVENANCE` now tells from the stored
 HTML whether SearchApi's extraction or the engine's page produced the bad link, deterministically rather than
 by asking the model. For every other defect the diagnosis is still a hypothesis.
