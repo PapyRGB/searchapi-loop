@@ -104,7 +104,7 @@ def test_plus_in_query_double_decoded_is_semantic_corruption_blamed_on_extractio
     assert all(x["keywords"] == q for x in r["links"] if x["kind"] == "organic")
     assert r["attribution"] == {"altered_sponsored": 2, "page_carries_query": 2, "origin_extraction": 2}
     assert r["links_source"] == "json_url" and r["json_url_matches_api_body"] is True
-    assert r["usage_delta"] == 1 and r["search_id"] == SID
+    assert r["balance_spent"] == 1 and r["search_id"] == SID
 
 
 def test_spaces_only_is_cosmetic(tmp_path):

@@ -96,6 +96,28 @@ page weighs megabytes and is entirely third-party text. `html_url` is public: th
 and still only goes to `https://www.searchapi.io` (no other host, no redirects, 8 MB cap). The HTML is kept as a 14-day CI
 artifact (`work/raw/<query>.html`) for a human to check, never committed. `PROVENANCE_ENABLED=false` turns it off.
 
+**Does the double decoding change the meaning? Yes, when the query contains a `+` (2026-12-10, search
+`search_Lpb2Z8vDqdsLZqOgjkVgQzRy`, query `c++ programming book`).** On `usb c cable` both forms mean the same thing,
+so that capture only showed a conformance defect. To test the meaning, `tools/probe.py` (run by `probe.yml`, one
+search) reads the stored JSON (`json_url`) and HTML (`html_url`), parses `keywords` with `parse_qs` and compares it
+with the typed query. The decision rule was written down before the run (module docstring). Result:
+`semantic_corruption`.
+
+| | Sponsored (12) | Organic (48, control) |
+|---|---|---|
+| `keywords` in the JSON, as written | `c++ programming book` | `c%2B%2B+programming+book` |
+| `keywords` read by `parse_qs` | `c   programming book` (12/12) | `c++ programming book` (48/48) |
+| `keywords` on the page, after the redirect's single decoding | `c++ programming book` (12/12) | `c++ programming book` |
+| Provenance (`classify_link`) | `extraction`, `unwrapped:url/percent_decoded+plus_decoded` | `engine_page / as_is` |
+
+On the page, the sponsored redirect carries `keywords%3Dc%252B%252B%2Bprogramming%2Bbook`: decoded once, that is
+`c%2B%2B+programming+book`, which is correct. SearchApi decodes a second time, so the `%2B` become literal `+`
+characters, which standard query parsers (`parse_qs`, `URLSearchParams`) read as spaces. `json_url` and the live API response carry the same links.
+Scope, stated plainly: the product path (`/dp/<ASIN>`) is intact, so each link still opens the right product. What
+is lost is the search context the link carries, for every query that contains a `+` (`c++`, `a+b`, `1+1`). A `%`
+followed by a non-hex character (`100% cotton`) reads back unchanged with `parse_qs` (derived, not run live): that
+case would be cosmetic only.
+
 **Links.** The check is syntactic and domain-based, with no live HTTP request. Amazon and YouTube rate-limit CI IPs,
 which would produce false alerts.
 
@@ -174,12 +196,13 @@ gh repo create searchapi-loop --private --source . --push
 ./scripts/bootstrap.sh            # secrets, variables, labels
 gh workflow run searchapi-loop -f fixtures=tests/fixtures/broken   # demo without SearchApi credits
 gh workflow run searchapi-loop    # first live run = baseline creation
+gh workflow run probe -f q='c++ programming book'   # one-off probe, 1 search, refuses below 20 left
 ```
 
 A fixtures demo opens issues prefixed with `[fixtures demo]`, uses no SearchApi credits and never touches the
 live baseline.
 
-Offline tests: `pip install -r requirements.txt pytest && pytest -q` (41 tests, with a fake `claude` binary that
+Offline tests: `pip install -r requirements.txt pytest && pytest -q` (63 tests, with a fake `claude` binary that
 checks the security flags).
 
 ## Interview notes

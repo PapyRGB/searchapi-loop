@@ -241,7 +241,8 @@ def render_summary(result: dict) -> str:
     acc_b, acc_a = result.get("account_before") or {}, result.get("account_after") or {}
     if acc_b:
         lines.append(f"- balance before: {acc_b.get('remaining_searches')} searches; after: "
-                     f"{acc_a.get('remaining_searches', 'n/a')}; month usage delta: {result.get('usage_delta', 'n/a')}")
+                     f"{acc_a.get('remaining_searches', 'n/a')} (spent: {result.get('balance_spent', 'n/a')}, "
+                     "for 1 search, 2 balance reads and 2 stored-copy reads)")
     if result.get("attribution"):
         a = result["attribution"]
         lines.append(f"- altered sponsored links whose page anchor carries the exact query: "
@@ -349,10 +350,11 @@ def run(query: str, api_key: str, out_dir: Path, *, session=None, min_searches: 
     try:
         after = read_account(api_key, sess)
         result["account_after"] = after
-        b, a = result["account_before"].get("current_month_usage"), after.get("current_month_usage")
+        # 1 = only the search was charged: neither /me read nor the stored-copy reads were.
+        # The balance is the reliable signal: current_month_usage stays 0 on a credits-only account.
+        b, a = result["account_before"].get("remaining_searches"), after.get("remaining_searches")
         if _num(a) and _num(b):
-            # 1 = only the search was counted: /me and the stored-copy reads were not.
-            result["usage_delta"] = a - b
+            result["balance_spent"] = b - a
     except Refused as exc:
         result["account_after_error"] = str(exc)
 
