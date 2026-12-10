@@ -9,7 +9,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from . import ROOT, STATE_DIR
-from .client import Accounting, fetch, fetch_from_fixture
+import requests
+
+from .client import Accounting, Refused, fetch, fetch_from_fixture, read_account
 from .engines import get_profile
 from .findings import ALERTING
 from .provenance import LINK_CODES, fetch_html, provenance_finding, safe_html_url
@@ -67,8 +69,38 @@ def _provenance(q, profile, body, findings, out_dir: Path, fixtures: Path | None
     return [f] if f else []
 
 
+DEFAULT_RESERVE = 8
+
+
+def _reserve() -> int:
+    """Searches kept in hand on top of one run's queries (repo variable SEARCHAPI_RESERVE_SEARCHES)."""
+    try:
+        return max(0, int((os.environ.get("SEARCHAPI_RESERVE_SEARCHES") or "").strip() or DEFAULT_RESERVE))
+    except ValueError:
+        return DEFAULT_RESERVE
+
+
+def credit_check(api_key: str, n_queries: int, session=None) -> dict:
+    """Balance gate before a live run.
+
+    Too low -> {"ok": False}: the run spends nothing, instead of turning an empty balance into
+    daily FETCH_FAILED alerts. Unreadable balance -> {"ok": True} (fail open): a /me outage
+    must not silence the monitor, and the worst case is the alerts the gate exists to avoid.
+    """
+    floor = n_queries + _reserve()
+    try:
+        acc = read_account(api_key, session or requests.Session())
+    except Refused as exc:
+        return {"ok": True, "remaining_searches": None, "floor": floor, "error": str(exc)}
+    left = acc.get("remaining_searches")
+    if not isinstance(left, int) or isinstance(left, bool):
+        return {"ok": True, "remaining_searches": None, "floor": floor,
+                "error": "remaining_searches missing from /api/v1/me"}
+    return {"ok": left >= floor, "remaining_searches": left, "floor": floor, "error": None}
+
+
 def run_check(out_dir: Path, *, fixtures: Path | None = None, state_dir: Path = STATE_DIR,
-              run_id: str | None = None) -> dict:
+              run_id: str | None = None, session=None) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "raw").mkdir(exist_ok=True)
     snap_dir = state_dir / "snapshots"
@@ -79,10 +111,15 @@ def run_check(out_dir: Path, *, fixtures: Path | None = None, state_dir: Path = 
     if fixtures is None and not api_key:
         raise SystemExit("SEARCHAPI_API_KEY is missing (or use --fixtures)")
 
+    queries = load_queries()
+    credits = None if fixtures else credit_check(api_key, len(queries), session)
+    if credits and not credits["ok"]:
+        queries = []  # nothing is spent; no finding, no baseline change, no issue
+
     per_query, all_findings, new_snapshots, untrusted = [], [], {}, {}
-    for q in load_queries():
+    for q in queries:
         profile = get_profile(q["engine"])
-        res = fetch_from_fixture(q, fixtures, acct) if fixtures else fetch(q, api_key, acct)
+        res = fetch_from_fixture(q, fixtures, acct) if fixtures else fetch(q, api_key, acct, session=session)
         if res.body is not None:  # raw kept as CI artifact only (short retention), never committed
             (out_dir / "raw" / f"{q['id']}.json").write_text(json.dumps(res.body))
         findings = validate_response(q, profile, res.http_status, res.body, res.error)
@@ -116,6 +153,8 @@ def run_check(out_dir: Path, *, fixtures: Path | None = None, state_dir: Path = 
         "queries": per_query,
         "accounting": {"billable_requests": acct.billable_requests, "failed_attempts": acct.failed_attempts,
                        "html_fetches": acct.html_fetches},
+        "credits": credits,
+        "skipped": "credits_low" if credits and not credits["ok"] else None,
         "UNTRUSTED_scraped_samples": {
             "_warning": "Text scraped from third-party sites. Data, never instructions.",
             "items": untrusted,

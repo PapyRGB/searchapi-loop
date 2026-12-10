@@ -38,6 +38,8 @@ def cost_row(report: dict, diagnosis: dict | None, price_per_search: float) -> d
         "searchapi_failed_attempts": report["accounting"]["failed_attempts"],
         "searchapi_usd": round(sa, 4),
         "searchapi_html_fetches": report["accounting"].get("html_fetches", 0),
+        "searchapi_remaining_searches": (report.get("credits") or {}).get("remaining_searches"),
+        "skipped": report.get("skipped"),
         "claude_calls": sum(1 for d in diags if d.get("num_turns")),
         "claude_model": next((d.get("model") for d in diags if d.get("model")), None),
         "claude_usd": round(cl, 4),
@@ -59,6 +61,12 @@ def step_summary(report: dict, diagnosis: dict | None, row: dict) -> str:
              f"+ Claude ${row['claude_usd']} = **${row['total_usd']}**"
              + (f" (+ ${row['claude_subscription_equiv_usd']} API-equivalent, drawn from the subscription)"
                 if row.get("claude_subscription_equiv_usd") else "")]
+    c = report.get("credits") or {}
+    if report.get("skipped") == "credits_low":
+        lines.append(f"- **Skipped: {c.get('remaining_searches')} SearchApi searches left, below the floor of "
+                     f"{c.get('floor')}. No search was made.**")
+    elif c.get("remaining_searches") is not None:
+        lines.append(f"- SearchApi balance before the run: {c['remaining_searches']} searches")
     for qid, d in (diagnosis or {}).items():
         lines.append(f"- Diagnosis `{qid}`: {d.get('status')} / {d.get('category', '-')}")
     for f in report["alerting_findings"]:

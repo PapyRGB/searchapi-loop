@@ -44,6 +44,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}   # read-only here (contents, issues)
           LOOP_ENABLED: ${{ vars.LOOP_ENABLED }}
           PROVENANCE_ENABLED: ${{ vars.PROVENANCE_ENABLED }}   # unset = on; 'false' skips the stored-HTML fetch
+          SEARCHAPI_RESERVE_SEARCHES: ${{ vars.SEARCHAPI_RESERVE_SEARCHES }}   # unset = 8 kept on top of one run
           FIXTURES: ${{ inputs.fixtures }}   # passed via env, never interpolated into the script
         run: |
           if [ -n "$FIXTURES" ]; then python tests/make_fixtures.py; fi

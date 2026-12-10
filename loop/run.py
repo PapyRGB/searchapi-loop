@@ -35,6 +35,13 @@ def cmd_check(a) -> int:
     from .check import alerting_queries, run_check
     report = run_check(Path(a.out), fixtures=Path(a.fixtures) if a.fixtures else None,
                        state_dir=Path(a.state))
+    if report.get("skipped") == "credits_low":
+        c = report["credits"]
+        print(f"::warning title=SearchApi credits low::{c['remaining_searches']} searches left, "
+              f"below the floor of {c['floor']}: no search this run. Top up, or lower "
+              f"SEARCHAPI_RESERVE_SEARCHES.")
+    elif report.get("credits") and report["credits"].get("error"):
+        print(f"::warning title=SearchApi balance unknown::{report['credits']['error']}: searching anyway.")
     if report["anomaly"]:
         report["quiet_queries"] = _quiet_queries(report)
         (Path(a.out) / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False))

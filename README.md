@@ -16,7 +16,7 @@ a GitHub issue. A human's verdict on that issue becomes an eval case.
 - **One secret per job.** `check` sees the SearchApi key, `diagnose` the Anthropic credential, `publish` the
   GitHub token. Scraped text is treated as untrusted input ([security](#security-scraped-data-is-untrusted)).
 - **Human corrections become evals.** A `verdict:*` label on an issue turns into an eval case, which measures both
-  diagnosis accuracy and the false-positive rate of the rules. 63 offline tests.
+  diagnosis accuracy and the false-positive rate of the rules. 76 offline tests.
 
 ```mermaid
 flowchart LR
@@ -167,6 +167,10 @@ trigger any action. That is why the diagnosis is labelled "unverified" and shown
 | Claude (subscription) | same figure, logged separately (`claude_subscription_equiv_usd`) | **API-equivalent**: nothing is billed per call; usage counts against the subscription limits |
 | GitHub Actions | free on standard runners for public repos | $0 |
 
+The SearchApi figure is priced at the Developer rate. The demo account runs on free credits, so nothing is
+actually spent: the balance (`searchapi_remaining_searches`, read from `GET /api/v1/me` before each run) is what
+goes down.
+
 Caps: `--max-budget-usd` per diagnosis (`DIAGNOSIS_BUDGET_USD`, $0.50 by default) and a total cap per run
 (`RUN_BUDGET_USD`, $1). Beyond that, the diagnosis becomes "unavailable" and the alert is still sent.
 
@@ -175,6 +179,11 @@ Caps: `--max-budget-usd` per diagnosis (`DIAGNOSIS_BUDGET_USD`, $0.50 by default
 - `LOOP_ENABLED` (repository variable) ≠ `true`: the `check` job is skipped, so nothing runs.
 - `DIAGNOSIS_ENABLED` ≠ `true`: detection and issues continue, without calling the LLM.
 - `gh variable set LOOP_ENABLED --body false` is enough, no commit needed.
+- **Credit guard (automatic).** Before searching, `check` reads the balance. Below one run's queries plus a
+  reserve (`SEARCHAPI_RESERVE_SEARCHES`, 8 by default, so 12 searches), the run makes no search, raises no
+  alert and leaves the baseline alone; a warning shows in the job and the summary. An empty balance would otherwise
+  turn into four `FETCH_FAILED` alerts a day. If the balance cannot be read, the run searches anyway: a `/me`
+  outage must not silence the monitor.
 
 ## Feedback loop (human corrections → evals)
 
@@ -187,6 +196,10 @@ Caps: `--max-budget-usd` per diagnosis (`DIAGNOSIS_BUDGET_USD`, $0.50 by default
    - **detector precision**: share of alerts the human did not judge `monitor_false_positive`.
      This one tells whether the *rules* are right.
 4. Each case records `hours_to_verdict` (issue creation → label): triage time is measured, not claimed.
+
+Latest run ([evals, 2026-12-10](https://github.com/PapyRGB/searchapi-loop/actions/runs/48663005118),
+`claude-sonnet-5-5`, 7 cases): diagnosis accuracy 86% (6/7), detector precision 71%, $0.028 per case. Seven cases
+is a small sample: earlier runs on 5 to 6 cases ranged from 83% to 100%.
 
 Four synthetic seed cases are included, one of them a deliberate false positive: `youtu.be` links are legitimate,
 but `engines.py` only accepts `youtube.com`. Getting it right requires reading the checker's code.
@@ -218,7 +231,7 @@ gh workflow run probe -f q='c++ programming book'   # one-off probe, 1 search, r
 A fixtures demo opens issues prefixed with `[fixtures demo]`, uses no SearchApi credits and never touches the
 live baseline.
 
-Offline tests: `pip install -r requirements.txt pytest && pytest -q` (63 tests, with a fake `claude` binary that
+Offline tests: `pip install -r requirements.txt pytest && pytest -q` (76 tests, with a fake `claude` binary that
 checks the security flags).
 
 ## Design notes
