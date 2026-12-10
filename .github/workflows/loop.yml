@@ -1,0 +1,129 @@
+name: searchapi-loop
+
+# Déclencheur : cron quotidien (UTC). Minute 17 pour éviter le pic de :00 où GitHub retarde les crons.
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+    inputs:
+      fixtures:
+        description: "Démo hors-ligne : dossier de fixtures (ex. tests/fixtures/broken). Vide = appel réel."
+        required: false
+        default: ""
+
+permissions: {}            # rien par défaut ; chaque job demande le strict minimum
+concurrency:
+  group: searchapi-loop
+  cancel-in-progress: false
+
+jobs:
+  # 1) Détection déterministe. Seul job qui voit la clé SearchApi. Lecture seule sur le dépôt.
+  check:
+    if: vars.LOOP_ENABLED == 'true'          # KILL SWITCH : Settings > Variables > LOOP_ENABLED
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      anomaly: ${{ steps.check.outputs.anomaly }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - id: check
+        env:
+          SEARCHAPI_API_KEY: ${{ secrets.SEARCHAPI_API_KEY }}
+          LOOP_ENABLED: ${{ vars.LOOP_ENABLED }}
+          FIXTURES: ${{ inputs.fixtures }}   # passé par env, jamais interpolé dans le script
+        run: |
+          if [ -n "$FIXTURES" ]; then python tests/make_fixtures.py; fi
+          python -m loop.run check --out work ${FIXTURES:+--fixtures "$FIXTURES"}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: check
+          path: work/
+          retention-days: 14
+
+  # 2) Diagnostic LLM en lecture seule. Seul job qui voit la clé Anthropic.
+  #    Aucun droit d'écriture GitHub, pas de credentials git persistés, outils Read/Grep/Glob uniquement.
+  diagnose:
+    needs: check
+    if: needs.check.outputs.anomaly == 'true' && vars.DIAGNOSIS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Install Claude Code (version épinglée)
+        env:
+          CLAUDE_CODE_VERSION: ${{ vars.CLAUDE_CODE_VERSION || '2.1.337' }}
+        run: npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+      - uses: actions/download-artifact@v4
+        with:
+          name: check
+          path: work/
+      - name: Diagnose (claude -p, read-only)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DIAGNOSIS_ENABLED: ${{ vars.DIAGNOSIS_ENABLED }}
+          DIAGNOSIS_MODEL: ${{ vars.DIAGNOSIS_MODEL }}
+          DIAGNOSIS_BUDGET_USD: ${{ vars.DIAGNOSIS_BUDGET_USD }}
+          RUN_BUDGET_USD: ${{ vars.RUN_BUDGET_USD }}
+        run: python -m loop.run diagnose --report work/report.json --out diagnosis.json --workspace "$RUNNER_TEMP/diag_ws"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: diagnosis
+          path: diagnosis.json
+          retention-days: 14
+
+  # 3) Publication. Seul job qui écrit sur GitHub. Ne lance jamais le modèle, ne voit aucune clé d'API.
+  publish:
+    needs: [check, diagnose]
+    if: always() && needs.check.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write   # commit de state/ (snapshots, anomalies, costs.jsonl)
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: check
+          path: work/
+      - uses: actions/download-artifact@v4
+        continue-on-error: true            # absent si pas d'anomalie ou LLM coupé
+        with:
+          name: diagnosis
+          path: diag/
+      - name: Publish (issue + coût)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SEARCHAPI_PRICE_PER_SEARCH: ${{ vars.SEARCHAPI_PRICE_PER_SEARCH }}
+        run: python -m loop.run publish --work work --diagnosis diag/diagnosis.json
+      - name: Commit state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/
+          git diff --cached --quiet || git commit -m "loop: state $(date -u +%F) [skip ci]"
+          git pull --rebase --autostash
+          git push

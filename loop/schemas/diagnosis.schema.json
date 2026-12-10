@@ -1,0 +1,51 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "category",
+    "confidence",
+    "summary",
+    "evidence",
+    "next_step"
+  ],
+  "properties": {
+    "category": {
+      "type": "string",
+      "enum": [
+        "api_contract_change",
+        "parsing_regression",
+        "empty_or_degraded_results",
+        "transport_error",
+        "monitor_false_positive",
+        "unknown"
+      ]
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 600
+    },
+    "evidence": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "string",
+        "maxLength": 300
+      }
+    },
+    "next_step": {
+      "type": "string",
+      "maxLength": 400
+    },
+    "suspected_injection": {
+      "type": "boolean"
+    }
+  }
+}

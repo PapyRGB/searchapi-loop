@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "searchapi-loop/amazon_search.schema.json",
+  "title": "SearchApi amazon_search response (contract surveillé)",
+  "description": "Contrat minimal : on n'exige que ce qu'un client utilise. additionalProperties reste ouvert pour ne pas alerter sur des ajouts.",
+  "type": "object",
+  "required": [
+    "search_metadata",
+    "search_parameters",
+    "organic_results"
+  ],
+  "properties": {
+    "search_metadata": {
+      "type": "object",
+      "required": [
+        "id",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "total_time_taken": {
+          "type": "number"
+        }
+      }
+    },
+    "search_parameters": {
+      "type": "object",
+      "required": [
+        "engine"
+      ],
+      "properties": {
+        "engine": {
+          "const": "amazon_search"
+        }
+      }
+    },
+    "organic_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "position",
+          "asin",
+          "title",
+          "link"
+        ],
+        "properties": {
+          "position": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "asin": {
+            "type": "string",
+            "pattern": "^[A-Z0-9]{10}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "link": {
+            "type": "string",
+            "minLength": 1
+          },
+          "extracted_price": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "rating": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

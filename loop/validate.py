@@ -1,0 +1,133 @@
+"""Deterministic checks on ONE response: JSON Schema + invariants.
+
+No LLM here. "How do I know it's wrong" is answered by this file and compare.py.
+"""
+from __future__ import annotations
+
+import json
+from functools import lru_cache
+from urllib.parse import urlparse
+
+from jsonschema import Draft202012Validator
+
+from . import SCHEMAS_DIR
+from .engines import EngineProfile
+from .findings import Finding
+from .sanitize import looks_like_injection, truncate
+
+
+@lru_cache(maxsize=None)
+def _validator(engine: str) -> Draft202012Validator:
+    schema = json.loads((SCHEMAS_DIR / f"{engine}.schema.json").read_text())
+    return Draft202012Validator(schema)
+
+
+def check_transport(query_id: str, http_status, error) -> list[Finding]:
+    if http_status == 200 and not error:
+        return []
+    return [Finding(query_id, "FETCH_FAILED", "error",
+                    f"Requête en échec (HTTP {http_status})", {"error": truncate(error or "", 300)})]
+
+
+def check_schema(query_id: str, engine: str, body: dict) -> list[Finding]:
+    errors = sorted(_validator(engine).iter_errors(body), key=lambda e: list(e.absolute_path))
+    if not errors:
+        return []
+    sample = [{"path": "/".join(map(str, e.absolute_path)) or "<root>",
+               "rule": e.validator, "msg": truncate(e.message, 160)} for e in errors[:8]]
+    return [Finding(query_id, "SCHEMA_VIOLATION", "error",
+                    f"{len(errors)} violation(s) du schéma {engine}", {"count": len(errors), "sample": sample})]
+
+
+def check_status(query_id: str, body: dict) -> list[Finding]:
+    status = (body.get("search_metadata") or {}).get("status")
+    if status in (None, "Success"):
+        return []  # absence already reported by the schema
+    return [Finding(query_id, "STATUS_NOT_SUCCESS", "error",
+                    f"search_metadata.status = {truncate(str(status), 40)!r}")]
+
+
+def check_results(query_id: str, profile: EngineProfile, body: dict) -> list[Finding]:
+    items = body.get(profile.results_key)
+    if not isinstance(items, list):
+        return []  # schema already flagged it
+    out: list[Finding] = []
+    n = len(items)
+    if n == 0:
+        return [Finding(query_id, "EMPTY_RESULTS", "error", f"`{profile.results_key}` est vide")]
+    if n < profile.min_results:
+        out.append(Finding(query_id, "LOW_RESULT_COUNT", "warn",
+                           f"{n} résultats < minimum attendu {profile.min_results}", {"count": n}))
+
+    # Positions must be exactly 1..n, in order (no gap, no duplicate, no reordering).
+    positions = [it.get("position") for it in items if isinstance(it, dict)]
+    expected = list(range(1, n + 1))
+    if positions != expected:
+        ints = [p for p in positions if isinstance(p, int)]
+        missing = sorted(set(expected) - set(ints))
+        dupes = sorted({p for p in ints if ints.count(p) > 1})
+        out.append(Finding(query_id, "POSITION_DISCONTINUITY", "error",
+                           "Positions non continues (attendu 1..n dans l'ordre)",
+                           {"positions": positions[:30], "missing": missing[:10], "duplicates": dupes[:10],
+                            "first": positions[0] if positions else None}))
+
+    # Links: syntactically valid absolute http(s) URL, expected host when the engine implies one.
+    # No live HTTP check on purpose: target sites rate-limit CI IPs -> flaky alerts.
+    bad = []
+    for it in items:
+        link = it.get("link") if isinstance(it, dict) else None
+        reason = _link_problem(link, profile.link_hosts)
+        if reason:
+            bad.append({"position": it.get("position") if isinstance(it, dict) else None,
+                        "reason": reason, "link": truncate(str(link), 120)})
+    if bad:
+        out.append(Finding(query_id, "INVALID_LINKS", "error",
+                           f"{len(bad)}/{n} liens invalides", {"count": len(bad), "sample": bad[:5]}))
+
+    # Required fields non-empty (the schema checks presence; this catches "" / null).
+    empty = {}
+    for f in profile.required_fields:
+        k = sum(1 for it in items if isinstance(it, dict) and it.get(f) in ("", None))
+        if k:
+            empty[f] = k
+    if empty:
+        out.append(Finding(query_id, "EMPTY_REQUIRED_FIELDS", "error",
+                           "Champs requis vides", {"empty_counts": empty}))
+
+    # Tripwire on attacker-controlled text. Info only: a weird title is not an API bug.
+    flagged = [it.get("position") for it in items if isinstance(it, dict)
+               and any(looks_like_injection(str(it.get(k, ""))) for k in ("title", "snippet", "description"))]
+    if flagged:
+        out.append(Finding(query_id, "SUSPICIOUS_SCRAPED_TEXT", "info",
+                           "Texte scrapé ressemblant à une injection de prompt", {"positions": flagged[:10]}))
+    return out
+
+
+def _link_problem(link, hosts: tuple) -> str | None:
+    if not isinstance(link, str) or not link:
+        return "missing"
+    if any(c.isspace() for c in link):
+        return "whitespace"
+    try:
+        u = urlparse(link)
+    except ValueError:
+        return "unparseable"
+    if u.scheme not in ("http", "https"):
+        return f"scheme:{u.scheme or 'none'}"
+    host = (u.hostname or "").lower()
+    if not host or "." not in host:
+        return "no-host"
+    if hosts and not any(host == h or host.endswith("." + h) for h in hosts):
+        return "unexpected-host"
+    return None
+
+
+def validate_response(query: dict, profile: EngineProfile, http_status, body, error) -> list[Finding]:
+    qid = query["id"]
+    findings = check_transport(qid, http_status, error)
+    if findings or not isinstance(body, dict):
+        return findings
+    findings += check_schema(qid, profile.name, body)
+    findings += check_status(qid, body)
+    findings += check_results(qid, profile, body)
+    return findings

@@ -1,0 +1,24 @@
+# Jeu FIXE de requêtes surveillées chaque jour.
+# Choisies pour être stables (requêtes "génériques" à fort volume) : on surveille
+# la STRUCTURE de la réponse, pas le classement. Chaque entrée = 1 requête facturée.
+# 4 requêtes/jour = ~120/mois.
+
+[[query]]
+id = "google-coffee"
+engine = "google"
+params = { q = "coffee", gl = "us", hl = "en" }
+
+[[query]]
+id = "bing-weather"
+engine = "bing"
+params = { q = "weather forecast", market_code = "en-US" }
+
+[[query]]
+id = "amazon-usb-c-cable"
+engine = "amazon_search"
+params = { q = "usb c cable", amazon_domain = "amazon.com" }
+
+[[query]]
+id = "youtube-python-tutorial"
+engine = "youtube"
+params = { q = "python tutorial" }

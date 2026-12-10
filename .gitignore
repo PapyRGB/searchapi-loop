@@ -1,0 +1,7 @@
+work/
+diag/
+diag_ws/
+__pycache__/
+*.pyc
+.pytest_cache/
+tests/fixtures/

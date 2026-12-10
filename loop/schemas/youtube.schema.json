@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "searchapi-loop/youtube.schema.json",
+  "title": "SearchApi youtube response (contract surveillé)",
+  "description": "Contrat minimal : on n'exige que ce qu'un client utilise. additionalProperties reste ouvert pour ne pas alerter sur des ajouts.",
+  "type": "object",
+  "required": [
+    "search_metadata",
+    "search_parameters",
+    "videos"
+  ],
+  "properties": {
+    "search_metadata": {
+      "type": "object",
+      "required": [
+        "id",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "total_time_taken": {
+          "type": "number"
+        }
+      }
+    },
+    "search_parameters": {
+      "type": "object",
+      "required": [
+        "engine"
+      ],
+      "properties": {
+        "engine": {
+          "const": "youtube"
+        }
+      }
+    },
+    "videos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "position",
+          "id",
+          "title",
+          "link"
+        ],
+        "properties": {
+          "position": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{11}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "link": {
+            "type": "string",
+            "minLength": 1
+          },
+          "channel": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

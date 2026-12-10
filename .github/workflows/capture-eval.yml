@@ -1,0 +1,44 @@
+name: capture-eval
+
+# Correction humaine -> cas d'eval. Un mainteneur ajoute `verdict:<catégorie>` sur une issue de la loop :
+# on fige le rapport + le verdict dans evals/cases/ et on ouvre une PR (revue humaine avant merge).
+on:
+  issues:
+    types: [labeled]
+
+permissions: {}
+
+jobs:
+  capture:
+    if: startsWith(github.event.label.name, 'verdict:') && contains(github.event.issue.labels.*.name, 'loop-anomaly')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Build eval case
+        run: python -m evals.capture_case "$GITHUB_EVENT_PATH"
+      - name: Open PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          LABEL: ${{ github.event.label.name }}
+        run: |
+          branch="eval/issue-${ISSUE}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add evals/cases/
+          git commit -m "eval: cas issu de l'issue #${ISSUE} (${LABEL})"
+          git push --force origin "$branch"
+          gh pr create --base "${{ github.event.repository.default_branch }}" --head "$branch" \
+            --title "eval: cas issu de l'issue #${ISSUE}" \
+            --body "Verdict humain \`${LABEL}\` sur #${ISSUE}. Merger pour ajouter ce cas aux evals. Closes #${ISSUE}" \
+            || echo "PR déjà ouverte pour ${branch}"
