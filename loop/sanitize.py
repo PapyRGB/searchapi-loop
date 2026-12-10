@@ -26,8 +26,11 @@ INJECTION_PATTERNS = [
 _INJ = re.compile("|".join(INJECTION_PATTERNS), re.IGNORECASE)
 
 SECRET_PATTERNS = re.compile(
-    r"(sk-ant-[A-Za-z0-9_\-]{10,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}"
-    r"|gh[osu]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})"
+    r"(sk-ant-[A-Za-z0-9_\-]{10,}|github_pat_[A-Za-z0-9_]{20,}"
+    # GitHub tokens: ghp/gho/ghu/ghs/ghr. Since Oct 2026 installation tokens (incl. Actions'
+    # GITHUB_TOKEN) are stateless ghs_APPID_JWT: ~520 chars, with '_', '.' and '-'.
+    # Variable length, never assume 40 chars.
+    r"|gh[pousr]_[A-Za-z0-9._\-]{20,}|AKIA[0-9A-Z]{16})"
 )
 
 

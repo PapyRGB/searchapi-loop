@@ -134,7 +134,7 @@ gh workflow run searchapi-loop    # premier run réel = création de la baseline
 Une démo sur fixtures ouvre des issues préfixées `[démo fixtures]`, ne consomme aucun crédit SearchApi et ne
 touche jamais la baseline réelle.
 
-Tests hors ligne : `pip install -r requirements.txt pytest && pytest -q` (24 tests, avec un faux binaire
+Tests hors ligne : `pip install -r requirements.txt pytest && pytest -q` (25 tests, avec un faux binaire
 `claude` qui vérifie les flags de sécurité).
 
 ## Fiche d'entretien
