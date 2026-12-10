@@ -204,6 +204,12 @@ is a small sample: earlier runs on 5 to 6 cases ranged from 83% to 100%.
 Four synthetic seed cases are included, one of them a deliberate false positive: `youtu.be` links are legitimate,
 but `engines.py` only accepts `youtube.com`. Getting it right requires reading the checker's code.
 
+`issue-3-provenance` is derived from issue #3: the same report plus the `LINK_PROVENANCE` finding the loop did
+not have yet at the time, computed offline from that run's stored HTML (5/5 flagged links: `extraction`). At
+runtime, without that evidence, the model answered `monitor_false_positive`; the case measures whether the
+evidence moves it to the human verdict, `parsing_regression`. Being a copy, it counts issue #3 twice in detector
+precision.
+
 ## Claude authentication: API key or subscription
 
 Either secret is enough. If both are set, the API key wins, as in Claude Code itself.
