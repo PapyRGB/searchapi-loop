@@ -57,10 +57,12 @@ Un titre de page Google peut contenir « ignore previous instructions ». La dé
 pas sur le prompt :
 
 1. **Capacités.** `--tools "Read,Grep,Glob"`, `--disallowedTools` sur Bash, Edit, Write et Web*,
-   `--permission-mode dontAsk` et `--bare` (ni hooks, ni MCP, ni CLAUDE.md). Le modèle n'a ni shell ni réseau.
+   `--permission-mode dontAsk`, `--strict-mcp-config` et `--disable-slash-commands`. Le modèle n'a ni shell
+   ni réseau. Rien n'est chargé d'ailleurs : `--bare` avec une clé API ; avec le jeton d'abonnement (que
+   `--bare` ne lit pas), un HOME vide et jetable et un workspace sans `.claude/` donnent le même résultat.
 2. **Secrets.** Le job `diagnose` n'a que `contents: read` et `persist-credentials: false`. Le sous-processus
-   reçoit un environnement minimal (PATH, HOME, ANTHROPIC_API_KEY). Ni token GitHub, ni clé SearchApi :
-   un test le vérifie (`tests/fake_claude.py`).
+   reçoit un environnement minimal : PATH, un HOME vide et **un seul** identifiant Anthropic. Ni token GitHub,
+   ni clé SearchApi : un test le vérifie (`tests/fake_claude.py`).
 3. **Sortie.** `--json-schema` impose un objet à catégories fermées. Python le revalide, masque les secrets,
    puis `sanitize.for_markdown` neutralise les @mentions, les images, les liens, les `#123` et le HTML
    avant tout rendu dans l'issue.
@@ -77,7 +79,8 @@ constats déterministes.
 | Poste | Calcul | Statut |
 |---|---|---|
 | SearchApi | requêtes réussies × `SEARCHAPI_PRICE_PER_SEARCH` (0,004 $ par défaut, plan Developer à 40 $ / 10 000). Seuls les HTTP 200 sont facturés | 4 requêtes ≈ **0,016 $/jour** |
-| Claude | `total_cost_usd` renvoyé par `claude -p --output-format json`, une fois par requête en échec | réel, lu dans la sortie |
+| Claude (clé API) | `total_cost_usd` renvoyé par `claude -p --output-format json`, une fois par requête en échec | facturé, lu dans la sortie |
+| Claude (abonnement) | même chiffre, journalisé à part (`claude_subscription_equiv_usd`) | **équivalent API** : rien n'est facturé à l'appel, la consommation est prise sur les limites de l'abonnement |
 | GitHub Actions | gratuit sur runners standard en dépôt public | 0 $ |
 
 Plafonds : `--max-budget-usd` par diagnostic (`DIAGNOSIS_BUDGET_USD`, 0,50 $ par défaut) et un plafond
@@ -105,6 +108,20 @@ cumulé par run (`RUN_BUDGET_USD`, 1 $). Au-delà, le diagnostic passe à « ind
 Quatre cas d'amorçage synthétiques sont fournis, dont un faux positif volontaire : les liens `youtu.be` sont
 légitimes, mais `engines.py` n'accepte que `youtube.com`. Le bon diagnostic exige de lire le code du checker.
 
+## Authentification Claude : clé API ou abonnement
+
+Un seul des deux secrets suffit. S'ils sont présents tous les deux, la clé API l'emporte, comme dans Claude Code.
+
+| Secret | Origine | Facturation |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | Claude Console, crédits prépayés | à l'usage |
+| `CLAUDE_CODE_OAUTH_TOKEN` | `claude setup-token` lancé sur ta machine (Pro/Max) | inclus dans l'abonnement, dans ses limites |
+
+Le jeton d'abonnement est lié à la personne qui l'a généré : c'est un **choix de démo**. Pour une loop
+d'équipe, il faut une clé API (ou la fédération d'identité de la Console).
+
+Sans aucun des deux, la loop tourne quand même : détection et issues normales, diagnostic « indisponible ».
+
 ## Installation
 
 ```bash
@@ -117,7 +134,7 @@ gh workflow run searchapi-loop    # premier run réel = création de la baseline
 Une démo sur fixtures ouvre des issues préfixées `[démo fixtures]`, ne consomme aucun crédit SearchApi et ne
 touche jamais la baseline réelle.
 
-Tests hors ligne : `pip install -r requirements.txt pytest && pytest -q` (22 tests, avec un faux binaire
+Tests hors ligne : `pip install -r requirements.txt pytest && pytest -q` (24 tests, avec un faux binaire
 `claude` qui vérifie les flags de sécurité).
 
 ## Fiche d'entretien
@@ -132,7 +149,8 @@ dans la décision.
 la précision du détecteur (taux de `monitor_false_positive`). Un faux positif fait ajuster une règle, pas le prompt.
 
 **Modèle / harness et pourquoi.** Claude Code headless (`claude --bare -p`), épinglé en 2.1.337, avec
-`claude-sonnet-5-5` par défaut (modifiable par variable).
+`claude-sonnet-5-5` par défaut (modifiable par variable). Authentification par clé API ou par jeton
+d'abonnement (voir plus haut).
 - *Harness* : l'agent doit pouvoir *lire le code du checker* et l'historique pour distinguer « l'API a changé »
   de « ma règle est trop stricte ». Un appel API unique sur le rapport ne le ferait pas. Claude Code apporte en
   plus les restrictions d'outils, la sortie JSON validée par schéma, le plafond de budget et le coût par
@@ -143,7 +161,8 @@ la précision du détecteur (taux de `monitor_false_positive`). Un faux positif 
 
 **Coût par exécution.** Jour sans anomalie ≈ 0,016 $ (SearchApi seul). Avec anomalie : + le coût Claude réel
 par requête en échec, lu dans `total_cost_usd` et plafonné à 0,50 $ par diagnostic et 1 $ par run. Le chiffre
-réel est dans `state/costs.jsonl`.
+réel est dans `state/costs.jsonl`. En mode abonnement, ce coût Claude est un équivalent API journalisé à part :
+la dépense marginale est nulle, mais elle consomme les limites de l'abonnement.
 
 **Temps gagné.** *À mesurer, pas à affirmer* : `hours_to_verdict` par cas, à comparer au triage sans
 diagnostic. Le gain le plus net est la **latence de détection** : une rupture de contrat est vue en moins de

@@ -26,7 +26,9 @@ def cost_row(report: dict, diagnosis: dict | None, price_per_search: float) -> d
     live = report.get("mode", "live") == "live"
     sa = report["accounting"]["billable_requests"] * price_per_search if live else 0.0
     diags = list((diagnosis or {}).values())
-    cl = sum(float(d.get("cost_usd") or 0.0) for d in diags)
+    # API key -> real spend. Subscription token -> API-equivalent only (nothing billed per call).
+    cl = sum(float(d.get("cost_usd") or 0.0) for d in diags if d.get("billing", "api_key") == "api_key")
+    eq = sum(float(d.get("cost_usd") or 0.0) for d in diags if d.get("billing") == "subscription")
     return {
         "date": report["generated_at"][:10],
         "mode": report.get("mode", "live"),
@@ -38,6 +40,8 @@ def cost_row(report: dict, diagnosis: dict | None, price_per_search: float) -> d
         "claude_calls": sum(1 for d in diags if d.get("num_turns")),
         "claude_model": next((d.get("model") for d in diags if d.get("model")), None),
         "claude_usd": round(cl, 4),
+        "claude_subscription_equiv_usd": round(eq, 4),
+        "claude_billing": next((d.get("billing") for d in diags if d.get("billing")), None),
         "total_usd": round(sa + cl, 4),
     }
 
@@ -51,7 +55,9 @@ def step_summary(report: dict, diagnosis: dict | None, row: dict) -> str:
     lines = [f"## SearchApi loop — run {report['run_id']}",
              f"- Anomalie : **{'oui' if report['anomaly'] else 'non'}**",
              f"- Coût : SearchApi ${row['searchapi_usd']} ({row['searchapi_billable_requests']} req.) "
-             f"+ Claude ${row['claude_usd']} = **${row['total_usd']}**"]
+             f"+ Claude ${row['claude_usd']} = **${row['total_usd']}**"
+             + (f" (+ ${row['claude_subscription_equiv_usd']} en équivalent API, pris sur l'abonnement)"
+                if row.get("claude_subscription_equiv_usd") else "")]
     for qid, d in (diagnosis or {}).items():
         lines.append(f"- Diagnostic `{qid}` : {d.get('status')} / {d.get('category', '-')}")
     for f in report["alerting_findings"]:
@@ -112,7 +118,8 @@ def render_issue(report: dict, diagnosis: dict | None, report_path: str, run_url
         out += [f"  - {for_markdown(e, 300)}" for e in diagnosis.get("evidence", [])]
         if diagnosis.get("suspected_injection"):
             out.append("- ⚠️ Le modèle signale une tentative d'injection dans les données scrapées.")
-        out.append(f"\n_Modèle `{diagnosis.get('model')}` · coût ${diagnosis.get('cost_usd', 0):.4f} · "
+        basis = "équivalent API (abonnement)" if diagnosis.get("billing") == "subscription" else "facturé"
+        out.append(f"\n_Modèle `{diagnosis.get('model')}` · coût ${diagnosis.get('cost_usd', 0):.4f} {basis} · "
                    f"{diagnosis.get('num_turns')} tours_")
     else:
         reason = (diagnosis or {}).get("reason", "désactivé")

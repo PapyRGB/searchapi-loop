@@ -77,7 +77,9 @@ jobs:
           path: work/
       - name: Diagnose (claude -p, read-only)
         env:
+          # Un seul des deux suffit. Clé API = crédits Console facturés ; jeton OAuth = abonnement Pro/Max.
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           DIAGNOSIS_ENABLED: ${{ vars.DIAGNOSIS_ENABLED }}
           DIAGNOSIS_MODEL: ${{ vars.DIAGNOSIS_MODEL }}
           DIAGNOSIS_BUDGET_USD: ${{ vars.DIAGNOSIS_BUDGET_USD }}

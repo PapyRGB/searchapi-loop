@@ -4,7 +4,10 @@ set -euo pipefail
 
 echo "Secrets (saisie masquée) :"
 gh secret set SEARCHAPI_API_KEY
-gh secret set ANTHROPIC_API_KEY
+# Authentification Claude : UNE des deux.
+#  - abonnement Pro/Max : lancer `claude setup-token` sur ta machine, puis coller le jeton ici
+#  - crédits Console    : remplacer par `gh secret set ANTHROPIC_API_KEY`
+gh secret set CLAUDE_CODE_OAUTH_TOKEN
 
 echo "Variables (kill switches + réglages) :"
 gh variable set LOOP_ENABLED --body "true"          # kill switch global

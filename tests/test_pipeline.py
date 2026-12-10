@@ -15,8 +15,10 @@ FAKE = str(HERE / "fake_claude.py")
 
 @pytest.fixture
 def env(tmp_path, monkeypatch):
-    for k in ("LOOP_ENABLED", "DIAGNOSIS_ENABLED", "GITHUB_OUTPUT", "GITHUB_STEP_SUMMARY", "GITHUB_TOKEN"):
+    for k in ("LOOP_ENABLED", "DIAGNOSIS_ENABLED", "GITHUB_OUTPUT", "GITHUB_STEP_SUMMARY", "GITHUB_TOKEN",
+              "CLAUDE_CODE_OAUTH_TOKEN"):
         monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-api-key")
     state = tmp_path / "state"
     state.mkdir()
     return tmp_path, state
@@ -145,3 +147,26 @@ def test_capture_case(env):
     evil = body.replace("state/anomalies/", "state/anomalies/../../")
     with pytest.raises(SystemExit):
         capture(_event(evil), root=root)                                 # path escape
+
+
+def test_subscription_token_mode(env, monkeypatch):
+    tmp, state = env
+    monkeypatch.delenv("ANTHROPIC_API_KEY")
+    monkeypatch.setenv("CLAUDE_CODE_OAUTH_TOKEN", "test-oauth-token")
+    day(tmp, state, "baseline", "d1", diagnose=False)
+    work, _ = day(tmp, state, "broken", "d2")
+    diag = json.loads((work / "diagnosis.json").read_text())
+    assert all(d["status"] == "ok" and d["billing"] == "subscription" for d in diag.values())
+    row = costs(state)[-1]
+    assert row["claude_usd"] == 0 and row["claude_subscription_equiv_usd"] == pytest.approx(4 * 0.0421, abs=1e-4)
+    assert "équivalent API (abonnement)" in (work / "issue-google-coffee.md").read_text()
+
+
+def test_no_anthropic_credential_degrades_gracefully(env, monkeypatch):
+    tmp, state = env
+    monkeypatch.delenv("ANTHROPIC_API_KEY")
+    day(tmp, state, "baseline", "d1", diagnose=False)
+    work, r = day(tmp, state, "broken", "d2")
+    assert r["anomaly"]
+    assert all("aucune authentification" in d["reason"]
+               for d in json.loads((work / "diagnosis.json").read_text()).values())

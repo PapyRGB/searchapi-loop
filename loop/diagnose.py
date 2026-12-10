@@ -3,13 +3,22 @@
 Hardening, in order of importance:
 1. Capability: only Read/Grep/Glob exist in the session (`--tools`), everything else
    is removed (`--disallowedTools`), `dontAsk` denies anything that would prompt,
-   `--bare` ignores any hooks/MCP/CLAUDE.md, no network tool, no shell.
-2. Secrets: the subprocess gets a minimal env (PATH, HOME, ANTHROPIC_API_KEY). No
-   GitHub token, no SearchApi key. In CI this runs in a job with read-only permissions.
+   no network tool, no shell, no MCP, no slash commands/skills.
+   Isolation from hooks/CLAUDE.md/settings: `--bare` in API-key mode; in subscription
+   mode (`--bare` cannot read the OAuth token) an empty throwaway HOME and a workspace
+   with no `.claude/` give the same result: there is nothing to load.
+2. Secrets: the subprocess gets a minimal env (PATH, an empty HOME, and ONE Anthropic
+   credential). No GitHub token, no SearchApi key. In CI this runs in a job with
+   read-only permissions.
 3. Blast radius: cwd is a throwaway workspace with copies of the report and checker code.
 4. Output: schema-constrained (`--json-schema`), re-validated here, secrets redacted,
    then re-rendered (and neutralised) by issue.py. The model never writes to GitHub.
-5. Cost: `--max-budget-usd` and `--max-turns`; actual spend read from `total_cost_usd`.
+5. Cost: `--max-budget-usd` and `--max-turns`; spend read from `total_cost_usd`.
+   With an API key it is billed; with a subscription token it is an API-equivalent
+   figure (usage counts against the subscription limits, nothing is billed per call).
+
+Auth: ANTHROPIC_API_KEY (Console credits) wins if both are set, as in Claude Code itself;
+otherwise CLAUDE_CODE_OAUTH_TOKEN from `claude setup-token` (Pro/Max subscription).
 """
 from __future__ import annotations
 
@@ -48,9 +57,19 @@ def build_workspace(report: dict, ws: Path, history_dir: Path | None = None, max
     return ws
 
 
-def claude_command(claude_bin: str, model: str, budget_usd: float, max_turns: int) -> list[str]:
+def auth_mode(environ=os.environ) -> str | None:
+    if environ.get("ANTHROPIC_API_KEY"):
+        return "api_key"
+    if environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
+        return "subscription"
+    return None
+
+
+def claude_command(claude_bin: str, model: str, budget_usd: float, max_turns: int,
+                   mode: str = "api_key") -> list[str]:
+    isolation = ["--bare"] if mode == "api_key" else []  # --bare ignores CLAUDE_CODE_OAUTH_TOKEN
     return [
-        claude_bin, "--bare", "-p", PROMPT,
+        claude_bin, *isolation, "-p", PROMPT,
         "--model", model,
         "--output-format", "json",
         "--json-schema", json.dumps(DIAG_SCHEMA),
@@ -59,6 +78,8 @@ def claude_command(claude_bin: str, model: str, budget_usd: float, max_turns: in
         "--permission-mode", "dontAsk",
         "--permission-prompts", "none",
         "--strict-mcp-config",
+        "--disable-slash-commands",
+        "--no-session-persistence",
         "--max-turns", str(max_turns),
         "--max-budget-usd", f"{budget_usd:.2f}",
     ]
@@ -71,15 +92,25 @@ def unavailable(reason: str, **extra) -> dict:
 def run_diagnosis(report: dict, ws: Path, *, model: str = DEFAULT_MODEL, budget_usd: float = 0.50,
                   max_turns: int = 8, timeout_s: int = 300, claude_bin: str = "claude",
                   history_dir: Path | None = None) -> dict:
+    mode = auth_mode()
+    if mode is None:
+        return unavailable("aucune authentification Anthropic (ANTHROPIC_API_KEY ou CLAUDE_CODE_OAUTH_TOKEN)")
     build_workspace(report, ws, history_dir)
     if "/" in claude_bin:  # relative path must survive the cwd change
         claude_bin = str(Path(claude_bin).resolve())
-    env = {"PATH": os.environ.get("PATH", ""), "HOME": os.environ.get("HOME", str(ws)),
-           "ANTHROPIC_API_KEY": os.environ.get("ANTHROPIC_API_KEY", ""),
+    home = ws.parent / f"{ws.name}-home"  # empty HOME: no user settings, hooks or credentials to inherit
+    if home.exists():
+        shutil.rmtree(home)
+    home.mkdir(parents=True)
+    env = {"PATH": os.environ.get("PATH", ""), "HOME": str(home),
            "DISABLE_AUTOUPDATER": "1", "DISABLE_TELEMETRY": "1"}
+    if mode == "api_key":
+        env["ANTHROPIC_API_KEY"] = os.environ["ANTHROPIC_API_KEY"]
+    else:
+        env["CLAUDE_CODE_OAUTH_TOKEN"] = os.environ["CLAUDE_CODE_OAUTH_TOKEN"]
     t0 = time.monotonic()
     try:
-        proc = subprocess.run(claude_command(claude_bin, model, budget_usd, max_turns), cwd=ws, env=env,
+        proc = subprocess.run(claude_command(claude_bin, model, budget_usd, max_turns, mode), cwd=ws, env=env,
                               capture_output=True, text=True, timeout=timeout_s, stdin=subprocess.DEVNULL)
     except FileNotFoundError:
         return unavailable(f"binaire introuvable: {claude_bin}")
@@ -91,7 +122,7 @@ def run_diagnosis(report: dict, ws: Path, *, model: str = DEFAULT_MODEL, budget_
     except json.JSONDecodeError:
         return unavailable(f"sortie non-JSON (exit {proc.returncode}): {proc.stderr[-200:]}", elapsed_s=elapsed)
 
-    meta = {"model": model, "cost_usd": float(payload.get("total_cost_usd") or 0.0),
+    meta = {"model": model, "billing": mode, "cost_usd": float(payload.get("total_cost_usd") or 0.0),
             "num_turns": payload.get("num_turns"), "elapsed_s": elapsed,
             "permission_denials": len(payload.get("permission_denials") or [])}
     if payload.get("is_error") or "structured_output" not in payload:

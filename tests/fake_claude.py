@@ -18,7 +18,14 @@ def flag(name):
     return args[args.index(name) + 1] if name in args else None
 
 
-assert "--bare" in args and "-p" in args
+assert "-p" in args
+has_key, has_token = "ANTHROPIC_API_KEY" in os.environ, "CLAUDE_CODE_OAUTH_TOKEN" in os.environ
+assert has_key != has_token, "exactly one Anthropic credential must reach the model"
+# --bare cannot read the OAuth token: it must be present with an API key, absent with a subscription token
+assert ("--bare" in args) == has_key, args
+home = Path(os.environ["HOME"])
+assert home.is_dir() and not any(home.iterdir()), "HOME must be an empty throwaway dir"
+assert "--disable-slash-commands" in args and "--strict-mcp-config" in args
 assert flag("--tools") == "Read,Grep,Glob", flag("--tools")
 assert "Bash" in flag("--disallowedTools") and "WebFetch" in flag("--disallowedTools")
 assert flag("--permission-mode") == "dontAsk"
