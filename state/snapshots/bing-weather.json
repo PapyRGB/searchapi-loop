@@ -1,7 +1,7 @@
 {
   "query_id": "bing-weather",
   "engine": "bing",
-  "captured_at": "2026-12-10T15:07:59+00:00",
+  "captured_at": "2026-12-10T16:23:27+00:00",
   "http_status": 200,
   "status": "Success",
   "top_level_keys": [

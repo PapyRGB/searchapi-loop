@@ -1,13 +1,16 @@
 {
   "query_id": "google-coffee",
   "engine": "google",
-  "captured_at": "2026-12-10T15:07:58+00:00",
+  "captured_at": "2026-12-10T16:23:05+00:00",
   "http_status": 200,
   "status": "Success",
   "top_level_keys": [
+    "ads",
     "ai_overview",
     "inline_shopping",
     "knowledge_graph",
+    "local_map",
+    "local_results",
     "organic_results",
     "pagination",
     "perspectives",
@@ -32,33 +35,33 @@
   "item_key_coverage": {
     "date": 0.111,
     "displayed_link": 1.0,
-    "domain": 0.889,
+    "domain": 1.0,
     "favicon": 1.0,
+    "images": 0.222,
     "link": 1.0,
     "link_token": 0.778,
     "position": 1.0,
-    "rich_snippet": 0.556,
-    "snippet": 0.889,
-    "snippet_highlighted_words": 0.778,
+    "rich_snippet": 0.111,
+    "snippet": 1.0,
+    "snippet_highlighted_words": 1.0,
     "source": 1.0,
-    "thumbnail": 0.889,
-    "title": 1.0,
-    "video": 0.111
+    "thumbnail": 0.667,
+    "title": 1.0
   },
   "ids": [
-    "https://www.yelp.com/search?find_desc=Coffee+%26+Cafes&find_loc=St.+Petersburg%2C+FL+33702",
-    "https://www.google.com/goto?url=CAESZwHEIkXXQ8u-qvhu3L-kb5XRqBEQvVjJxzwXzTgqL5hGJgyt5lSAVwz9qP3uk9z3K7moh0tQD_x3KiSKqQYmg1HZ2i74g-1Bf0moliCamrKaIlD6Uck8nnhOxQtoupiXE--89PjnA_M&gsessionid=qfZhFdfi9n-wy3d4JwXRyg8r9L70AaGLa3LHdal9meqe2gLM5u-M7g",
-    "https://m.yelp.com/search?find_desc=Coffee&find_loc=Ithaca%2C+MI",
-    "https://www.google.com/goto?url=CAESfQHEIkXXeFu2sW0i-6erMn3vnjZFjTyuYWsPcs5M3JgWIZNIFx2KiFTHlnCtth-HZKTbQvb7ecou_0_VcsQLjvRPBge2ZnnIyEU7eGgJmx1Lv9sX7t08QGm_A9h5-EYFft-bd-AfnpkudwgLFJDJAjgoIfxQsaWWVdDJJ0e6&gsessionid=qfZhFdfi9n-wy3d4JwXRyg8r9L70AaGLa3LHdal9meqe2gLM5u-M7g",
-    "https://www.google.com/goto?url=CAESdAHEIkXXhhXjxdI3pSvTfJCtzEifTm6eAG7hj3pVWLIZryKBxKLte_Wzdy08IhM0C0E34mKAdQ88l5c342vx7E8VsGbSMLkPlYuPXlDPf9zoBQEOngEsaOsm8yQGW9FaVDzqNugi3B64631PAeAf_5saz7ev&gsessionid=qfZhFdfi9n-wy3d4JwXRyg8r9L70AaGLa3LHdal9meqe2gLM5u-M7g",
-    "https://www.google.com/goto?url=CAESgAEBxCJF13Cw2AejPxEigon4H7xFUHxoN-22QPY4pLFgNy_grDXpg6-j8Sh0Rc8tFFt0SYmEnyQG3AlNoTZUxmuXn6Q-XJKfD6z4pSztqIuf4HQg4sCdtnMGm9ce1C7W0uVtPMwO4xLfOXW5fzgyVzHUVTxlSUB6rXP_8gL9z8oCiA&gsessionid=qfZhFdfi9n-wy3d4JwXRyg8r9L70AaGLa3LHdal9meqe2gLM5u-M7g",
-    "https://www.google.com/goto?url=CAESuQEBxCJF18qY5y6HtmTmqOA_uJhzWieuUxyFdtHcUmzxNROP9siotKjEKSpiEnx1k90nU0eHGmZqewopEJye4GyTYYhDfPe_d_4aj2unAPZfp9OvPraatTlOy-I7AaYX5toRZP1JSm7Yzum3wl_gFk0fiYlak5qg5c_bZFvE91i_rl_xyNSffQk6JOoPGjgxAWyQNIkIqC-DREe6X9eSK1_fw4TvGmxqjMSx0mt_INLm7WeZemYRbzLRMg&gsessionid=qfZhFdfi9n-wy3d4JwXRyg8r9L70AaGLa3LHdal9meqe2gLM5u-M7g",
-    "https://www.google.com/goto?url=CAESiAEBxCJF1009Ho4KQVfGDeSoi6H7enYLA_sg2HiLi61Adp9tkMWr7D2B3wT6a8GNvwmn6iiXXX5r8soOYvXBFZ8wpwuI3hqMfMvZ9Xv_CxBIJfLMekkOyVvSB8dNzruRlA1tIrwWg9w2Kqv9m3YO-HJ1YDP4qjnOvqrUGg-WtVUXmON7CFoZ2nep&gsessionid=qfZhFdfi9n-wy3d4JwXRyg8r9L70AaGLa3LHdal9meqe2gLM5u-M7g",
-    "https://www.google.com/goto?url=CAESgwEBxCJF1y-fyIx9AEmff0epaaWVjvEyfJFIYgyZbumNWmCLAnE5o0g-Qsw5XY91s-q7gGlNaBgk6ti8l7m7ia62pwq8v86E6ybyCu0T1JcjW8kkoKDlueQkRQs6etU5kf7z_b0i-tf7tcIxurGG4hgchludi997oqmEQdUsEsoOkedGJQ&gsessionid=qfZhFdfi9n-wy3d4JwXRyg8r9L70AaGLa3LHdal9meqe2gLM5u-M7g"
+    "https://en.wikipedia.org/wiki/Coffee",
+    "https://www.visitwichita.com/restaurants/drinks-beverages/coffee-shops/",
+    "https://www.google.com/goto?url=CAESpwEBxCJF1wLervhLN4LUCf_UpGTp2CwFEtkR5ZnO4r3w1vsjHONvcVMeWXgfQLrebLPYDw23B9FUWDpnDAqvDf4hwxSbVwbuenWEuJdN464PXva0362hReaDDMCcNeKKwkWpYz-1TJsgHDGPmu9qY9aoY8bTBrtEd6XfCSm3cyd4zobXveIGGgAJStJAh4sz-WTGcgUWN0HJ14eJHwsQzH66KG491M-1rw&gsessionid=8J5u9pCzJsDd9XaBRhYyhWHzrlMqMbe3ULvgeJULAdbVy7lFIt8pGw",
+    "https://www.google.com/goto?url=CAESZQHEIkXXbc16M0ucFyNUIJNltJADmrMgUAgoVzeetjN0EgpjsITvfq7gli6hr0A0xcSjrQU-K2N4vMIbdqaX4MrTl0-1oesv8f4V0WGTKszR3-i2JVdPICCBRCdmeyddyWBc7dYw&gsessionid=8J5u9pCzJsDd9XaBRhYyhWHzrlMqMbe3ULvgeJULAdbVy7lFIt8pGw",
+    "https://www.google.com/goto?url=CAEShAEBxCJF1_Xwnqtv9riyDOVcVqG08HCb1HYVD6Yc0TyR7sdFKsEMQUOsrJSe0Y_SvITMBIRQI3jMArqBT_nUvDCsbt6ZYUTNj-QM1ZMFS6Ft-24S4kkzgO9us77vlZzHNFar2GI234cWIIz3K7ixCbVa6zZauUhBKEhKuyFx-ZTGpUIpfA4&gsessionid=8J5u9pCzJsDd9XaBRhYyhWHzrlMqMbe3ULvgeJULAdbVy7lFIt8pGw",
+    "https://www.google.com/goto?url=CAESbwHEIkXXJCIus2c2nE_tloet-AJyu36vSI2-ZhS3rVpaROU4hiRp7QB7QdHKDdspjOWGLc8HCzMRjw_uyemseYw0jjtTn5gM4gj_Bop7hxIkfiOl1JfvmT5t_pI4wF1EaWbB2QvuaHvpCAIGr5Mmmw&gsessionid=8J5u9pCzJsDd9XaBRhYyhWHzrlMqMbe3ULvgeJULAdbVy7lFIt8pGw",
+    "https://www.google.com/goto?url=CAESYwHEIkXXrfny6tFJk95g5TxBBRK_5fsZoqZNGAti0_E2bDsQ7NWsSFLt81DYxqayLz-foQzc9xdegQb9VqI2DOO-DVSZCO-lLYclbjknxVZbu2ZICmQfaWqgC6X3KE0JzLE9wQ&gsessionid=8J5u9pCzJsDd9XaBRhYyhWHzrlMqMbe3ULvgeJULAdbVy7lFIt8pGw",
+    "https://www.google.com/goto?url=CAESbwHEIkXXp-vm_lSg6bi1WYt4SkwfhMWmnpmxU5C68l6nHpxmawICPyi44rW6_XzAC-NFi0gYSyZpXCPZdmd_p1sPytekEcxlQqd9cKB4GFmasfo33x2r7HhDAL7hHvUq7Wse9_AzL77iC3TqzwCb7Q&gsessionid=8J5u9pCzJsDd9XaBRhYyhWHzrlMqMbe3ULvgeJULAdbVy7lFIt8pGw",
+    "https://www.google.com/goto?url=CAESjQEBxCJF1_LciKg543_Izx4D8qo6nCfAfkiLckPq23p_q-cQjanzDQBZ18k37omECrqYgdQDBrBt3qN75ZJ7BUgnGagLm1DstXqvctxP6-n4okuim8z77-LYeKYP-LCVmhMMbQvijLKE5qAd3nKNWtlcHV1-9iskHANJGqiO05BjmZb_hFAbnWF9MzqJeos&gsessionid=8J5u9pCzJsDd9XaBRhYyhWHzrlMqMbe3ULvgeJULAdbVy7lFIt8pGw"
   ],
   "hosts": [
-    "m.yelp.com",
+    "en.wikipedia.org",
     "www.google.com",
-    "www.yelp.com"
+    "www.visitwichita.com"
   ]
 }
