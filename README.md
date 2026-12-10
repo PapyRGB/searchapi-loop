@@ -34,7 +34,8 @@ La détection est **déterministe**. Le LLM ne décide jamais s'il y a une alert
 | `STATUS_NOT_SUCCESS` | error | `search_metadata.status` ≠ `Success` |
 | `EMPTY_RESULTS` | error | Tableau de résultats vide |
 | `POSITION_DISCONTINUITY` | error | Positions ≠ exactement `1..n` dans l'ordre (trou, doublon ou désordre) |
-| `INVALID_LINKS` | error | URL non http(s), sans hôte, avec espaces, ou hors domaine attendu (amazon.*, youtube.com) |
+| `INVALID_LINKS` | error | Lien cassé : absent, non http(s), hôte invalide, ou hors domaine attendu (amazon.*, youtube.com) |
+| `LINK_NOT_PERCENT_ENCODED` | warn | Lien valide mais avec espaces ou caractères non-ASCII bruts au lieu du %-encodage : les navigateurs le réparent, un parseur strict le refuse |
 | `EMPTY_REQUIRED_FIELDS` | error | Champ requis présent mais vide |
 | `CONTRACT_KEY_REMOVED` | error | Clé de contrat disparue depuis hier (`organic_results`, `videos`, `search_metadata`…) |
 | `FIELD_COVERAGE_DROP` | error/warn | Champ présent sur ≥ 90 % des résultats hier et sur < 50 % aujourd'hui (error s'il est requis) |
@@ -47,6 +48,15 @@ déclencherait une alerte quotidienne sans valeur.
 
 **Baseline.** Une `error` conserve le snapshot d'hier : l'alerte persiste jusqu'à la correction, sous forme de
 commentaire sur la même issue. Un `warn` fait avancer la baseline : la dérive est signalée une seule fois.
+
+**Cycle de vie des issues.** Une issue par signature de panne (requête + codes). Tant qu'elle est ouverte,
+une `error` qui persiste ajoute un commentaire par jour ; un `warn` déjà signalé ne fait plus de bruit. Une issue
+fermée avec un label `verdict:*` vaut acquittement : la même signature ne rouvre pas d'issue.
+
+**Premier run réel (2026-12-10).** La loop a relevé que les 5 résultats **sponsorisés** d'Amazon renvoyaient
+des liens non %-encodés (`keywords=usb c cable`, virgule pleine chasse dans le chemin), alors que les résultats
+organiques étaient encodés (`usb+c+cable`). Classé d'abord en `error`, ce cas a fait naître le niveau
+`LINK_NOT_PERCENT_ENCODED` (warn) : un lien mal encodé n'est pas un lien cassé.
 
 **Liens.** La vérification est syntaxique et porte sur le domaine, sans requête HTTP réelle. Amazon et YouTube
 limitent le débit des IP de CI, ce qui produirait de fausses alertes.
@@ -134,7 +144,7 @@ gh workflow run searchapi-loop    # premier run réel = création de la baseline
 Une démo sur fixtures ouvre des issues préfixées `[démo fixtures]`, ne consomme aucun crédit SearchApi et ne
 touche jamais la baseline réelle.
 
-Tests hors ligne : `pip install -r requirements.txt pytest && pytest -q` (25 tests, avec un faux binaire
+Tests hors ligne : `pip install -r requirements.txt pytest && pytest -q` (28 tests, avec un faux binaire
 `claude` qui vérifie les flags de sécurité).
 
 ## Fiche d'entretien

@@ -6,7 +6,8 @@ from __future__ import annotations
 
 import json
 from functools import lru_cache
-from urllib.parse import urlparse
+import re
+from urllib.parse import quote, urlparse
 
 from jsonschema import Draft202012Validator
 
@@ -73,16 +74,28 @@ def check_results(query_id: str, profile: EngineProfile, body: dict) -> list[Fin
 
     # Links: syntactically valid absolute http(s) URL, expected host when the engine implies one.
     # No live HTTP check on purpose: target sites rate-limit CI IPs -> flaky alerts.
-    bad = []
+    # Two levels: a broken link (no scheme/host, wrong domain) is an error; a link that is
+    # structurally fine but carries raw spaces / non-ASCII instead of %-encoding is a warn:
+    # browsers repair it, strict URL parsers (e.g. java.net.URI) reject it.
+    broken, unencoded = [], []
     for it in items:
-        link = it.get("link") if isinstance(it, dict) else None
-        reason = _link_problem(link, profile.link_hosts)
-        if reason:
-            bad.append({"position": it.get("position") if isinstance(it, dict) else None,
-                        "reason": reason, "link": truncate(str(link), 120)})
-    if bad:
+        if not isinstance(it, dict):
+            continue
+        link = it.get("link")
+        level, reason = _link_problem(link, profile.link_hosts)
+        if level is None:
+            continue
+        entry = {"position": it.get("position"), "reason": reason, "link": truncate(str(link), 120)}
+        if "is_sponsored" in it:
+            entry["is_sponsored"] = bool(it["is_sponsored"])
+        (broken if level == "broken" else unencoded).append(entry)
+    if broken:
         out.append(Finding(query_id, "INVALID_LINKS", "error",
-                           f"{len(bad)}/{n} liens invalides", {"count": len(bad), "sample": bad[:5]}))
+                           f"{len(broken)}/{n} liens invalides", {"count": len(broken), "sample": broken[:5]}))
+    if unencoded:
+        out.append(Finding(query_id, "LINK_NOT_PERCENT_ENCODED", "warn",
+                           f"{len(unencoded)}/{n} liens avec caractères non encodés (espaces, non-ASCII)",
+                           {"count": len(unencoded), "sample": unencoded[:5]}))
 
     # Required fields non-empty (the schema checks presence; this catches "" / null).
     empty = {}
@@ -103,23 +116,34 @@ def check_results(query_id: str, profile: EngineProfile, body: dict) -> list[Fin
     return out
 
 
-def _link_problem(link, hosts: tuple) -> str | None:
+_URL_SAFE = ":/?#[]@!$&'()*+,;=%~-._"
+_HOST_RE = re.compile(r"^[a-z0-9.-]+$")
+
+
+def _link_problem(link, hosts: tuple) -> tuple[str | None, str | None]:
+    """(None, None) if fine, ("broken", reason) or ("unencoded", reason)."""
     if not isinstance(link, str) or not link:
-        return "missing"
-    if any(c.isspace() for c in link):
-        return "whitespace"
+        return "broken", "missing"
+    encoded = quote(link, safe=_URL_SAFE)  # what a strict client would need
     try:
-        u = urlparse(link)
+        u = urlparse(encoded)
     except ValueError:
-        return "unparseable"
+        return "broken", "unparseable"
     if u.scheme not in ("http", "https"):
-        return f"scheme:{u.scheme or 'none'}"
+        return "broken", f"scheme:{u.scheme or 'none'}"
     host = (u.hostname or "").lower()
-    if not host or "." not in host:
-        return "no-host"
+    if not host or "." not in host or not _HOST_RE.match(host):
+        return "broken", "bad-host"
     if hosts and not any(host == h or host.endswith("." + h) for h in hosts):
-        return "unexpected-host"
-    return None
+        return "broken", "unexpected-host"
+    if encoded != link:
+        kinds = []
+        if any(c.isspace() for c in link):
+            kinds.append("whitespace")
+        if any(ord(c) > 127 for c in link):
+            kinds.append("non-ascii")
+        return "unencoded", "+".join(kinds) or "unencoded"
+    return None, None
 
 
 def validate_response(query: dict, profile: EngineProfile, http_status, body, error) -> list[Finding]:

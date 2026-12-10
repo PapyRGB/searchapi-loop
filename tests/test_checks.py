@@ -140,3 +140,42 @@ def test_redacts_stateless_github_app_token():
     for tok in (stateless, legacy, "ghp_" + "x" * 36, "ghr_" + "y" * 40):
         out = redact_secrets(f"leak: {tok} end")
         assert out == "leak: [REDACTED] end", (len(tok), out[:80])
+
+
+def test_unencoded_links_are_warn_not_error():
+    """Real case (2026-12-10): Amazon sponsored links carried raw spaces and a fullwidth comma."""
+    body = load("baseline", "amazon-usb-c-cable")
+    first, second = body["organic_results"][0], body["organic_results"][1]
+    first["link"] += "/ref=sr_1_1_sspa?keywords=usb c cable&sr=8-1"
+    first["is_sponsored"] = True
+    second["link"] = second["link"].replace("/dp/", "/Max，Samsung/dp/")
+    f = validate_response(Q["amazon"], get_profile("amazon_search"), 200, body, None)
+    assert "INVALID_LINKS" not in codes(f)
+    warn = next(x for x in f if x.code == "LINK_NOT_PERCENT_ENCODED")
+    assert warn.severity == "warn" and warn.details["count"] == 2
+    assert warn.details["sample"][0] == {**warn.details["sample"][0], "reason": "whitespace", "is_sponsored": True}
+    assert warn.details["sample"][1]["reason"] == "non-ascii"
+
+
+def test_space_in_host_is_still_broken():
+    body = load("baseline", "google-coffee")
+    body["organic_results"][0]["link"] = "https://exa mple.com/x"
+    f = validate_response(Q["google"], get_profile("google"), 200, body, None)
+    bad = next(x for x in f if x.code == "INVALID_LINKS")
+    assert bad.details["sample"][0]["reason"] == "bad-host"
+
+
+def test_issue_decision_open_known_acknowledged():
+    from loop.publish import decide
+    bot = {"login": "github-actions[bot]"}
+    body = "x\n<!-- loop-dedupe: abc -->"
+    open_issue = {"number": 1, "state": "open", "body": body, "user": bot, "labels": []}
+    closed_ack = {"number": 2, "state": "closed", "body": body, "user": bot, "labels": [{"name": "verdict:parsing_regression"}]}
+    closed_plain = {"number": 3, "state": "closed", "body": body, "user": bot, "labels": []}
+    spoof = {"number": 4, "state": "open", "body": body, "user": {"login": "someone"}, "labels": []}
+    assert decide([open_issue], "abc", has_error=True) == ("comment", 1)
+    assert decide([open_issue], "abc", has_error=False) == ("skip_known", 1)
+    assert decide([closed_ack], "abc", has_error=True) == ("skip_acknowledged", 2)
+    assert decide([closed_plain], "abc", has_error=True) == ("create", None)   # closed without verdict: reopen
+    assert decide([spoof], "abc", has_error=True) == ("create", None)          # only the bot's issues count
+    assert decide([open_issue], "other", has_error=True) == ("create", None)

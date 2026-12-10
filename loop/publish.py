@@ -144,19 +144,38 @@ def _gh(method: str, path: str, token: str, **kw):
     return r.json() if r.content else None
 
 
-def open_or_update_issue(repo: str, token: str, title: str, body: str, dedupe_key: str) -> dict:
-    """One open issue per distinct failure signature: repeats become comments, not new issues."""
-    # List endpoint rather than /search: no indexing lag, and we only trust issues we labelled.
-    open_issues = _gh("GET", f"/repos/{repo}/issues", token,
-                      params={"labels": LABEL, "state": "open", "per_page": 100}) or []
+def decide(issues: list[dict], dedupe_key: str, has_error: bool) -> tuple[str, int | None]:
+    """What to do with a failure signature, given the loop's existing issues.
+
+    - open issue, same signature  -> comment only if an error persists (a known warn stays quiet)
+    - closed issue carrying a `verdict:*` label -> acknowledged by a human: stay quiet
+    - otherwise                    -> open a new issue
+    """
     marker = f"<!-- loop-dedupe: {dedupe_key} -->"
-    match = [i for i in open_issues if marker in (i.get("body") or "")
-             and (i.get("user") or {}).get("login") == "github-actions[bot]"]
-    if match:
-        num = match[0]["number"]
+    ours = [i for i in issues if marker in (i.get("body") or "")
+            and (i.get("user") or {}).get("login") == "github-actions[bot]"]
+    for i in ours:
+        if i.get("state") == "open":
+            return ("comment" if has_error else "skip_known"), i["number"]
+    for i in ours:
+        if any(lbl.get("name", "").startswith("verdict:") for lbl in i.get("labels") or []):
+            return "skip_acknowledged", i["number"]
+    return "create", None
+
+
+def open_or_update_issue(repo: str, token: str, title: str, body: str, dedupe_key: str,
+                         has_error: bool = True) -> dict:
+    """One issue per distinct failure signature; repeats never pile up as new issues."""
+    # List endpoint rather than /search: no indexing lag, and we only trust issues we labelled.
+    issues = _gh("GET", f"/repos/{repo}/issues", token,
+                 params={"labels": LABEL, "state": "all", "per_page": 100}) or []
+    action, num = decide(issues, dedupe_key, has_error)
+    if action == "comment":
         _gh("POST", f"/repos/{repo}/issues/{num}/comments", token,
             json={"body": f"Toujours présent au run du {datetime.now(timezone.utc):%Y-%m-%d}.\n\n" + body})
         return {"action": "commented", "number": num}
+    if action != "create":
+        return {"action": action, "number": num}
     created = _gh("POST", f"/repos/{repo}/issues", token, json={"title": title, "body": body, "labels": [LABEL]})
     return {"action": "created", "number": created["number"]}
 

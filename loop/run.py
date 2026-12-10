@@ -91,8 +91,9 @@ def cmd_publish(a) -> int:
             (work / f"issue-{qid}.md").write_text(f"# {title}\n\n{body}")
             print(f"[dry-run] issue écrite dans {work / f'issue-{qid}.md'}")
             continue
+        has_error = any(f["severity"] == "error" for q in sub["queries"] for f in q["findings"])
         res = open_or_update_issue(os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_TOKEN"],
-                                   title, body, sub["dedupe_key"])
+                                   title, body, sub["dedupe_key"], has_error=has_error)
         print(f"{qid}: issue #{res['number']} {res['action']}")
     return 0
 

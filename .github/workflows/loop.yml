@@ -27,10 +27,10 @@ jobs:
     outputs:
       anomaly: ${{ steps.check.outputs.anomaly }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -43,7 +43,7 @@ jobs:
         run: |
           if [ -n "$FIXTURES" ]; then python tests/make_fixtures.py; fi
           python -m loop.run check --out work ${FIXTURES:+--fixtures "$FIXTURES"}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: check
           path: work/
@@ -59,10 +59,10 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -71,7 +71,7 @@ jobs:
         env:
           CLAUDE_CODE_VERSION: ${{ vars.CLAUDE_CODE_VERSION || '2.1.337' }}
         run: npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: check
           path: work/
@@ -85,7 +85,7 @@ jobs:
           DIAGNOSIS_BUDGET_USD: ${{ vars.DIAGNOSIS_BUDGET_USD }}
           RUN_BUDGET_USD: ${{ vars.RUN_BUDGET_USD }}
         run: python -m loop.run diagnose --report work/report.json --out diagnosis.json --workspace "$RUNNER_TEMP/diag_ws"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: diagnosis
           path: diagnosis.json
@@ -101,17 +101,17 @@ jobs:
       contents: write   # commit de state/ (snapshots, anomalies, costs.jsonl)
       issues: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: check
           path: work/
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         continue-on-error: true            # absent si pas d'anomalie ou LLM coupé
         with:
           name: diagnosis
