@@ -197,9 +197,11 @@ Caps: `--max-budget-usd` per diagnosis (`DIAGNOSIS_BUDGET_USD`, $0.50 by default
      This one tells whether the *rules* are right.
 4. Each case records `hours_to_verdict` (issue creation → label): triage time is measured, not claimed.
 
-Latest run ([evals, 2026-12-10](https://github.com/PapyRGB/searchapi-loop/actions/runs/48663005118),
-`claude-sonnet-5-5`, 7 cases): diagnosis accuracy 86% (6/7), detector precision 71%, $0.028 per case. Seven cases
-is a small sample: earlier runs on 5 to 6 cases ranged from 83% to 100%.
+Latest run ([evals, 2026-12-10](https://github.com/PapyRGB/searchapi-loop/actions/runs/48676514566),
+`claude-sonnet-5-5`, 8 cases): diagnosis accuracy 75% (6/8), detector precision 75%, $0.030 per case.
+`issue-3-provenance` came out right (`parsing_regression`) while `issue-3`, the same report without the
+provenance evidence, came out `unknown`, as did `issue-1`. Eight cases is a small sample: earlier runs on 5 to 7
+cases ranged from 83% to 100%, and the 75% gate in `evals.yml` is met with no margin.
 
 Four synthetic seed cases are included, one of them a deliberate false positive: `youtu.be` links are legitimate,
 but `engines.py` only accepts `youtube.com`. Getting it right requires reading the checker's code.
