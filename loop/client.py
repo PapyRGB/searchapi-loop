@@ -13,6 +13,7 @@ from pathlib import Path
 import requests
 
 ENDPOINT = "https://www.searchapi.io/api/v1/search"
+ME_ENDPOINT = "https://www.searchapi.io/api/v1/me"
 RETRYABLE = {429, 500, 502, 503, 504}
 
 
@@ -79,3 +80,30 @@ def fetch_from_fixture(query: dict, fixtures_dir: Path, acct: Accounting) -> Fet
         return FetchResult(query["id"], status, None, error=f"HTTP {status} (fixture)")
     acct.billable_requests += 1
     return FetchResult(query["id"], 200, body)
+
+
+class Refused(Exception):
+    """The account balance could not be read, or is too low to spend a search."""
+
+
+def read_account(api_key: str, session) -> dict:
+    """Balance fields of `GET /api/v1/me`. Key in the header, never in the URL; no redirects."""
+    try:
+        resp = session.get(ME_ENDPOINT, headers={"Authorization": f"Bearer {api_key}"},
+                           timeout=30, allow_redirects=False)
+    except requests.RequestException as exc:
+        raise Refused(f"/api/v1/me unreachable: {type(exc).__name__}") from None
+    if resp.status_code != 200:
+        raise Refused(f"/api/v1/me returned HTTP {resp.status_code}")
+    try:
+        body = resp.json()
+    except ValueError:
+        raise Refused("/api/v1/me did not return JSON") from None
+    body = body if isinstance(body, dict) else {}
+    acc = body.get("account") if isinstance(body.get("account"), dict) else {}
+    use = body.get("api_usage") if isinstance(body.get("api_usage"), dict) else {}
+    return {"remaining_searches": acc.get("remaining_searches"),
+            "remaining_credits": acc.get("remaining_credits"),
+            "current_month_usage": acc.get("current_month_usage"),
+            "searches_this_hour": use.get("searches_this_hour"),
+            "hourly_rate_limit": use.get("hourly_rate_limit")}
