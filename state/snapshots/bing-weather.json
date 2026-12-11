@@ -1,7 +1,7 @@
 {
   "query_id": "bing-weather",
   "engine": "bing",
-  "captured_at": "2026-12-10T16:23:27+00:00",
+  "captured_at": "2026-12-11T23:29:22+00:00",
   "http_status": 200,
   "status": "Success",
   "top_level_keys": [
@@ -26,7 +26,8 @@
     9
   ],
   "item_key_coverage": {
-    "date": 0.556,
+    "cached_page_link": 0.111,
+    "date": 0.444,
     "displayed_link": 1.0,
     "domain": 1.0,
     "favicon": 1.0,
@@ -39,19 +40,19 @@
   "ids": [
     "https://www.accuweather.com/en/us/new-york/10021/hourly-weather-forecast/349727",
     "https://weather.com/us/new-york/city/new-york-city/tenday",
-    "https://weather.com/us/new-york/city/new-york-city/today",
+    "https://weather.com/",
     "https://www.weather.gov/10018",
-    "https://www.weather-forecast.com/locations/New-York/forecasts/latest",
     "https://temperatures.com/weather/new-york/forecast",
-    "https://cleanforecast.com/new-york-city/forecast/",
+    "https://www.weather-forecast.com/locations/New-York/forecasts/latest",
     "https://www.nbcnewyork.com/weather/",
-    "https://cleanforecast.com/new-york-city/forecast/15-day/"
+    "https://www.cbsnews.com/newyork/weather/",
+    "https://www.weather.gov/okx"
   ],
   "hosts": [
-    "cleanforecast.com",
     "temperatures.com",
     "weather.com",
     "www.accuweather.com",
+    "www.cbsnews.com",
     "www.nbcnewyork.com",
     "www.weather-forecast.com",
     "www.weather.gov"

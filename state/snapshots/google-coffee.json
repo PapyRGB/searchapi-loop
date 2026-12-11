@@ -1,13 +1,13 @@
 {
   "query_id": "google-coffee",
   "engine": "google",
-  "captured_at": "2026-12-10T16:23:05+00:00",
+  "captured_at": "2026-12-11T23:29:20+00:00",
   "http_status": 200,
   "status": "Success",
   "top_level_keys": [
     "ads",
     "ai_overview",
-    "inline_shopping",
+    "inline_shorts",
     "knowledge_graph",
     "local_map",
     "local_results",
@@ -20,7 +20,7 @@
     "search_metadata",
     "search_parameters"
   ],
-  "result_count": 9,
+  "result_count": 8,
   "positions": [
     1,
     2,
@@ -29,39 +29,36 @@
     5,
     6,
     7,
-    8,
-    9
+    8
   ],
   "item_key_coverage": {
-    "date": 0.111,
+    "date": 0.125,
     "displayed_link": 1.0,
-    "domain": 1.0,
+    "domain": 0.875,
     "favicon": 1.0,
-    "images": 0.222,
     "link": 1.0,
-    "link_token": 0.778,
+    "link_token": 0.75,
     "position": 1.0,
-    "rich_snippet": 0.111,
     "snippet": 1.0,
     "snippet_highlighted_words": 1.0,
     "source": 1.0,
-    "thumbnail": 0.667,
-    "title": 1.0
+    "thumbnail": 0.875,
+    "title": 1.0,
+    "video": 0.25
   },
   "ids": [
-    "https://en.wikipedia.org/wiki/Coffee",
-    "https://www.visitwichita.com/restaurants/drinks-beverages/coffee-shops/",
-    "https://www.google.com/goto?url=CAESpwEBxCJF1wLervhLN4LUCf_UpGTp2CwFEtkR5ZnO4r3w1vsjHONvcVMeWXgfQLrebLPYDw23B9FUWDpnDAqvDf4hwxSbVwbuenWEuJdN464PXva0362hReaDDMCcNeKKwkWpYz-1TJsgHDGPmu9qY9aoY8bTBrtEd6XfCSm3cyd4zobXveIGGgAJStJAh4sz-WTGcgUWN0HJ14eJHwsQzH66KG491M-1rw&gsessionid=8J5u9pCzJsDd9XaBRhYyhWHzrlMqMbe3ULvgeJULAdbVy7lFIt8pGw",
-    "https://www.google.com/goto?url=CAESZQHEIkXXbc16M0ucFyNUIJNltJADmrMgUAgoVzeetjN0EgpjsITvfq7gli6hr0A0xcSjrQU-K2N4vMIbdqaX4MrTl0-1oesv8f4V0WGTKszR3-i2JVdPICCBRCdmeyddyWBc7dYw&gsessionid=8J5u9pCzJsDd9XaBRhYyhWHzrlMqMbe3ULvgeJULAdbVy7lFIt8pGw",
-    "https://www.google.com/goto?url=CAEShAEBxCJF1_Xwnqtv9riyDOVcVqG08HCb1HYVD6Yc0TyR7sdFKsEMQUOsrJSe0Y_SvITMBIRQI3jMArqBT_nUvDCsbt6ZYUTNj-QM1ZMFS6Ft-24S4kkzgO9us77vlZzHNFar2GI234cWIIz3K7ixCbVa6zZauUhBKEhKuyFx-ZTGpUIpfA4&gsessionid=8J5u9pCzJsDd9XaBRhYyhWHzrlMqMbe3ULvgeJULAdbVy7lFIt8pGw",
-    "https://www.google.com/goto?url=CAESbwHEIkXXJCIus2c2nE_tloet-AJyu36vSI2-ZhS3rVpaROU4hiRp7QB7QdHKDdspjOWGLc8HCzMRjw_uyemseYw0jjtTn5gM4gj_Bop7hxIkfiOl1JfvmT5t_pI4wF1EaWbB2QvuaHvpCAIGr5Mmmw&gsessionid=8J5u9pCzJsDd9XaBRhYyhWHzrlMqMbe3ULvgeJULAdbVy7lFIt8pGw",
-    "https://www.google.com/goto?url=CAESYwHEIkXXrfny6tFJk95g5TxBBRK_5fsZoqZNGAti0_E2bDsQ7NWsSFLt81DYxqayLz-foQzc9xdegQb9VqI2DOO-DVSZCO-lLYclbjknxVZbu2ZICmQfaWqgC6X3KE0JzLE9wQ&gsessionid=8J5u9pCzJsDd9XaBRhYyhWHzrlMqMbe3ULvgeJULAdbVy7lFIt8pGw",
-    "https://www.google.com/goto?url=CAESbwHEIkXXp-vm_lSg6bi1WYt4SkwfhMWmnpmxU5C68l6nHpxmawICPyi44rW6_XzAC-NFi0gYSyZpXCPZdmd_p1sPytekEcxlQqd9cKB4GFmasfo33x2r7HhDAL7hHvUq7Wse9_AzL77iC3TqzwCb7Q&gsessionid=8J5u9pCzJsDd9XaBRhYyhWHzrlMqMbe3ULvgeJULAdbVy7lFIt8pGw",
-    "https://www.google.com/goto?url=CAESjQEBxCJF1_LciKg543_Izx4D8qo6nCfAfkiLckPq23p_q-cQjanzDQBZ18k37omECrqYgdQDBrBt3qN75ZJ7BUgnGagLm1DstXqvctxP6-n4okuim8z77-LYeKYP-LCVmhMMbQvijLKE5qAd3nKNWtlcHV1-9iskHANJGqiO05BjmZb_hFAbnWF9MzqJeos&gsessionid=8J5u9pCzJsDd9XaBRhYyhWHzrlMqMbe3ULvgeJULAdbVy7lFIt8pGw"
+    "https://www.coffeereview.com/",
+    "https://www.google.com/goto?url=CAESkAEBxCJF10OfNhmrizUVAxvwgYBWevFMCA5VbIauT3s7qMK7xP2htwx2B7_-tqLYfD1ZT9WDG8iV5ZxQ8yh1VcZNzcxDW4eUmSDaztWm055nhlOUZ3NBXtGOOiK9Ch_6yzCd2SYdXBKcvcI2tCjd2D37go12ruv8dEZzLFV8h2fAjToNrrj9LwfEGYZAZn1clRs&gsessionid=SCrwihUs80JVYdDOjDsVpovBOT4msbWXA35I7vXxzE-AqH305kSCKA",
+    "https://www.youtube.com/watch?v=Awqo2e4-rjQ",
+    "https://www.google.com/goto?url=CAESlAEBxCJF1x2Kh1oI_-uYodVJcw_0p_c-fPuw4hQKndcQDjir7Hx9yYq-Zy5leNaxxkwwGS8J-kYHnTKD9ZwVHthAjRWZCTukpzL8jDcyO1d7llKBhn_lx2dMqOPeSAD_txETsjj5ijMw6SBWvYramGnrOdypNWriAsy-_MeGRMqrN7yxrvKBAbhebUACrI4JqGF90kYR&gsessionid=SCrwihUs80JVYdDOjDsVpovBOT4msbWXA35I7vXxzE-AqH305kSCKA",
+    "https://www.google.com/goto?url=CAESxgEBxCJF1zhc4I3xYtmtKWVu6TTrKz8QQY3VVMfnL2HbId1FiOkWET7zS5lD8zMhZ74kn9J5Tj4r0neSEl4Swoc86Ap6mRXC-9gNOKj1DdSlPj6m7c1OmI5S35jAXn64a_77HLaNZXspMLIKxZKiz4qXUHpxCIaE7e-OcMh8nCGZOrcncDYy_3iErdVJKXuG8BXMQffD2WYIj4PIaul_aPLkoD-X76g2qhEW2f9sltfpoakR99pEXpd6PsnXY9Q7L9lqXtUAGFU&gsessionid=SCrwihUs80JVYdDOjDsVpovBOT4msbWXA35I7vXxzE-AqH305kSCKA",
+    "https://www.google.com/goto?url=CAESZwHEIkXXOwrZBkPQoknuaZl1RQ2SlD3kqaxCmAo2qyiHizf1ih9AbGAojAlOIgiOwkksPaMsEpmQdhys4Hpd9Cbvc8iqE4bC8Vpu-AqG-Ik7x1A85xsRLIz1DxvzrnqV2mj4uVLUL4w&gsessionid=SCrwihUs80JVYdDOjDsVpovBOT4msbWXA35I7vXxzE-AqH305kSCKA",
+    "https://www.google.com/goto?url=CAESWwHEIkXXkYueQlG_RQx-5bDDNIx6646cI97SNrTiR444gpJPKBaPbmrKGUgLRfRRCs4akmH6D3jLxizrSrRKbYCN7Q6Kb94jqfkbrmtqoX7lYDXK9kAFEcxeUTI&gsessionid=SCrwihUs80JVYdDOjDsVpovBOT4msbWXA35I7vXxzE-AqH305kSCKA",
+    "https://www.google.com/goto?url=CAESZgHEIkXXn7PvzoI8CeVUYwRSv3ZdD8kNshNgTE7zncbBTrKgz88R-0mpC6WHXTd6bmcQWXbdjU2NRVGUiNPHdy0ITqaUsTEvtId5giKwOMFQzYmMjjDiUXCHdMwTvCHoRfJ7qN_GKA&gsessionid=SCrwihUs80JVYdDOjDsVpovBOT4msbWXA35I7vXxzE-AqH305kSCKA"
   ],
   "hosts": [
-    "en.wikipedia.org",
+    "www.coffeereview.com",
     "www.google.com",
-    "www.visitwichita.com"
+    "www.youtube.com"
   ]
 }
