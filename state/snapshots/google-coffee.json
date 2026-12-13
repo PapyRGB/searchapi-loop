@@ -1,24 +1,22 @@
 {
   "query_id": "google-coffee",
   "engine": "google",
-  "captured_at": "2026-12-12T22:09:48+00:00",
+  "captured_at": "2026-12-13T21:33:32+00:00",
   "http_status": 200,
   "status": "Success",
   "top_level_keys": [
     "ai_overview",
     "inline_shopping",
-    "inline_videos",
     "knowledge_graph",
     "organic_results",
     "pagination",
-    "perspectives",
     "related_questions",
     "related_searches",
     "search_information",
     "search_metadata",
     "search_parameters"
   ],
-  "result_count": 8,
+  "result_count": 10,
   "positions": [
     1,
     2,
@@ -27,34 +25,41 @@
     5,
     6,
     7,
-    8
+    8,
+    9,
+    10
   ],
   "item_key_coverage": {
+    "date": 0.1,
     "displayed_link": 1.0,
-    "domain": 0.875,
-    "favicon": 1.0,
-    "images": 0.25,
+    "domain": 0.6,
+    "favicon": 0.9,
+    "images": 0.1,
     "link": 1.0,
-    "link_token": 0.875,
+    "link_token": 0.8,
     "position": 1.0,
     "snippet": 1.0,
     "snippet_highlighted_words": 1.0,
     "source": 1.0,
-    "thumbnail": 0.75,
-    "title": 1.0
+    "thumbnail": 0.9,
+    "title": 1.0,
+    "video": 0.4
   },
   "ids": [
-    "https://www.google.com/goto?url=CAESYAHEIkXXSRnyH19MyheUWEuj9JYD5AUFdZQnARvD7hxOoCL9Ba-uleHGXAaKVg06wYhL9d44TjF2fTx3WSyxJ5DgUFR0hqNIceFFFxR9JSjW80j6DMdbzeQYpfnnJmwKxg&gsessionid=aPIr1t_8GKSdHybvB8r13Cc4fSJu0CiMgXPFEQtNU7dST_W_715qAQ",
-    "https://www.eightoclock.com/",
-    "https://www.google.com/goto?url=CAESrwEBxCJF1wdnN71Y7Cuss1cHHHTNy1kc4vEI4VAvmD_PELfRraxAhzOiIiwPDLJ8vqpUtyJE7IZfyhTJxgFqdGcPOQu7_3BXO-HTEKiv84DL_fE5UtToFnsiIETw_DmWKtzOHEHJhVKoBV59ZOaRB9DtHHnAbd1yZLe1zAza2UW8O621_-4hSTNojLVoGypflL57cViRGSvaNZK34EkGvd-D-SWAsvSWsTodbnUeuGuH&gsessionid=aPIr1t_8GKSdHybvB8r13Cc4fSJu0CiMgXPFEQtNU7dST_W_715qAQ",
-    "https://www.google.com/goto?url=CAESegHEIkXXdsnsQonrEeAQMXRTHKQusU6Y5LNJKMq8wOYceWiuurBGZWRnpmmBmwXekqL2lvvbgcVYrWZ-tnQy0IlA1veE2WH0f3NooXjdhtwwcnNpaW0gJ9ZjUv9FrJT9laRev7HKvuSUcPrkK3o1A51-ql33JLPbGEF_&gsessionid=aPIr1t_8GKSdHybvB8r13Cc4fSJu0CiMgXPFEQtNU7dST_W_715qAQ",
-    "https://www.google.com/goto?url=CAESbwHEIkXXrgWfS3BDVjSpBzNRJfGjR4Ay1A8VflTZe5mPvbXTH5Oa0uZv85OArPj11fMyJHenmV4PW9rlzP69mIPyuZWpr4jKmmUxDWVRGy1h9_XPYsWKFyj-wEtsDPCC5guJmt0ThJ5CNC3NYMIr3g&gsessionid=aPIr1t_8GKSdHybvB8r13Cc4fSJu0CiMgXPFEQtNU7dST_W_715qAQ",
-    "https://www.google.com/goto?url=CAESXAHEIkXXvgkj8-VzqjHjEEQ_vb-ew4-ovG6esTwS0Lex8PJ-lVbYxJZ334cGzb-T577j6AjVFeUi5_81AXo9sGPZec-4PGcMPZ_4dK8iJg9UkYKOzm7eV0RPM9nf&gsessionid=aPIr1t_8GKSdHybvB8r13Cc4fSJu0CiMgXPFEQtNU7dST_W_715qAQ",
-    "https://www.google.com/goto?url=CAESpwEBxCJF10g7bcSPCrYxZci1MufuFdfcr_AMyJ6O90ZTfb8ibdj--4MSG6yACtMU4enUK3cMvK5jP8kaTiaLvjAV2QoL3elyeh3hZoXvMztXmv5qH-T9BUu3Nc_AutcSkYs0R6bwY-lhQFXd0eMp_1wm7NpVwSnVFg3iyNbYBQwQjgDuon5JaSIfoCfOjkFGtruROjN3VHFwPS-CwNvt7bjGjbIRg7495Q&gsessionid=aPIr1t_8GKSdHybvB8r13Cc4fSJu0CiMgXPFEQtNU7dST_W_715qAQ",
-    "https://www.google.com/goto?url=CAESjQEBxCJF1xmUoOHjnmTmnuNDEIStTNyixBMwnKGg4Yhx1HpaWOJpRggVMy_tb4E_iPI1IRK29r4BByxrAWZId_YqDa0l4F50QN9c8mbmd8LL-bshKdOn9uGnl1QoLq4ZabqBUFLZs3wX76UWgS8Exp9ViqgtnwBxOcJYpLZnNJu45zqURCt4y-ftgY3xS2c&gsessionid=aPIr1t_8GKSdHybvB8r13Cc4fSJu0CiMgXPFEQtNU7dST_W_715qAQ"
+    "https://www.webstaurantstore.com/article/397/types-of-coffee-drinks.html?srsltid=AY6E961bxliObr9g0vc5sRiRH082tc59IkTVVLBEAC0GAPYurV_eGCVK",
+    "https://www.google.com/goto?url=CAESZwHEIkXX9NEZIquOyFjOLxk1LXT66WiJ_YBlbDgoyqLajIeZI2Q-8Z5-M_x7evMXP2MUr8t1pRSinGVLYp3CVyYjCFBusQnjuNMieseR2iHLfWKlYXSxBvGrEfr5S-Bc4LHecgmJ22k&gsessionid=EzPREg7oBQyMt-M16IGaW8geZ5hkeDgvWBA08DubiYJIP_kwxSG5cg",
+    "https://www.exploreminnesota.com/regions/minneapolis-st-paul/best-coffee-shops",
+    "https://www.google.com/goto?url=CAESowEBxCJF1wRQxpEIyJ9uehDJjsiEKDvEueJCcpiV3xqebYFtywusPjsUrmZLAnlyq6LhA_NvS9pcIybBUeXVzoMI28_xvV3_rUyi04C8ov1X0tj_ecY8jffvbtWKWPIAj5g1wKpK_m8n7Vwj05kOOyxgokdiagsvFCfXxFh1v0nrfwg31z2TAOuhkFGPfkpVcCUMEJ81og2B9Q0-14_GHz-f7DgO&gsessionid=EzPREg7oBQyMt-M16IGaW8geZ5hkeDgvWBA08DubiYJIP_kwxSG5cg",
+    "https://www.google.com/goto?url=CAESeQHEIkXXdsC1TZNT1hlfVZ_FXhD13ylBIbRWW37rfM4ZHUsWc43CjJKIhdN37O9MG3YD2gN4V1nyB516VdoOvqoxxYrvhi2ao0xLyYqyJwz2uUCEfg7eoiDWVl7aABTvvW1Gk70lSjtWNVpOzzMXGMjjvw4uUa358g8&gsessionid=EzPREg7oBQyMt-M16IGaW8geZ5hkeDgvWBA08DubiYJIP_kwxSG5cg",
+    "https://www.google.com/goto?url=CAESfgHEIkXX6uTZls32H8pJlEIOIa-dr4pxnj4wI2YG4oCoy2yIXFfKR9DQZMk90ACMKeE8Y6twfKfCphPGBtSK8M_ZbEFgkBLct4J3a-xXCPXdV0ZIgW11el9qeA4I9iAAiKORBKsRQ4z85B2Mg4KOG5qhu-z3jGuOJFW4v7BXMA&gsessionid=EzPREg7oBQyMt-M16IGaW8geZ5hkeDgvWBA08DubiYJIP_kwxSG5cg",
+    "https://www.google.com/goto?url=CAESZwHEIkXXR_C_ZRoIpskuPuGfRm9vXt_-pD4D4tturFjhJpon0H2KkAEufa-uIzkLXjoYn5zSgSym8cMAcim1hjLAThoMm1ilXQTDNgGkcpnFagSdaxxlFpvwf19571QiDFYw4z2Tgtc&gsessionid=EzPREg7oBQyMt-M16IGaW8geZ5hkeDgvWBA08DubiYJIP_kwxSG5cg",
+    "https://www.google.com/goto?url=CAESZwHEIkXXKY-gVs9OdrLnfu0Fr9yluhiWIJLB5a4BOX_tjKPsdnTRxqtxwooTUNoznu3ezvmSxYfD2tn7MZr3A-gIOLMcQ5FN5xZ3LfV2k-D-QidoG_nW6_bJJSEBa-4qllxydmrFHBQ&gsessionid=EzPREg7oBQyMt-M16IGaW8geZ5hkeDgvWBA08DubiYJIP_kwxSG5cg",
+    "https://www.google.com/goto?url=CAESZwHEIkXXWdDDj00_o2lvbnpxzbVxZtJIDze_SakIyKymEFTH3zs7_J-mPtUe0q_byeSTbyWE4s5yRtNuhcH8bJby8g_tH9Jg7Zoh8fnxn4xKPSIJRVMjLnCZQP8HtEZ8EOc67-2Hv_s&gsessionid=EzPREg7oBQyMt-M16IGaW8geZ5hkeDgvWBA08DubiYJIP_kwxSG5cg",
+    "https://www.google.com/goto?url=CAESegHEIkXXveFsM6McPH4BWluag1sZjBZ_jvft4MmX1EG3rin9WfGucL3cjKB1FFIZvLEl3H4vwz1YCrHfy79oAu81cgS8XKF_HmAuCz2y9PpxI_20HaWdD-WfKBLO3r03tHzOWrs6_nMdZVQJGXjCSnaA5LQTDh6x1npa&gsessionid=EzPREg7oBQyMt-M16IGaW8geZ5hkeDgvWBA08DubiYJIP_kwxSG5cg"
   ],
   "hosts": [
-    "www.eightoclock.com",
-    "www.google.com"
+    "www.exploreminnesota.com",
+    "www.google.com",
+    "www.webstaurantstore.com"
   ]
 }
