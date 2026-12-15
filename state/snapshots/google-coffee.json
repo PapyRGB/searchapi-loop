@@ -1,7 +1,7 @@
 {
   "query_id": "google-coffee",
   "engine": "google",
-  "captured_at": "2026-12-13T21:33:32+00:00",
+  "captured_at": "2026-12-15T01:40:36+00:00",
   "http_status": 200,
   "status": "Success",
   "top_level_keys": [
@@ -10,13 +10,14 @@
     "knowledge_graph",
     "organic_results",
     "pagination",
+    "perspectives",
     "related_questions",
     "related_searches",
     "search_information",
     "search_metadata",
     "search_parameters"
   ],
-  "result_count": 10,
+  "result_count": 9,
   "positions": [
     1,
     2,
@@ -26,40 +27,37 @@
     6,
     7,
     8,
-    9,
-    10
+    9
   ],
   "item_key_coverage": {
-    "date": 0.1,
+    "date": 0.222,
     "displayed_link": 1.0,
-    "domain": 0.6,
-    "favicon": 0.9,
-    "images": 0.1,
+    "domain": 1.0,
+    "favicon": 1.0,
+    "images": 0.333,
     "link": 1.0,
-    "link_token": 0.8,
+    "link_token": 0.778,
     "position": 1.0,
     "snippet": 1.0,
     "snippet_highlighted_words": 1.0,
     "source": 1.0,
-    "thumbnail": 0.9,
-    "title": 1.0,
-    "video": 0.4
+    "thumbnail": 0.667,
+    "title": 1.0
   },
   "ids": [
-    "https://www.webstaurantstore.com/article/397/types-of-coffee-drinks.html?srsltid=AY6E961bxliObr9g0vc5sRiRH082tc59IkTVVLBEAC0GAPYurV_eGCVK",
-    "https://www.google.com/goto?url=CAESZwHEIkXX9NEZIquOyFjOLxk1LXT66WiJ_YBlbDgoyqLajIeZI2Q-8Z5-M_x7evMXP2MUr8t1pRSinGVLYp3CVyYjCFBusQnjuNMieseR2iHLfWKlYXSxBvGrEfr5S-Bc4LHecgmJ22k&gsessionid=EzPREg7oBQyMt-M16IGaW8geZ5hkeDgvWBA08DubiYJIP_kwxSG5cg",
-    "https://www.exploreminnesota.com/regions/minneapolis-st-paul/best-coffee-shops",
-    "https://www.google.com/goto?url=CAESowEBxCJF1wRQxpEIyJ9uehDJjsiEKDvEueJCcpiV3xqebYFtywusPjsUrmZLAnlyq6LhA_NvS9pcIybBUeXVzoMI28_xvV3_rUyi04C8ov1X0tj_ecY8jffvbtWKWPIAj5g1wKpK_m8n7Vwj05kOOyxgokdiagsvFCfXxFh1v0nrfwg31z2TAOuhkFGPfkpVcCUMEJ81og2B9Q0-14_GHz-f7DgO&gsessionid=EzPREg7oBQyMt-M16IGaW8geZ5hkeDgvWBA08DubiYJIP_kwxSG5cg",
-    "https://www.google.com/goto?url=CAESeQHEIkXXdsC1TZNT1hlfVZ_FXhD13ylBIbRWW37rfM4ZHUsWc43CjJKIhdN37O9MG3YD2gN4V1nyB516VdoOvqoxxYrvhi2ao0xLyYqyJwz2uUCEfg7eoiDWVl7aABTvvW1Gk70lSjtWNVpOzzMXGMjjvw4uUa358g8&gsessionid=EzPREg7oBQyMt-M16IGaW8geZ5hkeDgvWBA08DubiYJIP_kwxSG5cg",
-    "https://www.google.com/goto?url=CAESfgHEIkXX6uTZls32H8pJlEIOIa-dr4pxnj4wI2YG4oCoy2yIXFfKR9DQZMk90ACMKeE8Y6twfKfCphPGBtSK8M_ZbEFgkBLct4J3a-xXCPXdV0ZIgW11el9qeA4I9iAAiKORBKsRQ4z85B2Mg4KOG5qhu-z3jGuOJFW4v7BXMA&gsessionid=EzPREg7oBQyMt-M16IGaW8geZ5hkeDgvWBA08DubiYJIP_kwxSG5cg",
-    "https://www.google.com/goto?url=CAESZwHEIkXXR_C_ZRoIpskuPuGfRm9vXt_-pD4D4tturFjhJpon0H2KkAEufa-uIzkLXjoYn5zSgSym8cMAcim1hjLAThoMm1ilXQTDNgGkcpnFagSdaxxlFpvwf19571QiDFYw4z2Tgtc&gsessionid=EzPREg7oBQyMt-M16IGaW8geZ5hkeDgvWBA08DubiYJIP_kwxSG5cg",
-    "https://www.google.com/goto?url=CAESZwHEIkXXKY-gVs9OdrLnfu0Fr9yluhiWIJLB5a4BOX_tjKPsdnTRxqtxwooTUNoznu3ezvmSxYfD2tn7MZr3A-gIOLMcQ5FN5xZ3LfV2k-D-QidoG_nW6_bJJSEBa-4qllxydmrFHBQ&gsessionid=EzPREg7oBQyMt-M16IGaW8geZ5hkeDgvWBA08DubiYJIP_kwxSG5cg",
-    "https://www.google.com/goto?url=CAESZwHEIkXXWdDDj00_o2lvbnpxzbVxZtJIDze_SakIyKymEFTH3zs7_J-mPtUe0q_byeSTbyWE4s5yRtNuhcH8bJby8g_tH9Jg7Zoh8fnxn4xKPSIJRVMjLnCZQP8HtEZ8EOc67-2Hv_s&gsessionid=EzPREg7oBQyMt-M16IGaW8geZ5hkeDgvWBA08DubiYJIP_kwxSG5cg",
-    "https://www.google.com/goto?url=CAESegHEIkXXveFsM6McPH4BWluag1sZjBZ_jvft4MmX1EG3rin9WfGucL3cjKB1FFIZvLEl3H4vwz1YCrHfy79oAu81cgS8XKF_HmAuCz2y9PpxI_20HaWdD-WfKBLO3r03tHzOWrs6_nMdZVQJGXjCSnaA5LQTDh6x1npa&gsessionid=EzPREg7oBQyMt-M16IGaW8geZ5hkeDgvWBA08DubiYJIP_kwxSG5cg"
+    "https://en.wikipedia.org/wiki/Coffee",
+    "https://www.drinktrade.com/collections/all?srsltid=AY6E961x131fwiuYYbweNi9LrEUbhySQyHxBgCAZ8D6S9Sm-3P7iHIgi",
+    "https://www.google.com/goto?url=CAESbgHEIkXX8FYJLbuJ8fcyVQ3JG8isubHg19Tkol5l6_dU6TohKSOubF1UrQ1rZiKA2FpgAPMRbsFbM5fauAW0dCRVTbzF2tKGyPY1EC10YXSF4q6IMY1iC2tY9V96yNNYn15AElOAi_YcBCn2y31j&gsessionid=UhNYW8JoiNrbffC1aPRkbcEa0uQ2eMa-zrFdhF5i-XnWZoplHrYh0g",
+    "https://www.google.com/goto?url=CAESVwHEIkXXQ6Fq1T5nvHXHawg5liymmwdW8RlBuyOeRk6XFTXE6otUAN8SOidJXU9cxRtQcZRsy6FTDKPiF2AOJp_pfVOyuzom74Bhomy1fWXF3o38hewjDA&gsessionid=UhNYW8JoiNrbffC1aPRkbcEa0uQ2eMa-zrFdhF5i-XnWZoplHrYh0g",
+    "https://www.google.com/goto?url=CAESYgHEIkXX1-lBgH1Q2471tUyXX2ESLTHDIdfpkqJduMR9rbsdjz0NO1SzH2QJKVrT39FfIdnKZ3zO57W2rmKBNynUsN8zUQkYDsI0u-HCaC7lkAuY0TVdaquzq7cdDMy8C0iK&gsessionid=UhNYW8JoiNrbffC1aPRkbcEa0uQ2eMa-zrFdhF5i-XnWZoplHrYh0g",
+    "https://www.google.com/goto?url=CAESXwHEIkXXOtvC3hByNlR1OhoeL-KgIZb3c2ZeFnT0_c-et_tcoUIe45nNmLUJVNaWb8vdD44US7SiXLXT81mctB0Pj4YInSJ95RAaV6UxSxo-z_ZRj1GAoc0brzYQ5-rK&gsessionid=UhNYW8JoiNrbffC1aPRkbcEa0uQ2eMa-zrFdhF5i-XnWZoplHrYh0g",
+    "https://www.google.com/goto?url=CAESigEBxCJF18m5ZjUuUAMmkqRbKRt8jaeHQBLmPmU072hUbg3xAYi1owgwWpHY5gtnsyZFhBwk77M7Y2OyPgM8-buZcu8Qi_KtQ8SJJpkyCcPkddDeThHN72sBgl1mKNypkEknYc3yooj9TvG2fEkFOyMRlqoeXyuwa8zZiEPyCS8vTeRIurrT7gg_B1g&gsessionid=UhNYW8JoiNrbffC1aPRkbcEa0uQ2eMa-zrFdhF5i-XnWZoplHrYh0g",
+    "https://www.google.com/goto?url=CAESWwHEIkXXt0vCKsj9AfB-_VEqk1o250_05VWmaR3TnqWuZ3X0mPEzFYCy8ekjJyuDkYiA8ZWHTGBGmc6s9f-4ImXXCsVhaX5lXoDCGNv_2o8MFXaa31Ao3wSL0v0&gsessionid=UhNYW8JoiNrbffC1aPRkbcEa0uQ2eMa-zrFdhF5i-XnWZoplHrYh0g",
+    "https://www.google.com/goto?url=CAESgAEBxCJF17yWjvIdp5C4DrJ45oqVkVFdoyGn3IsbYN06PAiDds7AIaVbcwtUSCDe_tOxV9UL7os32CenrzKkF4YIu5xKWuuDTNkGNQMbjwj77V4475Bc0d4aVeJDIzO1pN1TbsIMQMjfZUHuT5pD1yWzcYMe2jeUGKYtqZpfpuc1Lw&gsessionid=UhNYW8JoiNrbffC1aPRkbcEa0uQ2eMa-zrFdhF5i-XnWZoplHrYh0g"
   ],
   "hosts": [
-    "www.exploreminnesota.com",
-    "www.google.com",
-    "www.webstaurantstore.com"
+    "en.wikipedia.org",
+    "www.drinktrade.com",
+    "www.google.com"
   ]
 }

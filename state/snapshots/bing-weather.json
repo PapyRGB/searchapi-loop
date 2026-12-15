@@ -1,11 +1,10 @@
 {
   "query_id": "bing-weather",
   "engine": "bing",
-  "captured_at": "2026-12-13T21:33:35+00:00",
+  "captured_at": "2026-12-15T01:40:39+00:00",
   "http_status": 200,
   "status": "Success",
   "top_level_keys": [
-    "ai_overview",
     "organic_results",
     "pagination",
     "related_searches",
@@ -27,35 +26,35 @@
     10
   ],
   "item_key_coverage": {
-    "date": 0.4,
+    "date": 0.2,
     "displayed_link": 1.0,
     "domain": 1.0,
     "favicon": 1.0,
     "link": 1.0,
     "position": 1.0,
     "rich_snippet": 0.1,
+    "sitelinks": 0.1,
     "snippet": 1.0,
     "source": 1.0,
     "title": 1.0
   },
   "ids": [
     "https://www.accuweather.com/en/us/new-york/10021/hourly-weather-forecast/349727",
+    "https://weather.com/us/new-york/city/new-york-city/tenday",
     "https://www.accuweather.com/",
-    "https://weather.com/",
-    "https://weather.com/us/new-york/city/new-york-city/today",
     "https://forecast.weather.gov/zipcity.php?inputstring=New+York,NY",
+    "https://weather.com/us/new-york/city/new-york-city/today",
     "https://www.weather.gov/10018",
     "https://www.weather-forecast.com/locations/New-York/forecasts/latest",
-    "https://temperatures.com/weather/new-york/forecast",
-    "https://www.nbcnewyork.com/weather/",
-    "https://www.willyweather.com/ny.html"
+    "https://www.30dayweather.com/en/d/united-states/new-york/new-york-city/",
+    "https://www.willyweather.com/ny.html",
+    "https://www.weather.gov/"
   ],
   "hosts": [
     "forecast.weather.gov",
-    "temperatures.com",
     "weather.com",
+    "www.30dayweather.com",
     "www.accuweather.com",
-    "www.nbcnewyork.com",
     "www.weather-forecast.com",
     "www.weather.gov",
     "www.willyweather.com"
