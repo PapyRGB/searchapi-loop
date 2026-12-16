@@ -1,13 +1,16 @@
 {
   "query_id": "google-coffee",
   "engine": "google",
-  "captured_at": "2026-12-15T01:40:36+00:00",
+  "captured_at": "2026-12-16T02:19:36+00:00",
   "http_status": 200,
   "status": "Success",
   "top_level_keys": [
+    "ads",
     "ai_overview",
     "inline_shopping",
     "knowledge_graph",
+    "local_map",
+    "local_results",
     "organic_results",
     "pagination",
     "perspectives",
@@ -30,34 +33,35 @@
     9
   ],
   "item_key_coverage": {
-    "date": 0.222,
+    "date": 0.111,
     "displayed_link": 1.0,
     "domain": 1.0,
-    "favicon": 1.0,
-    "images": 0.333,
+    "favicon": 0.889,
     "link": 1.0,
-    "link_token": 0.778,
+    "link_token": 0.333,
     "position": 1.0,
     "snippet": 1.0,
-    "snippet_highlighted_words": 1.0,
+    "snippet_highlighted_words": 0.889,
     "source": 1.0,
-    "thumbnail": 0.667,
-    "title": 1.0
+    "thumbnail": 0.556,
+    "title": 1.0,
+    "video": 0.444
   },
   "ids": [
-    "https://en.wikipedia.org/wiki/Coffee",
-    "https://www.drinktrade.com/collections/all?srsltid=AY6E961x131fwiuYYbweNi9LrEUbhySQyHxBgCAZ8D6S9Sm-3P7iHIgi",
-    "https://www.google.com/goto?url=CAESbgHEIkXX8FYJLbuJ8fcyVQ3JG8isubHg19Tkol5l6_dU6TohKSOubF1UrQ1rZiKA2FpgAPMRbsFbM5fauAW0dCRVTbzF2tKGyPY1EC10YXSF4q6IMY1iC2tY9V96yNNYn15AElOAi_YcBCn2y31j&gsessionid=UhNYW8JoiNrbffC1aPRkbcEa0uQ2eMa-zrFdhF5i-XnWZoplHrYh0g",
-    "https://www.google.com/goto?url=CAESVwHEIkXXQ6Fq1T5nvHXHawg5liymmwdW8RlBuyOeRk6XFTXE6otUAN8SOidJXU9cxRtQcZRsy6FTDKPiF2AOJp_pfVOyuzom74Bhomy1fWXF3o38hewjDA&gsessionid=UhNYW8JoiNrbffC1aPRkbcEa0uQ2eMa-zrFdhF5i-XnWZoplHrYh0g",
-    "https://www.google.com/goto?url=CAESYgHEIkXX1-lBgH1Q2471tUyXX2ESLTHDIdfpkqJduMR9rbsdjz0NO1SzH2QJKVrT39FfIdnKZ3zO57W2rmKBNynUsN8zUQkYDsI0u-HCaC7lkAuY0TVdaquzq7cdDMy8C0iK&gsessionid=UhNYW8JoiNrbffC1aPRkbcEa0uQ2eMa-zrFdhF5i-XnWZoplHrYh0g",
-    "https://www.google.com/goto?url=CAESXwHEIkXXOtvC3hByNlR1OhoeL-KgIZb3c2ZeFnT0_c-et_tcoUIe45nNmLUJVNaWb8vdD44US7SiXLXT81mctB0Pj4YInSJ95RAaV6UxSxo-z_ZRj1GAoc0brzYQ5-rK&gsessionid=UhNYW8JoiNrbffC1aPRkbcEa0uQ2eMa-zrFdhF5i-XnWZoplHrYh0g",
-    "https://www.google.com/goto?url=CAESigEBxCJF18m5ZjUuUAMmkqRbKRt8jaeHQBLmPmU072hUbg3xAYi1owgwWpHY5gtnsyZFhBwk77M7Y2OyPgM8-buZcu8Qi_KtQ8SJJpkyCcPkddDeThHN72sBgl1mKNypkEknYc3yooj9TvG2fEkFOyMRlqoeXyuwa8zZiEPyCS8vTeRIurrT7gg_B1g&gsessionid=UhNYW8JoiNrbffC1aPRkbcEa0uQ2eMa-zrFdhF5i-XnWZoplHrYh0g",
-    "https://www.google.com/goto?url=CAESWwHEIkXXt0vCKsj9AfB-_VEqk1o250_05VWmaR3TnqWuZ3X0mPEzFYCy8ekjJyuDkYiA8ZWHTGBGmc6s9f-4ImXXCsVhaX5lXoDCGNv_2o8MFXaa31Ao3wSL0v0&gsessionid=UhNYW8JoiNrbffC1aPRkbcEa0uQ2eMa-zrFdhF5i-XnWZoplHrYh0g",
-    "https://www.google.com/goto?url=CAESgAEBxCJF17yWjvIdp5C4DrJ45oqVkVFdoyGn3IsbYN06PAiDds7AIaVbcwtUSCDe_tOxV9UL7os32CenrzKkF4YIu5xKWuuDTNkGNQMbjwj77V4475Bc0d4aVeJDIzO1pN1TbsIMQMjfZUHuT5pD1yWzcYMe2jeUGKYtqZpfpuc1Lw&gsessionid=UhNYW8JoiNrbffC1aPRkbcEa0uQ2eMa-zrFdhF5i-XnWZoplHrYh0g"
+    "https://www.youtube.com/watch?v=VC4y6FC1smY",
+    "https://www.youtube.com/watch?v=qh4M6BT8rW4",
+    "https://11thstreetcoffee.com/blogs/news?srsltid=AY6E963TM4PjMLj2nV_xvjRwu2z0SpiaQTb2QKmaIs8FKPvwrWNOCFMn",
+    "https://www.google.com/goto?url=CAESVwHEIkXXpGteFscAnKTpLrUWp7JwCskEj0DJbfF9O_ZD5vUNwbkaE3iN5NiiYGVQRNsSc33FGHou9VULrVRZLBNwguUha1rDjpEQR54H4YYX4TnzyQ_5Cg&gsessionid=eZ2h8t_9pYQNcFKDZXRpZn3HAfTKrZPK4R8b8Z5KgXNLK1rdG2g6ng",
+    "https://www.youtube.com/watch?v=vj9cBdAnx1c",
+    "https://mncoffeeco.com/",
+    "https://www.google.com/goto?url=CAEScAHEIkXXeytkzOoUb-V738Zn4Za3OmLBDnZF6GJdi7z0iDuePZPkdHhw3tsv9gCzB10tRoKR6y2se2LcU5TI8SvsVHDJPr4qKWS0QBf5TmrMy_3Xt9CT0KBJw3Scqc0RVa_r7XlhWzBCjF7yh0Sq6kM&gsessionid=eZ2h8t_9pYQNcFKDZXRpZn3HAfTKrZPK4R8b8Z5KgXNLK1rdG2g6ng",
+    "https://www.youtube.com/watch?v=iCI6kHaVdtk",
+    "https://www.google.com/goto?url=CAESbAHEIkXX5oVfskxk-N8sGBdnI5Us3FjBNL3ZZ8khSCOyYAr51-ekWTANwBh1UTGvUKcOA0hUclohK518N1s_hSlnK6q7aZvParv_XgxGXyu9V6H6A5QdcSJB9cl3Q97mvOKIxG0qrS82gmSAyA&gsessionid=eZ2h8t_9pYQNcFKDZXRpZn3HAfTKrZPK4R8b8Z5KgXNLK1rdG2g6ng"
   ],
   "hosts": [
-    "en.wikipedia.org",
-    "www.drinktrade.com",
-    "www.google.com"
+    "11thstreetcoffee.com",
+    "mncoffeeco.com",
+    "www.google.com",
+    "www.youtube.com"
   ]
 }
