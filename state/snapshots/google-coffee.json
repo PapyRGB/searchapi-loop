@@ -1,26 +1,23 @@
 {
   "query_id": "google-coffee",
   "engine": "google",
-  "captured_at": "2026-12-16T02:19:36+00:00",
+  "captured_at": "2026-12-16T17:13:48+00:00",
   "http_status": 200,
   "status": "Success",
   "top_level_keys": [
-    "ads",
     "ai_overview",
+    "inline_images",
     "inline_shopping",
-    "knowledge_graph",
     "local_map",
     "local_results",
     "organic_results",
     "pagination",
-    "perspectives",
     "related_questions",
-    "related_searches",
     "search_information",
     "search_metadata",
     "search_parameters"
   ],
-  "result_count": 9,
+  "result_count": 7,
   "positions": [
     1,
     2,
@@ -28,40 +25,34 @@
     4,
     5,
     6,
-    7,
-    8,
-    9
+    7
   ],
   "item_key_coverage": {
-    "date": 0.111,
+    "date": 0.286,
     "displayed_link": 1.0,
     "domain": 1.0,
-    "favicon": 0.889,
+    "favicon": 1.0,
     "link": 1.0,
-    "link_token": 0.333,
+    "link_token": 0.714,
     "position": 1.0,
-    "snippet": 1.0,
-    "snippet_highlighted_words": 0.889,
+    "snippet": 0.857,
+    "snippet_highlighted_words": 0.857,
     "source": 1.0,
-    "thumbnail": 0.556,
-    "title": 1.0,
-    "video": 0.444
+    "thumbnail": 0.714,
+    "title": 1.0
   },
   "ids": [
-    "https://www.youtube.com/watch?v=VC4y6FC1smY",
-    "https://www.youtube.com/watch?v=qh4M6BT8rW4",
-    "https://11thstreetcoffee.com/blogs/news?srsltid=AY6E963TM4PjMLj2nV_xvjRwu2z0SpiaQTb2QKmaIs8FKPvwrWNOCFMn",
-    "https://www.google.com/goto?url=CAESVwHEIkXXpGteFscAnKTpLrUWp7JwCskEj0DJbfF9O_ZD5vUNwbkaE3iN5NiiYGVQRNsSc33FGHou9VULrVRZLBNwguUha1rDjpEQR54H4YYX4TnzyQ_5Cg&gsessionid=eZ2h8t_9pYQNcFKDZXRpZn3HAfTKrZPK4R8b8Z5KgXNLK1rdG2g6ng",
-    "https://www.youtube.com/watch?v=vj9cBdAnx1c",
-    "https://mncoffeeco.com/",
-    "https://www.google.com/goto?url=CAEScAHEIkXXeytkzOoUb-V738Zn4Za3OmLBDnZF6GJdi7z0iDuePZPkdHhw3tsv9gCzB10tRoKR6y2se2LcU5TI8SvsVHDJPr4qKWS0QBf5TmrMy_3Xt9CT0KBJw3Scqc0RVa_r7XlhWzBCjF7yh0Sq6kM&gsessionid=eZ2h8t_9pYQNcFKDZXRpZn3HAfTKrZPK4R8b8Z5KgXNLK1rdG2g6ng",
-    "https://www.youtube.com/watch?v=iCI6kHaVdtk",
-    "https://www.google.com/goto?url=CAESbAHEIkXX5oVfskxk-N8sGBdnI5Us3FjBNL3ZZ8khSCOyYAr51-ekWTANwBh1UTGvUKcOA0hUclohK518N1s_hSlnK6q7aZvParv_XgxGXyu9V6H6A5QdcSJB9cl3Q97mvOKIxG0qrS82gmSAyA&gsessionid=eZ2h8t_9pYQNcFKDZXRpZn3HAfTKrZPK4R8b8Z5KgXNLK1rdG2g6ng"
+    "https://www.operatorcoffeeco.com/best-coffee-shops-in-fayetteville-ar/",
+    "https://www.google.com/goto?url=CAESZQHEIkXXQEV5_Yb5G44QoMcI68-Y5E6HT3eytZKOhUx0ZxTDrYxofnG61U3wz9_Ms6oHjtG1mqsHdh7YuWpcfyZRljM0jh2_udg9co_Ro6Ema4yqJP62d2p704o7LvH0o69rO8mP&gsessionid=YLSrcRoVHbW7EDmoFbjk4pv5uzdfeB6LBdaWG3610UcQmYsK6ZPGZQ",
+    "https://www.yelp.com/search?find_desc=Coffee&find_near=st-louis-strings-saint-louis",
+    "https://www.google.com/goto?url=CAEScwHEIkXXfQ5D7bt8D3g2GJD0SLWpI4G5IG8dxHZGnJubZxd9PwHm8l-HJKA1JYvYJKRRr2Sa9QKnRBoaIuXGOS6YsZ0ahCzJocoABymHVKG5jHhrOKcm2idj-IzSP11GvJ8y6vwbz_6847rbcFHfDosL_QM&gsessionid=YLSrcRoVHbW7EDmoFbjk4pv5uzdfeB6LBdaWG3610UcQmYsK6ZPGZQ",
+    "https://www.google.com/goto?url=CAEShAEBxCJF1wNYWKQc7-NbE0kcjv9Zm_8ivgg_aiBOEo0ThijpmZbqyV3BA69vcG4ShBIudJWgESN9ZMswR3_WdeyDWpXU1b1H2fRE9ZtmVlSig8-yr_NAXbWxmyjvC58sybaRXbJzVF_xFrx9eCDxk4hLWxnqRQ_jiKhRTe1q_hSUFtuJBNM&gsessionid=YLSrcRoVHbW7EDmoFbjk4pv5uzdfeB6LBdaWG3610UcQmYsK6ZPGZQ",
+    "https://www.google.com/goto?url=CAESdAHEIkXXlmlPRNwVO_at1iMx0nGedM7i_bcKELYZUv7dUDLpEPTCP_PXtiYuaTGnAP1hp866D2AcSF6AM5LzsPA9wn8W4HSHulP05Vn5SCYzVHwaPSnCQLhuaaoMSY554JkwjiwPyFYGF6dWLL7RrWkINfs_&gsessionid=YLSrcRoVHbW7EDmoFbjk4pv5uzdfeB6LBdaWG3610UcQmYsK6ZPGZQ",
+    "https://www.google.com/goto?url=CAESfwHEIkXXXgmlcl2LvyhEw9-QrVaPq2q8egeE7Ycelu6OiOnLfFVVT3gssuXu9mFsSsH5HmEt44I3GScCkGCNwPNUPM0Xt_zPIjRXEcWNGOkSki-wPY9guQO7UEYqBZ6ESGIinx0O4bZNiQ5fa9DIF_C2Bv12z1ALlPlcLceU3uI&gsessionid=YLSrcRoVHbW7EDmoFbjk4pv5uzdfeB6LBdaWG3610UcQmYsK6ZPGZQ"
   ],
   "hosts": [
-    "11thstreetcoffee.com",
-    "mncoffeeco.com",
     "www.google.com",
-    "www.youtube.com"
+    "www.operatorcoffeeco.com",
+    "www.yelp.com"
   ]
 }
