@@ -1,23 +1,25 @@
 {
   "query_id": "google-coffee",
   "engine": "google",
-  "captured_at": "2026-12-16T17:13:48+00:00",
+  "captured_at": "2026-12-17T13:01:45+00:00",
   "http_status": 200,
   "status": "Success",
   "top_level_keys": [
     "ai_overview",
-    "inline_images",
     "inline_shopping",
+    "knowledge_graph",
     "local_map",
     "local_results",
     "organic_results",
     "pagination",
+    "perspectives",
     "related_questions",
+    "related_searches",
     "search_information",
     "search_metadata",
     "search_parameters"
   ],
-  "result_count": 7,
+  "result_count": 9,
   "positions": [
     1,
     2,
@@ -25,34 +27,40 @@
     4,
     5,
     6,
-    7
+    7,
+    8,
+    9
   ],
   "item_key_coverage": {
-    "date": 0.286,
     "displayed_link": 1.0,
-    "domain": 1.0,
-    "favicon": 1.0,
+    "domain": 0.889,
+    "favicon": 0.889,
+    "images": 0.222,
     "link": 1.0,
-    "link_token": 0.714,
+    "link_token": 0.667,
     "position": 1.0,
-    "snippet": 0.857,
-    "snippet_highlighted_words": 0.857,
+    "snippet": 1.0,
+    "snippet_highlighted_words": 1.0,
     "source": 1.0,
-    "thumbnail": 0.714,
-    "title": 1.0
+    "thumbnail": 0.333,
+    "title": 1.0,
+    "video": 0.111
   },
   "ids": [
-    "https://www.operatorcoffeeco.com/best-coffee-shops-in-fayetteville-ar/",
-    "https://www.google.com/goto?url=CAESZQHEIkXXQEV5_Yb5G44QoMcI68-Y5E6HT3eytZKOhUx0ZxTDrYxofnG61U3wz9_Ms6oHjtG1mqsHdh7YuWpcfyZRljM0jh2_udg9co_Ro6Ema4yqJP62d2p704o7LvH0o69rO8mP&gsessionid=YLSrcRoVHbW7EDmoFbjk4pv5uzdfeB6LBdaWG3610UcQmYsK6ZPGZQ",
-    "https://www.yelp.com/search?find_desc=Coffee&find_near=st-louis-strings-saint-louis",
-    "https://www.google.com/goto?url=CAEScwHEIkXXfQ5D7bt8D3g2GJD0SLWpI4G5IG8dxHZGnJubZxd9PwHm8l-HJKA1JYvYJKRRr2Sa9QKnRBoaIuXGOS6YsZ0ahCzJocoABymHVKG5jHhrOKcm2idj-IzSP11GvJ8y6vwbz_6847rbcFHfDosL_QM&gsessionid=YLSrcRoVHbW7EDmoFbjk4pv5uzdfeB6LBdaWG3610UcQmYsK6ZPGZQ",
-    "https://www.google.com/goto?url=CAEShAEBxCJF1wNYWKQc7-NbE0kcjv9Zm_8ivgg_aiBOEo0ThijpmZbqyV3BA69vcG4ShBIudJWgESN9ZMswR3_WdeyDWpXU1b1H2fRE9ZtmVlSig8-yr_NAXbWxmyjvC58sybaRXbJzVF_xFrx9eCDxk4hLWxnqRQ_jiKhRTe1q_hSUFtuJBNM&gsessionid=YLSrcRoVHbW7EDmoFbjk4pv5uzdfeB6LBdaWG3610UcQmYsK6ZPGZQ",
-    "https://www.google.com/goto?url=CAESdAHEIkXXlmlPRNwVO_at1iMx0nGedM7i_bcKELYZUv7dUDLpEPTCP_PXtiYuaTGnAP1hp866D2AcSF6AM5LzsPA9wn8W4HSHulP05Vn5SCYzVHwaPSnCQLhuaaoMSY554JkwjiwPyFYGF6dWLL7RrWkINfs_&gsessionid=YLSrcRoVHbW7EDmoFbjk4pv5uzdfeB6LBdaWG3610UcQmYsK6ZPGZQ",
-    "https://www.google.com/goto?url=CAESfwHEIkXXXgmlcl2LvyhEw9-QrVaPq2q8egeE7Ycelu6OiOnLfFVVT3gssuXu9mFsSsH5HmEt44I3GScCkGCNwPNUPM0Xt_zPIjRXEcWNGOkSki-wPY9guQO7UEYqBZ6ESGIinx0O4bZNiQ5fa9DIF_C2Bv12z1ALlPlcLceU3uI&gsessionid=YLSrcRoVHbW7EDmoFbjk4pv5uzdfeB6LBdaWG3610UcQmYsK6ZPGZQ"
+    "https://www.stumptowncoffee.com/?srsltid=AY6E962xp6dtNxqG7cxcidZcgiQRLVVICaPXlwGLl915U0qZRx3syCSO",
+    "https://www.youtube.com/watch?v=uyljs-E2VhY",
+    "https://www.aboutcoffee.org/origins/what-is-coffee/",
+    "https://www.google.com/goto?url=CAESXAHEIkXXNE4JxvxJZcl3jkkRi6_Tr00w9dDCbT8RXGX511nXVQwBg-KCweJaQTqNiyi4fFkOg_ghBt4TCpNzb2HqNiMy_uE0qxJbFKvsbl1DGRNllW7bnOdaeg1m&gsessionid=s3Gk0jpT4YiuoCBVPyMnERP0t6SG25CLkI0D677G15wroPsF6cvNdg",
+    "https://www.google.com/goto?url=CAESnQEBxCJF15zAIEgFWwOSNHhBNmaxc1Yl0aHQT6F9KJTwqKngMrGz8V2yiE0MfTtW6XeHKOcvUrHO3KoDd6xbtKOIXir18rlcA7TPpe7RRCrrAKcVoNn_Y3BfiIekjDw3IhrZE4C8csgXSlgN649jDqqYkdENkcarknbJK8FQi061d-8RPYBVBmq7Hs7qERZ1xbeWVQjPdMFd5KL-fntT&gsessionid=s3Gk0jpT4YiuoCBVPyMnERP0t6SG25CLkI0D677G15wroPsF6cvNdg",
+    "https://www.google.com/goto?url=CAESUwHEIkXXNTtRN6YqmkXoMitq2KpunVj2fXu1wa7l8onXX_00ql67AnV3WNPpxXx2mG6vcYAsFMIDfYTVvgsoGWLtUab2F0M_oTik852waWVtq77N&gsessionid=s3Gk0jpT4YiuoCBVPyMnERP0t6SG25CLkI0D677G15wroPsF6cvNdg",
+    "https://www.google.com/goto?url=CAESVgHEIkXX8GLHygx-DgDDajHMl7M7KNad2UfXpCU3LpowqhVn2MwB0ZUNgUdvh09xxOTYCOnPyPofcCh4JB14SyJwI70a-9dpiZzA-wXRm9wvtcJuiXUt&gsessionid=s3Gk0jpT4YiuoCBVPyMnERP0t6SG25CLkI0D677G15wroPsF6cvNdg",
+    "https://www.google.com/goto?url=CAESfgHEIkXXCpTpYCym2shBYOpihMIGBCbHK1oVvhEJIksQnILZ2th6wj3EzDd7hRnq4AjSQg_UKuzJPBrm_nh0mSOkUhyUmzdUUKGLGF0n_l1NYkCcf6mT3xmNBL-atH8wFbyBK8qGh0BNBhzajYFgTyknqmAuI_oJGuLC8QuJmQ&gsessionid=s3Gk0jpT4YiuoCBVPyMnERP0t6SG25CLkI0D677G15wroPsF6cvNdg",
+    "https://www.google.com/goto?url=CAESrAEBxCJF13_vEQGcozrnTS5rN8xcLyd0f8Qi4xF4pFE5j4Q3rMvTVLMJu1txd1HSoNogEQ3CeqMzxZCqb5JQrNlLMgJBjw-VN4ybFMtf0_1nI12M9q015DBYoWy0RVXE_i8BgIiAVHMkSfMa0CHuZ6_AYXp4Wzk-145NqsgaK5pr6rQ2ScKeoOyMKHlT6NSGIL_8O5DkiiX52jFbTjoL2CsscgppvCl89BxJh-lp&gsessionid=s3Gk0jpT4YiuoCBVPyMnERP0t6SG25CLkI0D677G15wroPsF6cvNdg"
   ],
   "hosts": [
+    "www.aboutcoffee.org",
     "www.google.com",
-    "www.operatorcoffeeco.com",
-    "www.yelp.com"
+    "www.stumptowncoffee.com",
+    "www.youtube.com"
   ]
 }
