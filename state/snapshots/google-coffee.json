@@ -1,12 +1,12 @@
 {
   "query_id": "google-coffee",
   "engine": "google",
-  "captured_at": "2026-12-17T13:01:45+00:00",
+  "captured_at": "2026-12-18T12:43:37+00:00",
   "http_status": 200,
   "status": "Success",
   "top_level_keys": [
+    "ads",
     "ai_overview",
-    "inline_shopping",
     "knowledge_graph",
     "local_map",
     "local_results",
@@ -35,32 +35,29 @@
     "displayed_link": 1.0,
     "domain": 0.889,
     "favicon": 0.889,
-    "images": 0.222,
     "link": 1.0,
-    "link_token": 0.667,
+    "link_token": 0.778,
     "position": 1.0,
     "snippet": 1.0,
     "snippet_highlighted_words": 1.0,
     "source": 1.0,
-    "thumbnail": 0.333,
-    "title": 1.0,
-    "video": 0.111
+    "thumbnail": 0.111,
+    "title": 1.0
   },
   "ids": [
-    "https://www.stumptowncoffee.com/?srsltid=AY6E962xp6dtNxqG7cxcidZcgiQRLVVICaPXlwGLl915U0qZRx3syCSO",
-    "https://www.youtube.com/watch?v=uyljs-E2VhY",
-    "https://www.aboutcoffee.org/origins/what-is-coffee/",
-    "https://www.google.com/goto?url=CAESXAHEIkXXNE4JxvxJZcl3jkkRi6_Tr00w9dDCbT8RXGX511nXVQwBg-KCweJaQTqNiyi4fFkOg_ghBt4TCpNzb2HqNiMy_uE0qxJbFKvsbl1DGRNllW7bnOdaeg1m&gsessionid=s3Gk0jpT4YiuoCBVPyMnERP0t6SG25CLkI0D677G15wroPsF6cvNdg",
-    "https://www.google.com/goto?url=CAESnQEBxCJF15zAIEgFWwOSNHhBNmaxc1Yl0aHQT6F9KJTwqKngMrGz8V2yiE0MfTtW6XeHKOcvUrHO3KoDd6xbtKOIXir18rlcA7TPpe7RRCrrAKcVoNn_Y3BfiIekjDw3IhrZE4C8csgXSlgN649jDqqYkdENkcarknbJK8FQi061d-8RPYBVBmq7Hs7qERZ1xbeWVQjPdMFd5KL-fntT&gsessionid=s3Gk0jpT4YiuoCBVPyMnERP0t6SG25CLkI0D677G15wroPsF6cvNdg",
-    "https://www.google.com/goto?url=CAESUwHEIkXXNTtRN6YqmkXoMitq2KpunVj2fXu1wa7l8onXX_00ql67AnV3WNPpxXx2mG6vcYAsFMIDfYTVvgsoGWLtUab2F0M_oTik852waWVtq77N&gsessionid=s3Gk0jpT4YiuoCBVPyMnERP0t6SG25CLkI0D677G15wroPsF6cvNdg",
-    "https://www.google.com/goto?url=CAESVgHEIkXX8GLHygx-DgDDajHMl7M7KNad2UfXpCU3LpowqhVn2MwB0ZUNgUdvh09xxOTYCOnPyPofcCh4JB14SyJwI70a-9dpiZzA-wXRm9wvtcJuiXUt&gsessionid=s3Gk0jpT4YiuoCBVPyMnERP0t6SG25CLkI0D677G15wroPsF6cvNdg",
-    "https://www.google.com/goto?url=CAESfgHEIkXXCpTpYCym2shBYOpihMIGBCbHK1oVvhEJIksQnILZ2th6wj3EzDd7hRnq4AjSQg_UKuzJPBrm_nh0mSOkUhyUmzdUUKGLGF0n_l1NYkCcf6mT3xmNBL-atH8wFbyBK8qGh0BNBhzajYFgTyknqmAuI_oJGuLC8QuJmQ&gsessionid=s3Gk0jpT4YiuoCBVPyMnERP0t6SG25CLkI0D677G15wroPsF6cvNdg",
-    "https://www.google.com/goto?url=CAESrAEBxCJF13_vEQGcozrnTS5rN8xcLyd0f8Qi4xF4pFE5j4Q3rMvTVLMJu1txd1HSoNogEQ3CeqMzxZCqb5JQrNlLMgJBjw-VN4ybFMtf0_1nI12M9q015DBYoWy0RVXE_i8BgIiAVHMkSfMa0CHuZ6_AYXp4Wzk-145NqsgaK5pr6rQ2ScKeoOyMKHlT6NSGIL_8O5DkiiX52jFbTjoL2CsscgppvCl89BxJh-lp&gsessionid=s3Gk0jpT4YiuoCBVPyMnERP0t6SG25CLkI0D677G15wroPsF6cvNdg"
+    "https://en.wikipedia.org/wiki/Coffee",
+    "https://www.google.com/goto?url=CAESnwEBxCJF19-Wk8UPjujdKZLIf4RveNjmpQA2DkALg1qMeWqxWvBpnsXZrBF-BPDXDd0qq9Ku3AoWg3V9rHYYVIQbP2FSTeAjeJOf0wi3QzKBzJ6nE6G2sBAMRT8XAmv1b6WVaO73jrYykah5jhji8gSDL1l6IVZveYGJ-o2o9VG7i-QRyBqfMBhlBMAs20vjFHUO-O7EXudczcxLCs2GRIU&gsessionid=yhgvNYQ047epnvlDOzcH-fg90iiY9kxFlQWHj7ExSIwzgpgR0ONv_w",
+    "https://www.cariboucoffee.com/?srsltid=AY6E962z13THBrwxLqD-4QuS4Xovh2WRwIpTY5olcpT8YCtKKUDdLIX0",
+    "https://www.google.com/goto?url=CAESXgHEIkXXufDltVPBCLeNCouZw3-Je_QS0nWFygIJ7HVMNuRDFD7HPc93Xs4wFjWs-9oTjdkwtbCWkQiQFgJ1pfJIY3ItFeeEbxZReWUqtZ5SI0YiT8fk8rklmBrqMMo&gsessionid=yhgvNYQ047epnvlDOzcH-fg90iiY9kxFlQWHj7ExSIwzgpgR0ONv_w",
+    "https://www.google.com/goto?url=CAESXQHEIkXXpmRFguvovx9xVGCY3d5zvIoKB4Q9U9G-8bl0qx7Wy3Kd2-91jhZKzBehr8-BLTSaCzm58ouAPYqiie-Tb_PepSfjFuVEYCwOUXZYo1yP0hWPX0zfveXD7g&gsessionid=yhgvNYQ047epnvlDOzcH-fg90iiY9kxFlQWHj7ExSIwzgpgR0ONv_w",
+    "https://www.google.com/goto?url=CAESUQHEIkXXUP3Zxma3J36W8Ao6poSzGHf64fcXA2DfwsQWNuXp1sRcNJwSAdxaUbsaEb9baQXtOpRoOrLuFdkHzksDoaqSdDFZ6Y8xkYiraxswzw&gsessionid=yhgvNYQ047epnvlDOzcH-fg90iiY9kxFlQWHj7ExSIwzgpgR0ONv_w",
+    "https://www.google.com/goto?url=CAESnwEBxCJF18hDPAfWTSUj66FpkcqqFRObT9Q46wk8SwXEbPlPubxGx_ht8NovTJpkyDo1i3eVsMdtb_f9Parb6Yw13F3Rrt2S43qwl_fcf0xsFyhyZSX-dNmc3Af328QLNf16YCuThm91891eEs2hjU1Ey65ztuoUwi4bxVo_EhNwjHjOHjyEdKgoa8jTGx_ltjMZCcmxFrQr2HFavRtkhL0&gsessionid=yhgvNYQ047epnvlDOzcH-fg90iiY9kxFlQWHj7ExSIwzgpgR0ONv_w",
+    "https://www.google.com/goto?url=CAESsgEBxCJF166mh3deeX5uRA4MK9_CM-VycSi30vKhqBplHt7NIL5xQcBZdUEJ6mIt-8LwHdlr0ZGN1rEPcSjJTSCsDl0e8emoWtBf70IVI2ZVJdMGr5aLZZP8arR6TDoTJNKT6IwXdlPj9aXmPif8CQQcJ5A0erC4Ms9N5p5ZMH2a-3dbPZUIJvoXIobSgKzVAurQ4uEk_o9dELbY-oXvEP0wbMFhC56rxAjeFYrfwRLYJgnU&gsessionid=yhgvNYQ047epnvlDOzcH-fg90iiY9kxFlQWHj7ExSIwzgpgR0ONv_w",
+    "https://www.google.com/goto?url=CAESmwEBxCJF12NHHZuPGhBQRuCDkFnWys39LaZ1_dPogxm9oVEME5MNxbK3rgXYHtKjAw09L_2bIUx-ybaPk0TFadO_vPNW88QOX-UlsUhK_AsvJx7YDnqEbkewhUdu-GqhxBb8FerGiWxYbDrh4z2L53BzTtD3CQM1Z7wVFTcVkSVI_vNDH-azY1dBncSIF_JC27_ZQTROCKXZGEl4wg&gsessionid=yhgvNYQ047epnvlDOzcH-fg90iiY9kxFlQWHj7ExSIwzgpgR0ONv_w"
   ],
   "hosts": [
-    "www.aboutcoffee.org",
-    "www.google.com",
-    "www.stumptowncoffee.com",
-    "www.youtube.com"
+    "en.wikipedia.org",
+    "www.cariboucoffee.com",
+    "www.google.com"
   ]
 }
