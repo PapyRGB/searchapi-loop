@@ -1,15 +1,14 @@
 {
   "query_id": "google-coffee",
   "engine": "google",
-  "captured_at": "2026-12-18T12:43:37+00:00",
+  "captured_at": "2026-12-19T12:03:43+00:00",
   "http_status": 200,
   "status": "Success",
   "top_level_keys": [
-    "ads",
     "ai_overview",
+    "inline_shopping",
+    "inline_videos",
     "knowledge_graph",
-    "local_map",
-    "local_results",
     "organic_results",
     "pagination",
     "perspectives",
@@ -19,7 +18,7 @@
     "search_metadata",
     "search_parameters"
   ],
-  "result_count": 9,
+  "result_count": 8,
   "positions": [
     1,
     2,
@@ -28,36 +27,34 @@
     5,
     6,
     7,
-    8,
-    9
+    8
   ],
   "item_key_coverage": {
     "displayed_link": 1.0,
-    "domain": 0.889,
-    "favicon": 0.889,
+    "domain": 0.875,
+    "favicon": 0.875,
+    "images": 0.25,
     "link": 1.0,
-    "link_token": 0.778,
+    "link_token": 0.875,
     "position": 1.0,
     "snippet": 1.0,
     "snippet_highlighted_words": 1.0,
     "source": 1.0,
-    "thumbnail": 0.111,
+    "thumbnail": 0.75,
     "title": 1.0
   },
   "ids": [
     "https://en.wikipedia.org/wiki/Coffee",
-    "https://www.google.com/goto?url=CAESnwEBxCJF19-Wk8UPjujdKZLIf4RveNjmpQA2DkALg1qMeWqxWvBpnsXZrBF-BPDXDd0qq9Ku3AoWg3V9rHYYVIQbP2FSTeAjeJOf0wi3QzKBzJ6nE6G2sBAMRT8XAmv1b6WVaO73jrYykah5jhji8gSDL1l6IVZveYGJ-o2o9VG7i-QRyBqfMBhlBMAs20vjFHUO-O7EXudczcxLCs2GRIU&gsessionid=yhgvNYQ047epnvlDOzcH-fg90iiY9kxFlQWHj7ExSIwzgpgR0ONv_w",
-    "https://www.cariboucoffee.com/?srsltid=AY6E962z13THBrwxLqD-4QuS4Xovh2WRwIpTY5olcpT8YCtKKUDdLIX0",
-    "https://www.google.com/goto?url=CAESXgHEIkXXufDltVPBCLeNCouZw3-Je_QS0nWFygIJ7HVMNuRDFD7HPc93Xs4wFjWs-9oTjdkwtbCWkQiQFgJ1pfJIY3ItFeeEbxZReWUqtZ5SI0YiT8fk8rklmBrqMMo&gsessionid=yhgvNYQ047epnvlDOzcH-fg90iiY9kxFlQWHj7ExSIwzgpgR0ONv_w",
-    "https://www.google.com/goto?url=CAESXQHEIkXXpmRFguvovx9xVGCY3d5zvIoKB4Q9U9G-8bl0qx7Wy3Kd2-91jhZKzBehr8-BLTSaCzm58ouAPYqiie-Tb_PepSfjFuVEYCwOUXZYo1yP0hWPX0zfveXD7g&gsessionid=yhgvNYQ047epnvlDOzcH-fg90iiY9kxFlQWHj7ExSIwzgpgR0ONv_w",
-    "https://www.google.com/goto?url=CAESUQHEIkXXUP3Zxma3J36W8Ao6poSzGHf64fcXA2DfwsQWNuXp1sRcNJwSAdxaUbsaEb9baQXtOpRoOrLuFdkHzksDoaqSdDFZ6Y8xkYiraxswzw&gsessionid=yhgvNYQ047epnvlDOzcH-fg90iiY9kxFlQWHj7ExSIwzgpgR0ONv_w",
-    "https://www.google.com/goto?url=CAESnwEBxCJF18hDPAfWTSUj66FpkcqqFRObT9Q46wk8SwXEbPlPubxGx_ht8NovTJpkyDo1i3eVsMdtb_f9Parb6Yw13F3Rrt2S43qwl_fcf0xsFyhyZSX-dNmc3Af328QLNf16YCuThm91891eEs2hjU1Ey65ztuoUwi4bxVo_EhNwjHjOHjyEdKgoa8jTGx_ltjMZCcmxFrQr2HFavRtkhL0&gsessionid=yhgvNYQ047epnvlDOzcH-fg90iiY9kxFlQWHj7ExSIwzgpgR0ONv_w",
-    "https://www.google.com/goto?url=CAESsgEBxCJF166mh3deeX5uRA4MK9_CM-VycSi30vKhqBplHt7NIL5xQcBZdUEJ6mIt-8LwHdlr0ZGN1rEPcSjJTSCsDl0e8emoWtBf70IVI2ZVJdMGr5aLZZP8arR6TDoTJNKT6IwXdlPj9aXmPif8CQQcJ5A0erC4Ms9N5p5ZMH2a-3dbPZUIJvoXIobSgKzVAurQ4uEk_o9dELbY-oXvEP0wbMFhC56rxAjeFYrfwRLYJgnU&gsessionid=yhgvNYQ047epnvlDOzcH-fg90iiY9kxFlQWHj7ExSIwzgpgR0ONv_w",
-    "https://www.google.com/goto?url=CAESmwEBxCJF12NHHZuPGhBQRuCDkFnWys39LaZ1_dPogxm9oVEME5MNxbK3rgXYHtKjAw09L_2bIUx-ybaPk0TFadO_vPNW88QOX-UlsUhK_AsvJx7YDnqEbkewhUdu-GqhxBb8FerGiWxYbDrh4z2L53BzTtD3CQM1Z7wVFTcVkSVI_vNDH-azY1dBncSIF_JC27_ZQTROCKXZGEl4wg&gsessionid=yhgvNYQ047epnvlDOzcH-fg90iiY9kxFlQWHj7ExSIwzgpgR0ONv_w"
+    "https://www.google.com/goto?url=CAESfAHEIkXXHsi0Ywpokmnn6qrMCoazEURXms2T7QptVDE4Z7G3DoGOf25Lx8-lSi8ExHB4NbAGPHOyip3Q5yu1KJaoEiAy7v7-eSBvEi8pnYoJYkEHhxuYkJIwczsy2F-56d2bs6zoM8gME8nebHj3XOyQMiOTGSF-xnFc_So&gsessionid=2YK15mwLsZknYztUILUM-gzx7iwF7fZr2veKCRUKOTSdONRftj_OQQ",
+    "https://www.google.com/goto?url=CAESnwEBxCJF1-dqtN28dGoc-0vTwx7IV3fbfN_Jm9pVpxoPUzyRM_znGb4tokAFdS2CzWd5k9ZP_p8_hEKY1O_oqtAPspffQmKXwLjlzB69x0ouncejbYpogpumJbpuNPwU-XGj-ml_gvnlF6Fa_l_Kve_tASutz5r5GzQTIAofQEB8sv0naq9XVea9-OfbnA2WGldLS1xhU6t44-X2exruBHE&gsessionid=2YK15mwLsZknYztUILUM-gzx7iwF7fZr2veKCRUKOTSdONRftj_OQQ",
+    "https://www.google.com/goto?url=CAEScQHEIkXX6IGchUmM4pH_v9w9qDfatvwou8pto_K_9ut0rWZaRsHtnVkn-OEcmihgGJgdvbGC0P5E-woO0IXvNNnBGBeYeRNVhr5Tgjis4qh6MQsNl9u1F2W6ERCGWq0WXLy2xPkN96PpR6ZIUPS5nw0e&gsessionid=2YK15mwLsZknYztUILUM-gzx7iwF7fZr2veKCRUKOTSdONRftj_OQQ",
+    "https://www.google.com/goto?url=CAESnQEBxCJF1_AiwaFBIcV_oeAreEJTLPBVdAVt1ApY59c90k0Bt4u2ZJlXtqd8clev4xEv9A_SxcfbE7rk9GLEhyAdJJTa3GIBgMVixMYnKj9HJFpGsPocQMZuiQFuSRQfnn9zBdSisuWToZzvvUfqhtC36p1oyYIH2Ei-J7BlydqNs0Y_U-12fpQKUmugqg_rB0xHuXTOY8KwAYe4HVbb&gsessionid=2YK15mwLsZknYztUILUM-gzx7iwF7fZr2veKCRUKOTSdONRftj_OQQ",
+    "https://www.google.com/goto?url=CAESXgHEIkXXV4SRRj3rvbagbPxm8OaixG33dPXcKqYHPt9E4I0u5msbPts7vqRPcLAld8z2iAg9l1n-7qz1w9LslZfUocCsQlPbCxw2pvm3OvYS0yMsJ26-4bh-Ef9gKwQ&gsessionid=2YK15mwLsZknYztUILUM-gzx7iwF7fZr2veKCRUKOTSdONRftj_OQQ",
+    "https://www.google.com/goto?url=CAESnwEBxCJF14-ApUIqbr6_Woe_Xf-7y8r7XrmQu7RjPed50BvBExKdEZJaUCoDepYNvZKI3URgAWQpO2a3O-9L8JtOC5cvIXDj8-1qRdcP3PcWRy_mEVe7dz1rBzNQ0H9Frt98tFRkxqVfP5nTBrivFu2LW0Kh1y3szHjso1oz71egsWEWYzQd9Plbgse_2lQYMBJdXwZ1A5tuq0GAHJ1eG1Q&gsessionid=2YK15mwLsZknYztUILUM-gzx7iwF7fZr2veKCRUKOTSdONRftj_OQQ",
+    "https://www.google.com/goto?url=CAESVQHEIkXXf7M54UR45OfEiR5opuCSTF-Or_IO4ygSqpW4RHINcC_RMTbEa3XZwyLIlhOExaCPIPRaU8QNyLVvzCSr9peeJ7tMCfLSMAOLzi1e8LC0cSo&gsessionid=2YK15mwLsZknYztUILUM-gzx7iwF7fZr2veKCRUKOTSdONRftj_OQQ"
   ],
   "hosts": [
     "en.wikipedia.org",
-    "www.cariboucoffee.com",
     "www.google.com"
   ]
 }
