@@ -1,7 +1,7 @@
 {
   "query_id": "google-coffee",
   "engine": "google",
-  "captured_at": "2026-12-19T12:03:43+00:00",
+  "captured_at": "2026-12-20T12:14:18+00:00",
   "http_status": 200,
   "status": "Success",
   "top_level_keys": [
@@ -33,28 +33,27 @@
     "displayed_link": 1.0,
     "domain": 0.875,
     "favicon": 0.875,
-    "images": 0.25,
     "link": 1.0,
     "link_token": 0.875,
     "position": 1.0,
     "snippet": 1.0,
     "snippet_highlighted_words": 1.0,
     "source": 1.0,
-    "thumbnail": 0.75,
+    "thumbnail": 0.875,
     "title": 1.0
   },
   "ids": [
-    "https://en.wikipedia.org/wiki/Coffee",
-    "https://www.google.com/goto?url=CAESfAHEIkXXHsi0Ywpokmnn6qrMCoazEURXms2T7QptVDE4Z7G3DoGOf25Lx8-lSi8ExHB4NbAGPHOyip3Q5yu1KJaoEiAy7v7-eSBvEi8pnYoJYkEHhxuYkJIwczsy2F-56d2bs6zoM8gME8nebHj3XOyQMiOTGSF-xnFc_So&gsessionid=2YK15mwLsZknYztUILUM-gzx7iwF7fZr2veKCRUKOTSdONRftj_OQQ",
-    "https://www.google.com/goto?url=CAESnwEBxCJF1-dqtN28dGoc-0vTwx7IV3fbfN_Jm9pVpxoPUzyRM_znGb4tokAFdS2CzWd5k9ZP_p8_hEKY1O_oqtAPspffQmKXwLjlzB69x0ouncejbYpogpumJbpuNPwU-XGj-ml_gvnlF6Fa_l_Kve_tASutz5r5GzQTIAofQEB8sv0naq9XVea9-OfbnA2WGldLS1xhU6t44-X2exruBHE&gsessionid=2YK15mwLsZknYztUILUM-gzx7iwF7fZr2veKCRUKOTSdONRftj_OQQ",
-    "https://www.google.com/goto?url=CAEScQHEIkXX6IGchUmM4pH_v9w9qDfatvwou8pto_K_9ut0rWZaRsHtnVkn-OEcmihgGJgdvbGC0P5E-woO0IXvNNnBGBeYeRNVhr5Tgjis4qh6MQsNl9u1F2W6ERCGWq0WXLy2xPkN96PpR6ZIUPS5nw0e&gsessionid=2YK15mwLsZknYztUILUM-gzx7iwF7fZr2veKCRUKOTSdONRftj_OQQ",
-    "https://www.google.com/goto?url=CAESnQEBxCJF1_AiwaFBIcV_oeAreEJTLPBVdAVt1ApY59c90k0Bt4u2ZJlXtqd8clev4xEv9A_SxcfbE7rk9GLEhyAdJJTa3GIBgMVixMYnKj9HJFpGsPocQMZuiQFuSRQfnn9zBdSisuWToZzvvUfqhtC36p1oyYIH2Ei-J7BlydqNs0Y_U-12fpQKUmugqg_rB0xHuXTOY8KwAYe4HVbb&gsessionid=2YK15mwLsZknYztUILUM-gzx7iwF7fZr2veKCRUKOTSdONRftj_OQQ",
-    "https://www.google.com/goto?url=CAESXgHEIkXXV4SRRj3rvbagbPxm8OaixG33dPXcKqYHPt9E4I0u5msbPts7vqRPcLAld8z2iAg9l1n-7qz1w9LslZfUocCsQlPbCxw2pvm3OvYS0yMsJ26-4bh-Ef9gKwQ&gsessionid=2YK15mwLsZknYztUILUM-gzx7iwF7fZr2veKCRUKOTSdONRftj_OQQ",
-    "https://www.google.com/goto?url=CAESnwEBxCJF14-ApUIqbr6_Woe_Xf-7y8r7XrmQu7RjPed50BvBExKdEZJaUCoDepYNvZKI3URgAWQpO2a3O-9L8JtOC5cvIXDj8-1qRdcP3PcWRy_mEVe7dz1rBzNQ0H9Frt98tFRkxqVfP5nTBrivFu2LW0Kh1y3szHjso1oz71egsWEWYzQd9Plbgse_2lQYMBJdXwZ1A5tuq0GAHJ1eG1Q&gsessionid=2YK15mwLsZknYztUILUM-gzx7iwF7fZr2veKCRUKOTSdONRftj_OQQ",
-    "https://www.google.com/goto?url=CAESVQHEIkXXf7M54UR45OfEiR5opuCSTF-Or_IO4ygSqpW4RHINcC_RMTbEa3XZwyLIlhOExaCPIPRaU8QNyLVvzCSr9peeJ7tMCfLSMAOLzi1e8LC0cSo&gsessionid=2YK15mwLsZknYztUILUM-gzx7iwF7fZr2veKCRUKOTSdONRftj_OQQ"
+    "https://www.google.com/goto?url=CAESYgHEIkXXPWJby_Chr3PNN0RNnbZMXHesetiqSc7p3njMNavPTnS_WLZdeK8cLz7keNo9CJ6P6jAtXeQBvP7MZQYzsmMfCaRfhrSWLudEn1yi21eYK_WYCn6ZM2d1-FvbMnrs&gsessionid=B01wsnGaTF0gZvABFHGkmgzrIdUCq8Py8JT7tYdz2N7bp4vHLS1Rvw",
+    "https://nutritionsource.hsph.harvard.edu/food-features/coffee/",
+    "https://www.google.com/goto?url=CAESnwEBxCJF1xUbrkPwSWTTZD047G7lL7J1Ewf-TsPbGmhcTNFx2O_5zyDaULADgCA3dBaA6WzyECy_z8CFVxZylnBUCPaELDEiAlCYAlkmELfB0O_q9nwokAZavP60eNz6mCgUU5v7gp9adt6HwdEO8IxkAfRWb65arHZfp_F6a1CQm_k-sUYpfGfSK38ZTy_zMMLJ1d7fKzGZnr6BtXDUILk&gsessionid=B01wsnGaTF0gZvABFHGkmgzrIdUCq8Py8JT7tYdz2N7bp4vHLS1Rvw",
+    "https://www.google.com/goto?url=CAESXgHEIkXXqwU6vXMkS-9v3LGQx2nBBdcIJ1L8-PWcnaj_-54Vh7IgkJYT7jSRfizccLoQjn73sYOUr0_e-DK1m_c2FkNQoS1IW6jdruBh5uN6qZHNtqoFL9-JEWKsDys&gsessionid=B01wsnGaTF0gZvABFHGkmgzrIdUCq8Py8JT7tYdz2N7bp4vHLS1Rvw",
+    "https://www.google.com/goto?url=CAESnQEBxCJF1yf0p73CqmrkSXiRxu9FmGahn7JKtgRxUw2UnP93dKh7yX-X5eAlxqyXABgX3le9DdbtoIcPRsi5DarD-0h0vtv-1y_JrzXIWWJJtsdxrh2pVHGgXuo4I8XHXFnSVkvb4aE-eyrU7xbHhNy0w9yiaD4JYVaBKeEl0X3zpmWQcwfrozlIKmjutkfoLHjqH9fuKXYxN5iGcFHV&gsessionid=B01wsnGaTF0gZvABFHGkmgzrIdUCq8Py8JT7tYdz2N7bp4vHLS1Rvw",
+    "https://www.google.com/goto?url=CAEScQHEIkXXuP8oRq6FHPAUHkMxsVrX4XNWPQ8aXolZPQ-Q7Fy-Fa3mMMeQaUxyTlIWuXKYD0Ua_VzkjVnSLV0BoqZPQf6L56ZAEmJqwJyNKJ7Fig6Ns0nhXgTA5XUiO8TzASsYZSo-uwfefxvr0cUGCRg3&gsessionid=B01wsnGaTF0gZvABFHGkmgzrIdUCq8Py8JT7tYdz2N7bp4vHLS1Rvw",
+    "https://www.google.com/goto?url=CAESVQHEIkXXXj-NY4LWRVkRi1SfJC61Mskd_Lk4aDHXVkfQspxg30EQNwz3elvSGb0w1M9rDW42IPIES8ZU2R_nTKJh3ytt4nCA3_KWvX2nGk3h7Q1NALI&gsessionid=B01wsnGaTF0gZvABFHGkmgzrIdUCq8Py8JT7tYdz2N7bp4vHLS1Rvw",
+    "https://www.google.com/goto?url=CAESogEBxCJF1z4uNihH_6XvESY6p59-4GWcfd9sGhfKLmTZykVq_NMJd1KE7LdsTYbBu-7ZYQM8G3YVdqba9XlGt44TnESKbis3-_SWxpbk2qu-6tojyehXfNPPl87h56qe9C88FJOyVF6MDhF0JF3eeBCl0uhQiF6VNKgnl8bkA6s5-IxD10_Y8th9cZ3LWxnRr_4MbwprchOeeajnmNW0lhPiYlg&gsessionid=B01wsnGaTF0gZvABFHGkmgzrIdUCq8Py8JT7tYdz2N7bp4vHLS1Rvw"
   ],
   "hosts": [
-    "en.wikipedia.org",
+    "nutritionsource.hsph.harvard.edu",
     "www.google.com"
   ]
 }
