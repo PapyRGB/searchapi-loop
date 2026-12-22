@@ -1,11 +1,12 @@
 {
   "query_id": "bing-weather",
   "engine": "bing",
-  "captured_at": "2026-12-21T15:16:53+00:00",
+  "captured_at": "2026-12-22T13:59:06+00:00",
   "http_status": 200,
   "status": "Success",
   "top_level_keys": [
     "ai_overview",
+    "inline_videos",
     "organic_results",
     "pagination",
     "related_searches",
@@ -27,13 +28,12 @@
     10
   ],
   "item_key_coverage": {
-    "date": 0.3,
+    "date": 0.1,
     "displayed_link": 1.0,
     "domain": 1.0,
     "favicon": 1.0,
     "link": 1.0,
     "position": 1.0,
-    "sitelinks": 0.1,
     "snippet": 1.0,
     "source": 1.0,
     "title": 1.0
@@ -44,11 +44,11 @@
     "https://www.accuweather.com/",
     "https://weather.com/",
     "https://www.weather.gov/10018",
-    "https://forecast.weather.gov/MapClick.php?lat=40.78&lon=-73.96",
+    "https://www.weather.gov/",
     "https://www.wunderground.com/",
     "https://www.nbcnewyork.com/weather/",
-    "https://www.theweathernetwork.com/en/city/us/new-york/new-york/current",
-    "https://www.wunderground.com/forecast/us/ny/new-york-city"
+    "https://forecast.weather.gov/MapClick.php?zoneid=NYZ072",
+    "https://www.theweathernetwork.com/en/city/us/new-york/new-york/14-days"
   ],
   "hosts": [
     "forecast.weather.gov",

@@ -1,12 +1,12 @@
 {
   "query_id": "google-coffee",
   "engine": "google",
-  "captured_at": "2026-12-21T15:16:51+00:00",
+  "captured_at": "2026-12-22T13:58:58+00:00",
   "http_status": 200,
   "status": "Success",
   "top_level_keys": [
-    "ads",
     "ai_overview",
+    "inline_shorts",
     "knowledge_graph",
     "local_map",
     "local_results",
@@ -19,7 +19,7 @@
     "search_metadata",
     "search_parameters"
   ],
-  "result_count": 9,
+  "result_count": 8,
   "positions": [
     1,
     2,
@@ -28,39 +28,35 @@
     5,
     6,
     7,
-    8,
-    9
+    8
   ],
   "item_key_coverage": {
-    "date": 0.111,
     "displayed_link": 1.0,
-    "domain": 0.667,
+    "domain": 0.875,
     "favicon": 1.0,
+    "images": 0.125,
     "link": 1.0,
-    "link_token": 0.667,
+    "link_token": 0.75,
     "position": 1.0,
     "snippet": 1.0,
     "snippet_highlighted_words": 1.0,
     "source": 1.0,
-    "thumbnail": 0.556,
-    "title": 1.0,
-    "video": 0.556
+    "thumbnail": 0.5,
+    "title": 1.0
   },
   "ids": [
-    "https://www.scooterscoffee.com/",
-    "https://www.instagram.com/reel/DhIqnMFgIsh/",
-    "https://www.youtube.com/watch?v=3ZWuS1-zxgY",
-    "https://www.google.com/goto?url=CAESZwHEIkXXulpQyiQWRvFZwz5CfMxPSR5uAijXYwmbp0k34iARXfJkCD5muukjH_TT-NGg8THhp41XSQRjqaGMjA8I5Mrfvd0mr3esSVvPHfAUX6g_LQc1ESRBUDqnXAFBShm2LvudDHI&gsessionid=-o4N4iZrNNXcaD4ZJIt6_mdkVaPTen2AL7Nyha4pqVaBpwA3DGw37Q",
-    "https://www.google.com/goto?url=CAESkgEBxCJF10rkyi3cR48-8fbmgNFWUiUs3oCgjK-mbL06unW2iRzDbaF7MajU52HFT3QYOc2RUDNEZvaW2ycHHpowTV7kcXTCSLJe23v6MlvDdvdnJjAxz3DvD_NTXA7p_T5pUCsxWr3JQOu9qOfPnHNWBDCPYkxe3IDaJAY6x1XACawwy21y8YSLeHi1E8rGDBx28A&gsessionid=-o4N4iZrNNXcaD4ZJIt6_mdkVaPTen2AL7Nyha4pqVaBpwA3DGw37Q",
-    "https://www.google.com/goto?url=CAESUwHEIkXXDgcUnWuDa7nnJCoe3m_PqYsmEZtGPutVYj_ssi1H-BrNyXFCqU6bH7O6uTcHR9URtdYv2iASoblTtsa0-96ehZmmOkdvPWSdEZyZx6i4&gsessionid=-o4N4iZrNNXcaD4ZJIt6_mdkVaPTen2AL7Nyha4pqVaBpwA3DGw37Q",
-    "https://www.google.com/goto?url=CAESqwEBxCJF13DwIuYnrqzmjH8xu5YlRxKDUimmExM0KFTSOuGmfLkunLR6w-CpTqWTtEoUKoPmMrwzKOzVnerSb1fX35bmtcQkrODDOukHZRsPJEYAy_N3T0RgV7G9rkvDwigBDbBP4CoPtsue4o7AIhxzzw0XcTwJ6UfUBbeGJ7Ldavu7WaxYCUD19HI2izYEa74neP1u4Jo6D6hmGZ69AcOXsGWSGGwk5ngA46Q&gsessionid=-o4N4iZrNNXcaD4ZJIt6_mdkVaPTen2AL7Nyha4pqVaBpwA3DGw37Q",
-    "https://www.google.com/goto?url=CAESygEBxCJF1x3iLQkbk4alf3lsqJoHQ_VCHmuasXzvWgghQLpa9c8ctF-_QVr0DV-snZoY4t8fkKO1fOSpACTuIrJgBr9eNQRQ26M6fMnj0ZJx35WfuT_wri0TEZTATS9jlvekOJFbccI9BcqJXDrg1lHH6GpTboeHq9m75e9cQ1wgLRiqjsQ6Uug_XL_9jcDZULfgiKaeMUs6rVgHyBvDSxz5A-zjCD6ROAefHSZgyHcvPdnl8vuYEdxMGw4g3EXEf2e7TJLJSt9qF_ov&gsessionid=-o4N4iZrNNXcaD4ZJIt6_mdkVaPTen2AL7Nyha4pqVaBpwA3DGw37Q",
-    "https://www.google.com/goto?url=CAESngEBxCJF1yKpBXJS6Ggw7exD2D0jrUs3Juu342xJYPREhlF2YBAQ2OA45GVc-y9Zam3ucwkM0CMgcdASSOztLvbFMpRlZ8AcTg6xE2QjcIFbHym9zT-zqUm_ULdfUvyChuQvLzdKQhRFQ50igbrkbzUaH3qs77DQrGGeP_aDxhlJyY6luMmjUBVM8AaUINmJXA1jjeX9aaeEWLej7HdTbA&gsessionid=-o4N4iZrNNXcaD4ZJIt6_mdkVaPTen2AL7Nyha4pqVaBpwA3DGw37Q"
+    "https://www.google.com/goto?url=CAESYgHEIkXX2K1jFhxDRv6OLotPd49tcggYoc0IXXecfRZ5URqOQipj8gZB-SXjmFT5h7ulydvhVssgpPfdlAJJ2MAPwqEg4hiKe9tAZy4G2Wgk_5ryN3b-s8lijshhAdHqLcbo&gsessionid=axjRCMfZGoOuz583E6PA56a0kfBoNpEk2_HROoSVGH27G2JGW3wNiA",
+    "https://nutritionsource.hsph.harvard.edu/food-features/coffee/",
+    "https://www.stumptowncoffee.com/?srsltid=AY6E963Ob_oVdCcqONipX5ieWPuIBLHow7zzlcRqG9_mcRRfl3EdIZ5t",
+    "https://www.google.com/goto?url=CAESUQHEIkXXWZZ3yDxRLMuPMtFa4nxTaYybsC9C8nLq4IGcMfvlzwV4gmHbMv2Y6sIzmftsxMp0hUyVH9oEtdZDpjSrpBiPsJrFvNyKawHL7-jKMQ&gsessionid=axjRCMfZGoOuz583E6PA56a0kfBoNpEk2_HROoSVGH27G2JGW3wNiA",
+    "https://www.google.com/goto?url=CAESXgHEIkXXL8YlYnWdneRLAPlENe2FIn8cu2SodKvwnra4xT4XMzcSD3rVmvkZeCZQ-V50MyELricaX_W9gWNh9GLvhYfVJix9Dh2OMe_Dsco8ChvocAxzLgg4AJV0izo&gsessionid=axjRCMfZGoOuz583E6PA56a0kfBoNpEk2_HROoSVGH27G2JGW3wNiA",
+    "https://www.google.com/goto?url=CAEScQHEIkXX7kywXxEzK_kBsegPTf4q2TJhS-kITboEXiY9Vo7xGFCJZh29hBYdZkMTUyUgyfh3kK3aWy9DaAakMPiBCXAJMhKKFldaMcNoVG2Dv3rfl0N1kd7CtPpnv-lFyJw_pwBjzqfy8zcRh1AbrtGW&gsessionid=axjRCMfZGoOuz583E6PA56a0kfBoNpEk2_HROoSVGH27G2JGW3wNiA",
+    "https://www.google.com/goto?url=CAESogEBxCJF19Avcc3RnbzifUAkmiub_J-8-wZ72YJneODveUSXeD8cBlwm8TwkgtghcVm6lPY_3nfc17oedRrCfPXZnVr31eCBylzq_894bdNvzFl1uG7DlYHlkdoAlBgQ5Ep1Q7Q-AAGwEj24cRIrH_Uv4hTtMs-3dCHn0Brh8WqxCnT5UdRHeTYkKhOc9K_FUKxv6FlcUu9Lx2chmqggLJ4n4yM&gsessionid=axjRCMfZGoOuz583E6PA56a0kfBoNpEk2_HROoSVGH27G2JGW3wNiA",
+    "https://www.google.com/goto?url=CAESVQHEIkXX40_ZlUxdKQcKnVzFber_sw63d8xmxigxraSb6HHVdEhWBvG_gpY69MISLWuaLVdYa8ueBEXwcnANh_Jd0MSq03f2ivFX9rzNlFP27BmZDC0&gsessionid=axjRCMfZGoOuz583E6PA56a0kfBoNpEk2_HROoSVGH27G2JGW3wNiA"
   ],
   "hosts": [
+    "nutritionsource.hsph.harvard.edu",
     "www.google.com",
-    "www.instagram.com",
-    "www.scooterscoffee.com",
-    "www.youtube.com"
+    "www.stumptowncoffee.com"
   ]
 }
