@@ -1,11 +1,12 @@
 {
   "query_id": "google-coffee",
   "engine": "google",
-  "captured_at": "2026-12-23T13:47:04+00:00",
+  "captured_at": "2026-12-24T13:51:28+00:00",
   "http_status": 200,
   "status": "Success",
   "top_level_keys": [
     "ai_overview",
+    "inline_shopping",
     "knowledge_graph",
     "local_map",
     "local_results",
@@ -13,11 +14,12 @@
     "pagination",
     "perspectives",
     "related_questions",
+    "related_searches",
     "search_information",
     "search_metadata",
     "search_parameters"
   ],
-  "result_count": 9,
+  "result_count": 8,
   "positions": [
     1,
     2,
@@ -26,35 +28,38 @@
     5,
     6,
     7,
-    8,
-    9
+    8
   ],
   "item_key_coverage": {
+    "date": 0.25,
     "displayed_link": 1.0,
     "domain": 1.0,
     "favicon": 1.0,
+    "images": 0.125,
     "link": 1.0,
-    "link_token": 0.778,
+    "link_token": 0.625,
     "position": 1.0,
-    "snippet": 0.889,
-    "snippet_highlighted_words": 0.889,
+    "snippet": 1.0,
+    "snippet_highlighted_words": 1.0,
     "source": 1.0,
-    "thumbnail": 0.778,
-    "title": 1.0
+    "thumbnail": 0.875,
+    "title": 1.0,
+    "video": 0.125
   },
   "ids": [
-    "https://www.yelp.com/search?find_desc=Coffee&find_near=obtain-strength-tulsa",
-    "https://www.yelp.com/search?find_desc=Coffee&find_near=womack-catherine-m-md-fort-smith",
-    "https://www.google.com/goto?url=CAESjgEBxCJF1wcaD0IHK8RmpyrqDlnMHzH0jJWH0CYolVo4-JFGUYapru0T8XYvNFHifzSQJ1fPpwriX1tVLBx63zTl7miEL1YL_dQbnGpQW4yjPknudMSg2oQbwJYEaPldX7fuUaNN5hDltgJh05MxR28YJ9lKlAQjQdS3qPEKHaqoxhihX_-ASSFMQKkOaiou&gsessionid=OVpbBB29gkCZId4_dxWHPu4b4KM515HYTzM-yEcghFuImLggFAaXgg",
-    "https://www.google.com/goto?url=CAESdwHEIkXXM6LKx9Na4h8GA0K3wFty1SavY-U4F4gnL4mmRaV9hAAm2xGMliL7qG1RlXaaz0sn5ll_Iq32CPGviR2cKxmvh8BSl5Kmhluy3GAnPs-l4MaSI0mfIW8il37s8I6_oD9Nz5AsVtPLN8D4vr5eIPAdgxlc&gsessionid=OVpbBB29gkCZId4_dxWHPu4b4KM515HYTzM-yEcghFuImLggFAaXgg",
-    "https://www.google.com/goto?url=CAEShQEBxCJF18y8U3UJA5VTONen41pJtd-JAHpYT7LwNEH_KeR3R9mZZabNJDAm0V2JM1sPSxMyEY_Lk9VWpbBqEw5vCFaySQx-sOIYuAamp8PLFlQisbQ_jJa9d4p3EANGpRono3NZwG8i4nvFuzHd2u2K6nPr36Vaeuiox649fYovAF9hiJNY&gsessionid=OVpbBB29gkCZId4_dxWHPu4b4KM515HYTzM-yEcghFuImLggFAaXgg",
-    "https://www.google.com/goto?url=CAESfwHEIkXX0mpt1aITnKgCVWEJebVCf0PzpisMahaW8jLZ4HUtymkX9nalerrDr9Asd4AAhLuVuvgAulISZ6zAEohHF9hH02gwDD2rmKE_DE3tIfzdop7zynooft0agmfzP7_3FRmmmCAiMTBrctrdHNe1yM2R7Oawe2aDlsgt1uU&gsessionid=OVpbBB29gkCZId4_dxWHPu4b4KM515HYTzM-yEcghFuImLggFAaXgg",
-    "https://www.google.com/goto?url=CAESlQEBxCJF1zoV7xJOsOB_vty7Wo1DxrRkc1tRUQDkYCTSCxsZopItNmgPH1cjalgfZCvow-K90DyaWLomZSIooj2aK26MFDzYjXJbyZ1cJtADzP09QHPRzOJSpuaJdavkUbk8uzurhsxDC8P1MftNJ64Cl-4Swi8epfqPU6jAgvtntV3I87C_gz7U7jCOthDifVXtjggCMg&gsessionid=OVpbBB29gkCZId4_dxWHPu4b4KM515HYTzM-yEcghFuImLggFAaXgg",
-    "https://www.google.com/goto?url=CAESuwEBxCJF1947LtUaEjNBjvYKNMwoMhD3xeZN0iPPVgfvMqUvRvgUAqM5sMaoEVLx46Xg2o_aeijj4LvNEMZBjflpk6RZeSkswvhzf0RYrd5hUlTRiIOofJcMz04fN7S26eLid-2NyOT0YXudRs-dA5wC-BRmH2X-dHEUWcUIcngeBtZQsvWGT0bKUjfYllnTzPC9qtNBzWlosLpFrGsY4LfaWVm2dZk3FY3sUMv6uiJhz89IRMW0NZxuqoxm&gsessionid=OVpbBB29gkCZId4_dxWHPu4b4KM515HYTzM-yEcghFuImLggFAaXgg",
-    "https://www.google.com/goto?url=CAEShwEBxCJF13J7Pbj44itwnYwdNr_2KLR-W6o5PP-ejJpetndcOSPwxnO1fQ4zAo8-cQT-uT7BRMm62beYLlhDxn8lg2X6S465t7cyVtJLvNXU47pAUmzQ2raz4p9rnwogp0u-xQjLAA7nPUNZ58faZVJ-vcSKKRJvIDmPTGGo4e3jKKDXgJYhoxA&gsessionid=OVpbBB29gkCZId4_dxWHPu4b4KM515HYTzM-yEcghFuImLggFAaXgg"
+    "https://en.wikipedia.org/wiki/Coffee",
+    "https://www.google.com/goto?url=CAEScQHEIkXXW0qLAIuoJDF8duPOhdbmvQlEn3iREt4HD5VV7bE7_vaeG_jCoPd9vi05BqC8Z-P5ui_TxP9QBLT8aHD1PYXDgTseMf4iN7AQWsCYTz2bfgsIAScZsHopttden7YEW4gj1H5Pu4tEgMQGxSZZ&gsessionid=g6ZIqzrU_l43XA4gdpGjxXsbyupFhGLnV-l7s7oK3VViEp8_wBsw8A",
+    "https://www.independencecoffee.com/",
+    "https://www.youtube.com/watch?v=uyljs-E2VhY",
+    "https://www.google.com/goto?url=CAESZQHEIkXXc9mSP5TlEHZ3qVY6jAXyILDok_azoWQqQLruz2X3wIYjYNa7AXConGGWmY9jSk80fH_DzOae1ipszEcOydnicbJh5CE_BcwHM48XbC_yiFpEhru2JSCq6lP1j3GwCxkC&gsessionid=g6ZIqzrU_l43XA4gdpGjxXsbyupFhGLnV-l7s7oK3VViEp8_wBsw8A",
+    "https://www.google.com/goto?url=CAESiQEBxCJF15LRywMw2FumNhvazqsfO707btzxkh2Nfn5ahKyrizq1vifhumDwHlEKWBmZlI8itIg096yvrJfXTmtcuXm7-zKYRuXiYK0CpXLgHRZsEVPv0ecDLhTkfwz9GmCzvskjl9Z0cjwnT7c4jBz355O8VCnSoX5sC6FGngdxsMshV3j36joAjQ&gsessionid=g6ZIqzrU_l43XA4gdpGjxXsbyupFhGLnV-l7s7oK3VViEp8_wBsw8A",
+    "https://www.google.com/goto?url=CAESUQHEIkXXsU_-yZndrTqW0u0omBZJ-2VAV8h7MjRhFFBZnNLUJU0OA0k8G49IM9kYlkYQVNgw9-_c-Lysi03JwZXO-4sX6ns9X1zkfqcWSd7qaA&gsessionid=g6ZIqzrU_l43XA4gdpGjxXsbyupFhGLnV-l7s7oK3VViEp8_wBsw8A",
+    "https://www.google.com/goto?url=CAESfwHEIkXXGW3DosCsznaWD9I_x9HrXYDZz136FRR4fGiqi6CleqZwDjgb6gXgUdEQIPFGpAzrY5eBSE_1kGeZ9bDqcSzZ9pcvPkUIpgG1q5qku0blwFV97htfhQhUojMXYxkuc0alnzYCJN7N-qfmgzy-LCPeABlSdTx7OpNOE6Q&gsessionid=g6ZIqzrU_l43XA4gdpGjxXsbyupFhGLnV-l7s7oK3VViEp8_wBsw8A"
   ],
   "hosts": [
+    "en.wikipedia.org",
     "www.google.com",
-    "www.yelp.com"
+    "www.independencecoffee.com",
+    "www.youtube.com"
   ]
 }
