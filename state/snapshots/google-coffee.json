@@ -1,25 +1,21 @@
 {
   "query_id": "google-coffee",
   "engine": "google",
-  "captured_at": "2026-12-24T13:51:28+00:00",
+  "captured_at": "2026-12-25T13:45:01+00:00",
   "http_status": 200,
   "status": "Success",
   "top_level_keys": [
     "ai_overview",
     "inline_shopping",
+    "inline_shorts",
     "knowledge_graph",
-    "local_map",
-    "local_results",
     "organic_results",
     "pagination",
-    "perspectives",
-    "related_questions",
-    "related_searches",
     "search_information",
     "search_metadata",
     "search_parameters"
   ],
-  "result_count": 8,
+  "result_count": 9,
   "positions": [
     1,
     2,
@@ -28,38 +24,39 @@
     5,
     6,
     7,
-    8
+    8,
+    9
   ],
   "item_key_coverage": {
-    "date": 0.25,
+    "date": 0.444,
     "displayed_link": 1.0,
     "domain": 1.0,
     "favicon": 1.0,
-    "images": 0.125,
+    "images": 0.111,
     "link": 1.0,
-    "link_token": 0.625,
+    "link_token": 0.444,
     "position": 1.0,
-    "snippet": 1.0,
-    "snippet_highlighted_words": 1.0,
+    "snippet": 0.889,
+    "snippet_highlighted_words": 0.778,
     "source": 1.0,
-    "thumbnail": 0.875,
+    "thumbnail": 0.667,
     "title": 1.0,
-    "video": 0.125
+    "video": 0.444
   },
   "ids": [
-    "https://en.wikipedia.org/wiki/Coffee",
-    "https://www.google.com/goto?url=CAEScQHEIkXXW0qLAIuoJDF8duPOhdbmvQlEn3iREt4HD5VV7bE7_vaeG_jCoPd9vi05BqC8Z-P5ui_TxP9QBLT8aHD1PYXDgTseMf4iN7AQWsCYTz2bfgsIAScZsHopttden7YEW4gj1H5Pu4tEgMQGxSZZ&gsessionid=g6ZIqzrU_l43XA4gdpGjxXsbyupFhGLnV-l7s7oK3VViEp8_wBsw8A",
-    "https://www.independencecoffee.com/",
-    "https://www.youtube.com/watch?v=uyljs-E2VhY",
-    "https://www.google.com/goto?url=CAESZQHEIkXXc9mSP5TlEHZ3qVY6jAXyILDok_azoWQqQLruz2X3wIYjYNa7AXConGGWmY9jSk80fH_DzOae1ipszEcOydnicbJh5CE_BcwHM48XbC_yiFpEhru2JSCq6lP1j3GwCxkC&gsessionid=g6ZIqzrU_l43XA4gdpGjxXsbyupFhGLnV-l7s7oK3VViEp8_wBsw8A",
-    "https://www.google.com/goto?url=CAESiQEBxCJF15LRywMw2FumNhvazqsfO707btzxkh2Nfn5ahKyrizq1vifhumDwHlEKWBmZlI8itIg096yvrJfXTmtcuXm7-zKYRuXiYK0CpXLgHRZsEVPv0ecDLhTkfwz9GmCzvskjl9Z0cjwnT7c4jBz355O8VCnSoX5sC6FGngdxsMshV3j36joAjQ&gsessionid=g6ZIqzrU_l43XA4gdpGjxXsbyupFhGLnV-l7s7oK3VViEp8_wBsw8A",
-    "https://www.google.com/goto?url=CAESUQHEIkXXsU_-yZndrTqW0u0omBZJ-2VAV8h7MjRhFFBZnNLUJU0OA0k8G49IM9kYlkYQVNgw9-_c-Lysi03JwZXO-4sX6ns9X1zkfqcWSd7qaA&gsessionid=g6ZIqzrU_l43XA4gdpGjxXsbyupFhGLnV-l7s7oK3VViEp8_wBsw8A",
-    "https://www.google.com/goto?url=CAESfwHEIkXXGW3DosCsznaWD9I_x9HrXYDZz136FRR4fGiqi6CleqZwDjgb6gXgUdEQIPFGpAzrY5eBSE_1kGeZ9bDqcSzZ9pcvPkUIpgG1q5qku0blwFV97htfhQhUojMXYxkuc0alnzYCJN7N-qfmgzy-LCPeABlSdTx7OpNOE6Q&gsessionid=g6ZIqzrU_l43XA4gdpGjxXsbyupFhGLnV-l7s7oK3VViEp8_wBsw8A"
+    "https://www.yelp.com/search?find_desc=Coffee&find_loc=Council+Bluffs%2C+Council+Bluffs%2C+IA",
+    "https://www.youtube.com/watch?v=MTM9A5n2aRs",
+    "https://www.google.com/goto?url=CAESkQEBxCJF16ElDPE3hcvW6kHRnbHHI2xVnfeYRIESexnAHDaJ4aP0RgkImx5785G-5KaGqzAuh_nPOp-TvIne--XskbnpEfGZn5LyH2UQvLxd0gSomgFdkGlQQY2iE11VSa6kUGDoW6j_IJouQJQNKRn4EgqC8EG4LSfJ11psv7pqFTAXb645BUZ58L7Mj9McEhMB&gsessionid=eo9ab30kzkEPzKUPSM8Q1OaDkjz-XiatUYhXlWkiyBC2IJjARovijQ",
+    "https://www.youtube.com/watch?v=duDm3ghU65M",
+    "https://www.google.com/goto?url=CAESlwEBxCJF1x-MNtJhl-oRl7IOGjmaGFIGHKNsKgu1prBwH439qCLMU_zIKD7kxBw8xkubGmVcXwu8TMlUfe_0BtIHNn9WfVEmDm1W-QiFeIjGhJYA7dFA-WcQhYzUm8tGqpD813qExIIePpkZumLGdq6I9YObcv-WyJKNde3kx1gLamjW6VeY8kUVnARE5URl7sfUg9BRESKo&gsessionid=eo9ab30kzkEPzKUPSM8Q1OaDkjz-XiatUYhXlWkiyBC2IJjARovijQ",
+    "https://www.google.com/goto?url=CAESaAHEIkXXVXShoQo9SSB720x0XknWEpqcMo8pphiLh8rrSdwFuC3QXkCZD8ITByU6kOP9PLebhoGxLyrtz9Z3XSWVgTHxjQYrjPUZciQ8cnuQ6b6yiZyiqCtGa_4Y7kMX9l5JRidgRHbQ&gsessionid=eo9ab30kzkEPzKUPSM8Q1OaDkjz-XiatUYhXlWkiyBC2IJjARovijQ",
+    "https://www.youtube.com/watch?v=5XSfj8FqD1U",
+    "https://www.google.com/goto?url=CAESlgEBxCJF14-3Nd0kIROcd9Uu-9Cmt4dw7HP_1OIViGPjuqcoOVxsJN69lOpGXcVd5O4u32ZRy582zbR0x5GosmWthwDwEDG9ZGxtGa5s7h6MQO2fcvn3rO3p13hi6mli_r3kvEAIdbhIyBj0QGWa7t7BbJEhFWLq8yBJCKShkXDgNMrmMU3qulhPad8qqr0nCE5GvbwRrZg&gsessionid=eo9ab30kzkEPzKUPSM8Q1OaDkjz-XiatUYhXlWkiyBC2IJjARovijQ",
+    "https://www.youtube.com/watch?v=73P37B5VF2M"
   ],
   "hosts": [
-    "en.wikipedia.org",
     "www.google.com",
-    "www.independencecoffee.com",
+    "www.yelp.com",
     "www.youtube.com"
   ]
 }

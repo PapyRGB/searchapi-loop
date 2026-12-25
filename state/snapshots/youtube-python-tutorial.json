@@ -1,7 +1,7 @@
 {
   "query_id": "youtube-python-tutorial",
   "engine": "youtube",
-  "captured_at": "2026-12-24T13:51:32+00:00",
+  "captured_at": "2026-12-25T13:45:07+00:00",
   "http_status": 200,
   "status": "Success",
   "top_level_keys": [
@@ -10,9 +10,10 @@
     "search_information",
     "search_metadata",
     "search_parameters",
+    "shorts",
     "videos"
   ],
-  "result_count": 12,
+  "result_count": 13,
   "positions": [
     1,
     2,
@@ -20,19 +21,20 @@
     4,
     5,
     6,
-    8,
-    9,
-    12,
-    17,
+    7,
+    11,
+    15,
+    18,
     19,
-    20
+    20,
+    21
   ],
   "item_key_coverage": {
-    "badges": 0.833,
+    "badges": 0.769,
     "channel": 1.0,
     "description": 1.0,
     "id": 1.0,
-    "key_moments": 0.917,
+    "key_moments": 0.923,
     "length": 1.0,
     "link": 1.0,
     "position": 1.0,
@@ -42,18 +44,19 @@
     "views": 1.0
   },
   "ids": [
-    "t8pPdKYpowI",
-    "ix9cRaBkVe0",
-    "6GuyMZ-cSzE",
-    "fWjsdhR3z3c",
+    "3gpiRW-cxmk",
     "Js05B8Z1ivE",
+    "fWjsdhR3z3c",
+    "ix9cRaBkVe0",
     "_uQrJ0TkZlc",
     "kqtD5dpn9C8",
-    "3gpiRW-cxmk",
-    "H2EJuAcrZYU",
     "Ro_MScTDfU4",
     "b093aqAZiPU",
-    "rfscVS0vtbw"
+    "rfscVS0vtbw",
+    "6GuyMZ-cSzE",
+    "t8pPdKYpowI",
+    "4ooLKBeIp_E",
+    "Z1Yd7upQsXY"
   ],
   "hosts": [
     "www.youtube.com"

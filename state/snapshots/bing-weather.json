@@ -1,7 +1,7 @@
 {
   "query_id": "bing-weather",
   "engine": "bing",
-  "captured_at": "2026-12-24T13:51:29+00:00",
+  "captured_at": "2026-12-25T13:45:05+00:00",
   "http_status": 200,
   "status": "Success",
   "top_level_keys": [
@@ -13,7 +13,7 @@
     "search_metadata",
     "search_parameters"
   ],
-  "result_count": 9,
+  "result_count": 10,
   "positions": [
     1,
     2,
@@ -23,30 +23,32 @@
     6,
     7,
     8,
-    9
+    9,
+    10
   ],
   "item_key_coverage": {
-    "date": 0.444,
+    "date": 0.4,
     "displayed_link": 1.0,
     "domain": 1.0,
     "favicon": 1.0,
     "link": 1.0,
     "position": 1.0,
-    "rich_snippet": 0.111,
+    "rich_snippet": 0.1,
     "snippet": 1.0,
     "source": 1.0,
     "title": 1.0
   },
   "ids": [
-    "https://weather.com/us/new-york/city/new-york-city/tenday",
     "https://www.accuweather.com/",
-    "https://www.accuweather.com/en/us/new-york/10021/weather-forecast/349727",
+    "https://www.accuweather.com/en/us/new-york/10021/hourly-weather-forecast/349727",
+    "https://weather.com/us/new-york/city/new-york-city/tenday",
     "https://forecast.weather.gov/zipcity.php?inputstring=New+York,NY",
+    "https://weather.com/",
     "https://www.weather.gov/10018",
     "https://www.nbcnewyork.com/weather/",
     "https://www.wunderground.com/forecast/us/ny/new-york-city",
-    "https://www.weather.gov/",
-    "https://abc7ny.com/weather/"
+    "https://abc7ny.com/weather/",
+    "https://www.theweathernetwork.com/en/city/us/new-york/new-york/14-days"
   ],
   "hosts": [
     "abc7ny.com",
@@ -54,6 +56,7 @@
     "weather.com",
     "www.accuweather.com",
     "www.nbcnewyork.com",
+    "www.theweathernetwork.com",
     "www.weather.gov",
     "www.wunderground.com"
   ]
