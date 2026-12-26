@@ -1,16 +1,17 @@
 {
   "query_id": "google-coffee",
   "engine": "google",
-  "captured_at": "2026-12-25T13:45:01+00:00",
+  "captured_at": "2026-12-26T13:00:32+00:00",
   "http_status": 200,
   "status": "Success",
   "top_level_keys": [
     "ai_overview",
     "inline_shopping",
-    "inline_shorts",
+    "inline_videos",
     "knowledge_graph",
     "organic_results",
     "pagination",
+    "related_searches",
     "search_information",
     "search_metadata",
     "search_parameters"
@@ -28,35 +29,33 @@
     9
   ],
   "item_key_coverage": {
-    "date": 0.444,
     "displayed_link": 1.0,
-    "domain": 1.0,
+    "domain": 0.889,
     "favicon": 1.0,
-    "images": 0.111,
+    "images": 0.222,
     "link": 1.0,
-    "link_token": 0.444,
+    "link_token": 0.778,
     "position": 1.0,
-    "snippet": 0.889,
-    "snippet_highlighted_words": 0.778,
+    "snippet": 1.0,
+    "snippet_highlighted_words": 1.0,
     "source": 1.0,
     "thumbnail": 0.667,
-    "title": 1.0,
-    "video": 0.444
+    "title": 1.0
   },
   "ids": [
-    "https://www.yelp.com/search?find_desc=Coffee&find_loc=Council+Bluffs%2C+Council+Bluffs%2C+IA",
-    "https://www.youtube.com/watch?v=MTM9A5n2aRs",
-    "https://www.google.com/goto?url=CAESkQEBxCJF16ElDPE3hcvW6kHRnbHHI2xVnfeYRIESexnAHDaJ4aP0RgkImx5785G-5KaGqzAuh_nPOp-TvIne--XskbnpEfGZn5LyH2UQvLxd0gSomgFdkGlQQY2iE11VSa6kUGDoW6j_IJouQJQNKRn4EgqC8EG4LSfJ11psv7pqFTAXb645BUZ58L7Mj9McEhMB&gsessionid=eo9ab30kzkEPzKUPSM8Q1OaDkjz-XiatUYhXlWkiyBC2IJjARovijQ",
-    "https://www.youtube.com/watch?v=duDm3ghU65M",
-    "https://www.google.com/goto?url=CAESlwEBxCJF1x-MNtJhl-oRl7IOGjmaGFIGHKNsKgu1prBwH439qCLMU_zIKD7kxBw8xkubGmVcXwu8TMlUfe_0BtIHNn9WfVEmDm1W-QiFeIjGhJYA7dFA-WcQhYzUm8tGqpD813qExIIePpkZumLGdq6I9YObcv-WyJKNde3kx1gLamjW6VeY8kUVnARE5URl7sfUg9BRESKo&gsessionid=eo9ab30kzkEPzKUPSM8Q1OaDkjz-XiatUYhXlWkiyBC2IJjARovijQ",
-    "https://www.google.com/goto?url=CAESaAHEIkXXVXShoQo9SSB720x0XknWEpqcMo8pphiLh8rrSdwFuC3QXkCZD8ITByU6kOP9PLebhoGxLyrtz9Z3XSWVgTHxjQYrjPUZciQ8cnuQ6b6yiZyiqCtGa_4Y7kMX9l5JRidgRHbQ&gsessionid=eo9ab30kzkEPzKUPSM8Q1OaDkjz-XiatUYhXlWkiyBC2IJjARovijQ",
-    "https://www.youtube.com/watch?v=5XSfj8FqD1U",
-    "https://www.google.com/goto?url=CAESlgEBxCJF14-3Nd0kIROcd9Uu-9Cmt4dw7HP_1OIViGPjuqcoOVxsJN69lOpGXcVd5O4u32ZRy582zbR0x5GosmWthwDwEDG9ZGxtGa5s7h6MQO2fcvn3rO3p13hi6mli_r3kvEAIdbhIyBj0QGWa7t7BbJEhFWLq8yBJCKShkXDgNMrmMU3qulhPad8qqr0nCE5GvbwRrZg&gsessionid=eo9ab30kzkEPzKUPSM8Q1OaDkjz-XiatUYhXlWkiyBC2IJjARovijQ",
-    "https://www.youtube.com/watch?v=73P37B5VF2M"
+    "https://www.google.com/goto?url=CAESYgHEIkXXNI3dg8o9lkHcS68PTctK46ILHPGGCzj_BmBjHdX-eIcMW50Qfm4uSZNgbBQ8YVYINrHd7CPeTNMxhg7GBBGDxAZReMYXecwaoTP4nZbDEnnuP8CZ03PeHti7b6WE&gsessionid=f2IIzLYqVq3HLanXSh5EJYQt69k2ekOf4CVFbkNdn557xdBYKSytzQ",
+    "https://nutritionsource.hsph.harvard.edu/food-features/coffee/",
+    "https://www.stumptowncoffee.com/?srsltid=AY6E961Hwqd6WoeqHGIj1UBokWx7e7NWD8H02Ho-9xx48NyNwquSYhF2",
+    "https://www.google.com/goto?url=CAESXgHEIkXXaJPkz54NjomIBv9bMEcURdDoq1ebrwXr3gzg3IrZ8ipU2Zb1v0nFfNe3VeNxyzNpP45aVg7ICabIlEqZnKwNM6-5bsMcq33QjD18j7kBKbDz9wTmo6scUGU&gsessionid=f2IIzLYqVq3HLanXSh5EJYQt69k2ekOf4CVFbkNdn557xdBYKSytzQ",
+    "https://www.google.com/goto?url=CAESUQHEIkXXtkARukam8s3uPYGzjtiEBa29DfJiyWzrlHNXY0rGR-rYuN10oZvvnw8tnJ5cxQac3_gJeZePNkNR9EochFOvcJFHBeDT97MYkUJWFQ&gsessionid=f2IIzLYqVq3HLanXSh5EJYQt69k2ekOf4CVFbkNdn557xdBYKSytzQ",
+    "https://www.google.com/goto?url=CAEScQHEIkXXnqXRdS1sJz1JFNw3OCryFytdBmuM1H5eCrJdqng_OJvyHfFGyY8t1359vCM6KKR-3glN6xTYE2Gvdv2Tgpl0BXP7SUyiiRqZ8SFpAAt5DrrEfIZMSthGeql6HMJgIf5YZi-hqdn8MNeXPKlV&gsessionid=f2IIzLYqVq3HLanXSh5EJYQt69k2ekOf4CVFbkNdn557xdBYKSytzQ",
+    "https://www.google.com/goto?url=CAESVQHEIkXXs9hGlPTX8gxp8UAsaV8t54Bze-cMmkdjvRd6JunHdMJ5lrK4hOqw3jlrfCCqghn7J-DeBvHRMxmn5ZgVuV86EyGiSzYv2vKEaWccAX7hB2c&gsessionid=f2IIzLYqVq3HLanXSh5EJYQt69k2ekOf4CVFbkNdn557xdBYKSytzQ",
+    "https://www.google.com/goto?url=CAESnwEBxCJF1wzLHkcfyJn7Zq8HWVMt1ScUwYH2XTiFgohqZSKIeDIksY_DVR6U-wQ4mZ4TBOSL816lHF4j1O-BNryv8DnVbCiTPVnjHwaCijfSBZz7t6xIgNqq76nIwdzcNHf51_9HECPzr6FpV27805j3nlK8msl5k2rs1VFZMVuueCJw0TKoLj_JpdABRR6sCG-Ubu5gVgBzrCGWed4Ach0&gsessionid=f2IIzLYqVq3HLanXSh5EJYQt69k2ekOf4CVFbkNdn557xdBYKSytzQ",
+    "https://www.google.com/goto?url=CAESWAHEIkXXapTISuPMgXoaTNsX7HyDTO_WbyJuMLWe1Mxd2fukqHR9Q0kqJjT2ZKz7Fj09dJlqbkW8BJttAUFM3cRzJDzq2HvNyX7A-iJuL5zg-j2YeTD0omo&gsessionid=f2IIzLYqVq3HLanXSh5EJYQt69k2ekOf4CVFbkNdn557xdBYKSytzQ"
   ],
   "hosts": [
+    "nutritionsource.hsph.harvard.edu",
     "www.google.com",
-    "www.yelp.com",
-    "www.youtube.com"
+    "www.stumptowncoffee.com"
   ]
 }
