@@ -1,11 +1,10 @@
 {
   "query_id": "bing-weather",
   "engine": "bing",
-  "captured_at": "2026-12-27T13:14:50+00:00",
+  "captured_at": "2026-12-28T16:37:36+00:00",
   "http_status": 200,
   "status": "Success",
   "top_level_keys": [
-    "ads",
     "ai_overview",
     "organic_results",
     "pagination",
@@ -14,7 +13,7 @@
     "search_metadata",
     "search_parameters"
   ],
-  "result_count": 10,
+  "result_count": 9,
   "positions": [
     1,
     2,
@@ -24,39 +23,38 @@
     6,
     7,
     8,
-    9,
-    10
+    9
   ],
   "item_key_coverage": {
-    "date": 0.2,
+    "date": 0.333,
     "displayed_link": 1.0,
     "domain": 1.0,
     "favicon": 1.0,
     "link": 1.0,
     "position": 1.0,
+    "rich_snippet": 0.111,
     "snippet": 1.0,
     "source": 1.0,
     "title": 1.0
   },
   "ids": [
-    "https://www.accuweather.com/en/us/new-york/10021/hourly-weather-forecast/349727",
     "https://weather.com/us/new-york/city/new-york-city/tenday",
-    "https://www.accuweather.com/en/us/new-york/10021/weather-forecast/349727",
-    "https://weather.com/",
-    "https://forecast.weather.gov/",
+    "https://www.accuweather.com/en/us/new-york/10021/hourly-weather-forecast/349727",
+    "https://www.accuweather.com/",
+    "https://forecast.weather.gov/zipcity.php?inputstring=New+York,NY",
     "https://www.weather.gov/10018",
-    "https://www.wunderground.com/",
+    "https://forecast.weather.gov/",
     "https://www.nbcnewyork.com/weather/",
-    "https://forecast.weather.gov/MapClick.php?lat=40.75&lon=-73.99",
-    "https://www.cbsnews.com/newyork/weather/"
+    "https://www.weatherbug.com/weather-forecast/10-day-weather",
+    "https://www.wunderground.com/"
   ],
   "hosts": [
     "forecast.weather.gov",
     "weather.com",
     "www.accuweather.com",
-    "www.cbsnews.com",
     "www.nbcnewyork.com",
     "www.weather.gov",
+    "www.weatherbug.com",
     "www.wunderground.com"
   ]
 }

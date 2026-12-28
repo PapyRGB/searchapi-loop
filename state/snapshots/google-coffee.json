@@ -1,14 +1,15 @@
 {
   "query_id": "google-coffee",
   "engine": "google",
-  "captured_at": "2026-12-27T13:14:47+00:00",
+  "captured_at": "2026-12-28T16:37:35+00:00",
   "http_status": 200,
   "status": "Success",
   "top_level_keys": [
     "ai_overview",
     "inline_shopping",
-    "inline_videos",
     "knowledge_graph",
+    "local_map",
+    "local_results",
     "organic_results",
     "pagination",
     "perspectives",
@@ -30,32 +31,35 @@
     8
   ],
   "item_key_coverage": {
-    "date": 0.25,
+    "date": 0.5,
     "displayed_link": 1.0,
-    "domain": 1.0,
+    "domain": 0.875,
     "favicon": 1.0,
+    "images": 0.125,
     "link": 1.0,
-    "link_token": 0.75,
+    "link_token": 0.625,
     "position": 1.0,
+    "rich_snippet": 0.25,
     "snippet": 1.0,
     "snippet_highlighted_words": 1.0,
     "source": 1.0,
-    "thumbnail": 0.875,
-    "title": 1.0
+    "thumbnail": 0.25,
+    "title": 1.0,
+    "video": 0.25
   },
   "ids": [
-    "https://en.wikipedia.org/wiki/Coffee",
-    "https://www.aboutcoffee.org/origins/what-is-coffee/",
-    "https://www.google.com/goto?url=CAESZQHEIkXXEOYvJ5FJolXpT_MzEiRIPsptgmgyYKcrKHT7jItUJVT0aU8vy6St_HO91yhRh4AkDKlgj-q6WC3V3VHWylH1-JpfiCwR9DwgddOjCRF4cBo1pYIWoZiScUjA5GnOGpuq&gsessionid=MzJQBWX7KHK-GdEN8adcENzUfDm5d_Xa7979YazfTEhR6GtyPfeRxA",
-    "https://www.google.com/goto?url=CAESZwHEIkXXonPpE1rv0h2jvAelstbw6gZyhUccSb9_aU6Uv8PHaRaMrLGKbxR6a1YvmNLTR7bQ5im5oF3baNSX0qrjrVDQRx6c40q0UO1pKa4ykH-DL-Wl9u-gWFlquSPnKA41j8s0-X0&gsessionid=MzJQBWX7KHK-GdEN8adcENzUfDm5d_Xa7979YazfTEhR6GtyPfeRxA",
-    "https://www.google.com/goto?url=CAESUQHEIkXXEKDH7CfTz9q3ZD7LoB6pftA2Nc11z5HESpLV1KM6XGG-ThATQGkOQK9iUqwLxSckOLp7jloGs8KQh8rs47YefhT1a5I06m7Duw_lhg&gsessionid=MzJQBWX7KHK-GdEN8adcENzUfDm5d_Xa7979YazfTEhR6GtyPfeRxA",
-    "https://www.google.com/goto?url=CAEShQEBxCJF153z_gOPyB-EzPefiS2IOi6SiUI59IiVzkuMGYd2MDbf1vLvixyTk9-pQByWFVDp_1dHfhc0AeAoi3rcTHQM6bMNZG7n2DwRI2r4nkMu4ImfoK65IcKHnkk6ZArN1Xg8vNSTmowEAwJ4BiYRW-Cumtf2OuMls6_o4j9mNGrTQ7VP&gsessionid=MzJQBWX7KHK-GdEN8adcENzUfDm5d_Xa7979YazfTEhR6GtyPfeRxA",
-    "https://www.google.com/goto?url=CAESZgHEIkXXztj8frhfMEIW7kQzjIEkj_r8VevF11ILIX4S5S48uzK69Rql2V146niZ2HoFeE6iga6QO1qVGu1T0Fjy_sWqqVMcG7SxdfcvXI6TsyuQ5d-B1w9Nh3axwzbG_yevxRdTZw&gsessionid=MzJQBWX7KHK-GdEN8adcENzUfDm5d_Xa7979YazfTEhR6GtyPfeRxA",
-    "https://www.google.com/goto?url=CAESbwHEIkXXMcHL_0tGgbkt5MBqKTWyagSxY5x2bH3yTz9II3zvgw2KljDX3fJzGY2wzn-6ZToEV9Qi0_kfwzpyuft_lllkvMiYy93xDHShu-WzAQg2-zzT9LhvMF3l8eATHFVAm4rKHTD8mATzC8wTgg&gsessionid=MzJQBWX7KHK-GdEN8adcENzUfDm5d_Xa7979YazfTEhR6GtyPfeRxA"
+    "https://www.google.com/goto?url=CAESnQEBxCJF10BZBIEEXiyTbx7RD-0nqyaA3fZSC6dAreBSuEhoYGdOy9kU1eOUcbM6HIXloO7PN_Wn70lk9blh-Qh4aP0hOQqgg2r_vkm7Q8DEua-q60FUUWJ8qcc4u5DcE07BBzMa6MFgNe9J_1xkr7Md9moMGONtce18XnaUKRNM9jMCkDIduSSebp_vbZdYwuksxS9ftoT6KsSRFw1U&gsessionid=RaoA1cxQ-TWo4wCDCxjqgl-AN0pUR-7_e5weTtHYD0B8c-XO_bnsBw",
+    "https://www.google.com/goto?url=CAESqQEBxCJF10XQSxSDL05CvIcRi5nlV9r-qYxgjHm0siCCbp7a_tt8E9fN4Gw6TDb_3g5fEUlkW3LogSzBXHXgqAaM-mJ0otD_scLciBmZhqbQVKhmsNy2Zl2vQa_uMtAsJrn2BV1zK89O5JdeeMMy_bZLos1Sld1pFdaaLRR-cmnoNBar1_mLryWBgLJCULWqXfCrSdrgs39VlJX_wnsUmjP2OmwrviwdaNtM&gsessionid=RaoA1cxQ-TWo4wCDCxjqgl-AN0pUR-7_e5weTtHYD0B8c-XO_bnsBw",
+    "https://www.youtube.com/watch?v=-w61FJg4rcU",
+    "https://www.scooterscoffee.com/",
+    "https://www.google.com/goto?url=CAESggEBxCJF12m5-kp7IzOBdJG0CMUEJil8tR7PD01wR6QYnO87e6q5bTQ16I4_QncD8boOiEkzOGBqBYLk3rYl-pZRKLCM3hDzhKz8tmuUEfB-dEckksa2LYSgLxhV1_BVGG0RoiQnGCpBm7frh_OOsXizT4Wb0I37W413ExTkLLdDmY-e&gsessionid=RaoA1cxQ-TWo4wCDCxjqgl-AN0pUR-7_e5weTtHYD0B8c-XO_bnsBw",
+    "https://www.google.com/goto?url=CAESXAHEIkXXeZCPjHDbCnpGGgQUOBK-hU-fbXQpLWGPw6OBSPp8XmiSgpeHEVYEQ5gXvMFxHQxuTAv-8arQMHUlBT4pRR3voMhnoWn1Omey1qTzIYnLg-7btNWY5USa&gsessionid=RaoA1cxQ-TWo4wCDCxjqgl-AN0pUR-7_e5weTtHYD0B8c-XO_bnsBw",
+    "https://www.google.com/goto?url=CAESnAEBxCJF1yg3hmsSdmq5YBEVUd8UAdjwrg-Su_tcfJ8dOEtsFQtun2GaswHx7I_Q14_MCL2MWdcBaISYfCsScw0DljSX47nMnIYM5cVMMh6nhlqvadpCyAzZZ04VpD46aAtgUcC8rj8Rjb690U9J-ihsf4gmOMWGS0PTfQFgXJSbJfpsBw-iBs3zK1DsnqCCWQTTeIYhGizAwPI2S5I&gsessionid=RaoA1cxQ-TWo4wCDCxjqgl-AN0pUR-7_e5weTtHYD0B8c-XO_bnsBw",
+    "https://www.youtube.com/watch?v=qh4M6BT8rW4"
   ],
   "hosts": [
-    "en.wikipedia.org",
-    "www.aboutcoffee.org",
-    "www.google.com"
+    "www.google.com",
+    "www.scooterscoffee.com",
+    "www.youtube.com"
   ]
 }
