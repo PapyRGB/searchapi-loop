@@ -1,10 +1,11 @@
 {
   "query_id": "bing-weather",
   "engine": "bing",
-  "captured_at": "2026-12-28T16:37:36+00:00",
+  "captured_at": "2026-12-29T14:59:26+00:00",
   "http_status": 200,
   "status": "Success",
   "top_level_keys": [
+    "ads",
     "ai_overview",
     "organic_results",
     "pagination",
@@ -26,13 +27,12 @@
     9
   ],
   "item_key_coverage": {
-    "date": 0.333,
+    "date": 0.444,
     "displayed_link": 1.0,
     "domain": 1.0,
     "favicon": 1.0,
     "link": 1.0,
     "position": 1.0,
-    "rich_snippet": 0.111,
     "snippet": 1.0,
     "source": 1.0,
     "title": 1.0
@@ -44,17 +44,17 @@
     "https://forecast.weather.gov/zipcity.php?inputstring=New+York,NY",
     "https://www.weather.gov/10018",
     "https://forecast.weather.gov/",
+    "https://www.weather-forecast.com/locations/New-York/forecasts/latest",
     "https://www.nbcnewyork.com/weather/",
-    "https://www.weatherbug.com/weather-forecast/10-day-weather",
-    "https://www.wunderground.com/"
+    "https://www.weatherbug.com/weather-forecast/10-day-weather"
   ],
   "hosts": [
     "forecast.weather.gov",
     "weather.com",
     "www.accuweather.com",
     "www.nbcnewyork.com",
+    "www.weather-forecast.com",
     "www.weather.gov",
-    "www.weatherbug.com",
-    "www.wunderground.com"
+    "www.weatherbug.com"
   ]
 }
