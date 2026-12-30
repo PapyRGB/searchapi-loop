@@ -1,11 +1,10 @@
 {
   "query_id": "bing-weather",
   "engine": "bing",
-  "captured_at": "2026-12-29T14:59:26+00:00",
+  "captured_at": "2026-12-30T14:18:02+00:00",
   "http_status": 200,
   "status": "Success",
   "top_level_keys": [
-    "ads",
     "ai_overview",
     "organic_results",
     "pagination",
@@ -27,7 +26,7 @@
     9
   ],
   "item_key_coverage": {
-    "date": 0.444,
+    "date": 0.333,
     "displayed_link": 1.0,
     "domain": 1.0,
     "favicon": 1.0,
@@ -41,12 +40,12 @@
     "https://weather.com/us/new-york/city/new-york-city/tenday",
     "https://www.accuweather.com/en/us/new-york/10021/hourly-weather-forecast/349727",
     "https://www.accuweather.com/",
-    "https://forecast.weather.gov/zipcity.php?inputstring=New+York,NY",
     "https://www.weather.gov/10018",
-    "https://forecast.weather.gov/",
+    "https://forecast.weather.gov/MapClick.php?zoneid=NYZ072",
+    "https://www.weather.gov/",
+    "https://www.wunderground.com/forecast/us/ny/new-york-city",
     "https://www.weather-forecast.com/locations/New-York/forecasts/latest",
-    "https://www.nbcnewyork.com/weather/",
-    "https://www.weatherbug.com/weather-forecast/10-day-weather"
+    "https://www.nbcnewyork.com/weather/"
   ],
   "hosts": [
     "forecast.weather.gov",
@@ -55,6 +54,6 @@
     "www.nbcnewyork.com",
     "www.weather-forecast.com",
     "www.weather.gov",
-    "www.weatherbug.com"
+    "www.wunderground.com"
   ]
 }

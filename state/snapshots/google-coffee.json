@@ -1,15 +1,14 @@
 {
   "query_id": "google-coffee",
   "engine": "google",
-  "captured_at": "2026-12-29T14:59:22+00:00",
+  "captured_at": "2026-12-30T14:18:00+00:00",
   "http_status": 200,
   "status": "Success",
   "top_level_keys": [
     "ai_overview",
     "inline_shopping",
+    "inline_videos",
     "knowledge_graph",
-    "local_map",
-    "local_results",
     "organic_results",
     "pagination",
     "perspectives",
@@ -19,7 +18,7 @@
     "search_metadata",
     "search_parameters"
   ],
-  "result_count": 9,
+  "result_count": 8,
   "positions": [
     1,
     2,
@@ -28,38 +27,37 @@
     5,
     6,
     7,
-    8,
-    9
+    8
   ],
   "item_key_coverage": {
+    "date": 0.125,
     "displayed_link": 1.0,
     "domain": 1.0,
-    "favicon": 0.889,
-    "images": 0.222,
+    "favicon": 1.0,
+    "images": 0.125,
     "link": 1.0,
-    "link_token": 0.778,
+    "link_token": 0.75,
     "position": 1.0,
-    "rich_snippet": 0.111,
+    "rich_snippet": 0.375,
     "snippet": 1.0,
     "snippet_highlighted_words": 1.0,
     "source": 1.0,
-    "thumbnail": 0.667,
+    "thumbnail": 0.875,
     "title": 1.0
   },
   "ids": [
     "https://en.wikipedia.org/wiki/Coffee",
-    "https://nutritionsource.hsph.harvard.edu/food-features/coffee/",
-    "https://www.google.com/goto?url=CAESnwEBxCJF11hkEKG-459V2L0jUc7gRVipB3YmWa66YSA1-AmIut3QcW8wM4B2BRV0g8me_ne_-CMiJXkLhhifIXQttn0p7N8jdKFIMILVgO6J2B9TvCS2V7R2htDCUac3YEhp9WWmpZXXo5Di-TVKFzLE7IlGmf6rgRSTPWC_IzdCiYDvGXzNxj_aS5hUdtxVyv_jQG-aLcbCCwlOwcd3R0w&gsessionid=sI9Ldzxy7i_hfOkHyN_UsEihkpjzQE8NNrvFuI6RqYp0xm7YqVSeKg",
-    "https://www.google.com/goto?url=CAESXgHEIkXXKdAeoJDshH6M72iG62FJxiGVCnmk1QLKw3RlcwCSXtkqjTi4nyCtu8FX67YiLbh-bXZzvkEcA0_zWHyQowyRATwbucfjL8hnKpQ0pcXErHE6vwWuH2ZByeg&gsessionid=sI9Ldzxy7i_hfOkHyN_UsEihkpjzQE8NNrvFuI6RqYp0xm7YqVSeKg",
-    "https://www.google.com/goto?url=CAESUQHEIkXXvfurW86zi9qMt5Dmxc2HcJMbmIfqMrnS87O_Y-hNkpLJNSArz5Fb-JQSiXS628AMmHwwglnRv5ecEF73t_XB279fYK62UwHG87CFmQ&gsessionid=sI9Ldzxy7i_hfOkHyN_UsEihkpjzQE8NNrvFuI6RqYp0xm7YqVSeKg",
-    "https://www.google.com/goto?url=CAEScQHEIkXX8b7CvTEgRRzM0PrFCSF8AARIJ4ZSm_THrYRHYbGIWSBw1BthfaSb0FTY5V08Pw5SIRrvpDWarC2cw3q-oU2JQ06kBfUSuaTDfAnYe5aPk2z4UojMOq0Jlwk3Bed_V_OaU4tUWcXYoA0kRmrY&gsessionid=sI9Ldzxy7i_hfOkHyN_UsEihkpjzQE8NNrvFuI6RqYp0xm7YqVSeKg",
-    "https://www.google.com/goto?url=CAESnwEBxCJF1z0YA1jIf0_GcWRmwAnWpd-Ppj3f-8uzrE3_gGswV2k6G60Ot7R6EQY4SHE2vCOG7THNFxSv5CRomS8lYAlIKuPGSAkgB_h4R8MiurDSt8HAJZ0yAJQPHOr26-6ADsGDb7djK77yWucFStMF8BxpUth3xG9Q5bSqjv0OvWl_MrSR10h8VFe1c8IZHucWcf_XGz69c1qMWhv8DcQ&gsessionid=sI9Ldzxy7i_hfOkHyN_UsEihkpjzQE8NNrvFuI6RqYp0xm7YqVSeKg",
-    "https://www.google.com/goto?url=CAESWAHEIkXXgZezh5jgI2KAuD-ex8zPJf6ydHoDcinKDo7HX3Oxvs8npsESkrg1MxRNbTBRycP06KveFi8GcXKPOLOoop-vEfrhQ6z41IXTWPKiIdIhXbXVmdk&gsessionid=sI9Ldzxy7i_hfOkHyN_UsEihkpjzQE8NNrvFuI6RqYp0xm7YqVSeKg",
-    "https://www.google.com/goto?url=CAESVQHEIkXXo878cEQFs1wgfHU4kKyzh9MirGgVIvwF661JSJ2MCw8eS7vRfyWK69sQOSUNsgqEv3x-gLvtDNj4e3DfOcwWDloUP6xOyTJCE2WGEZQCbk4&gsessionid=sI9Ldzxy7i_hfOkHyN_UsEihkpjzQE8NNrvFuI6RqYp0xm7YqVSeKg"
+    "https://www.google.com/goto?url=CAEScQHEIkXXlrEwoT6XIYgm8s2BRDW57-C5hEOxiX_UvnPqaWlLvijHips2gfobfcrJIIyyhpogjCmj2sAso4bMqhB9WEeKUNnh1e1qwF3jT_th2K0sXUZhcxY0Tfo7u0fd6bP-e-KAd02Bt7CHKBMsQB4H&gsessionid=QDMCtSElqDa4YvLA_qeSr5bNX0MYesSY3HUWsvl9VN3OoqTpsBK2UA",
+    "https://www.britannica.com/topic/coffee",
+    "https://www.google.com/goto?url=CAESUQHEIkXXDyA5IryZ-EiD5BIGJxkAZzPHJSLfc9t8d9JNTG1f4lyviYJBgGAuf6keV0iBeuAWnELCGOl5V1gB8DwHMPKT0VVyfPHkLw6akat3_g&gsessionid=QDMCtSElqDa4YvLA_qeSr5bNX0MYesSY3HUWsvl9VN3OoqTpsBK2UA",
+    "https://www.google.com/goto?url=CAESiAEBxCJF1xsjtM1lEUfIvS5-tEnULjTZ2gHt-dj3OOsMhnuuQWlKKCPLLgi-muCl9i49yMQvhc1Yceku1ZTjQiOaeJ7_9LZDCT3H_6GWw7adZOSgJPVNdLQhmPwC7nBy4zxyAAFhULVB0uHXVkS0BWGQ7uZthSkUtjzvDHVL3STivBemw9nLwJCy&gsessionid=QDMCtSElqDa4YvLA_qeSr5bNX0MYesSY3HUWsvl9VN3OoqTpsBK2UA",
+    "https://www.google.com/goto?url=CAEStQEBxCJF13yquh72xuzUrxvQmQr1vw5TUHqiNBDx0IcCtiyJppj7Kk0K_bZHAUL-eTXfCgf1Da-VWxOjz_n-1HR88zsRs37t4Hw6-0HovMSYhdn1lK3AlmyLi7KsMH7ISJVMdZUklDq32mI0qR6lZAAae--3-UppEvREB_bYolHIvy55dhmUFdwpmARJJ9RUZS8HcVhYEtub6cxThzB9E1L7y6o1y8713MFg6JKsAMV_7t8syRTr&gsessionid=QDMCtSElqDa4YvLA_qeSr5bNX0MYesSY3HUWsvl9VN3OoqTpsBK2UA",
+    "https://www.google.com/goto?url=CAESZwHEIkXXVUf4Qnecl3V22LgBUAOUR1PvfCnWVYG9MLraTgAuXH6nkfVvGPYsom20lyIGYYXWvUBidB955jNAZGokvE-GlFa1nGilS6ySu8b5kil7SIJOwIeGH8E8mZUTNcD63baESzo&gsessionid=QDMCtSElqDa4YvLA_qeSr5bNX0MYesSY3HUWsvl9VN3OoqTpsBK2UA",
+    "https://www.google.com/goto?url=CAESbwHEIkXXMbpUMnOAMAwdG5-Ubh6984MC9gTGWTNJRwgIH9nPJ_cMiEuQ0stM7m2iGLUjXc1zKCIP9LDAS5Q2OXnKk7GlHVQMZofB57P3x8H9zHp_EXyN9sb2U-Pb6rtlP50TRaSBxcnCnIl68Hiznw&gsessionid=QDMCtSElqDa4YvLA_qeSr5bNX0MYesSY3HUWsvl9VN3OoqTpsBK2UA"
   ],
   "hosts": [
     "en.wikipedia.org",
-    "nutritionsource.hsph.harvard.edu",
+    "www.britannica.com",
     "www.google.com"
   ]
 }
